@@ -1,74 +1,61 @@
-IIT Kanpur Thesis LaTeX Template
+# Towards Automated Legal Argumentation
 
-Version: 1.0
+**MTech Thesis — Department of Computer Science and Engineering, IIT Kanpur**
 
-Date: February 2026
+- **Author:** Suyamoon Pathak (Roll No. 241110091)
+- **Supervisor:** Dr. Ashutosh Modi
+- **Date:** May 2026
 
-Author & Maintainer
+## Overview
 
-Utkarsh Tripathi PhD Scholar
+This thesis examines legal reasoning through Argumentation Mining on judicial decisions. It covers four tasks (clause classification, component classification, relation classification, joint classification) on the Demosthenes and ECHR datasets using transformers, graph neural networks, event-based representations, and LLM prompting. As an extension, it develops a state-of-the-art rhetorical role labelling system on MARRO D_UK and investigates cross-task transfer from rhetorical roles to argumentation mining.
 
-Department of Chemical Engineering
+## Compiling
 
-Indian Institute of Technology Kanpur (IITK)
+```bash
+pdflatex main.tex
+bibtex main
+pdflatex main.tex
+pdflatex main.tex
+```
 
-Email: utkarsht23@iitk.ac.in
+Requires a LaTeX distribution with `natbib`, `tcolorbox`, `subcaption`, `float`, and `booktabs` packages.
 
-Website: https://home.iitk.ac.in/~utkarsht23/
+## Directory Structure
 
-Overview
+```
+main.tex                  Master file (compile this)
+Thesis.cls                Class file (formatting, margins, fonts)
+title.tex                 Title page
+references.bib            Bibliography (merged from all sources)
+Biography.tex             Author bio (not included in final PDF)
 
-This repository contains a refined LaTeX template designed for writing theses (PhD, MTech, MS, MDes) at IIT Kanpur. It is structured to meet standard academic formatting requirements while solving specific compiling issues found in previous versions of the template.
+Chapters/
+  Chapter_1/Chapter1.tex  Introduction
+  Chapter_2/Chapter2.tex  Related Work
+  Chapter_3/Chapter3.tex  Datasets and Data Analysis
+  Chapter_4/Chapter4.tex  Argumentation Mining
+  Chapter_5/Chapter5.tex  Rhetorical Role Labelling and RR-Enhanced AM
+  Chapter_6/Chapter6.tex  Conclusion and Future Work
 
-Key Features & Fixes
+Appendices/
+  AppendixA.tex           Phase Registry and Hyperparameter Tuning
+  AppendixB.tex           LLM Prompts
+  AppendixC.tex           Statistical Significance Tables
+  AppendixD.tex           Confusion Matrices and Loss Curves
+  AppendixE.tex           Argument Graph Visualizations (40 cases)
+  AppendixF.tex           Topic Modeling Detailed Results
 
-This version addresses specific bugs related to page numbering in twoside printing formats:
+Images/
+  Chapter1/               AM pipeline figure
+  Chapter2/               Argumentation theory diagram
+  Chapter3/               Dataset figures, heatmaps, lexical/semantic analysis
+  Chapter4/               Graph structure, multi-task architecture, LLM results
+  Chapter5/               RR architecture, RR-enhanced results
+  AppendixD/              Confusion matrices and loss curves
+  AppendixE/              All 40 argument graph visualizations
+```
 
-Ghost Page Numbering Fixed: - Previous templates often printed headers and page numbers on the blank pages inserted automatically by LaTeX (to ensure chapters start on the right side).
+## Template Credits
 
-This version uses a redefined \cleardoublepage command to ensure that blank pages are completely empty.
-
-Dedication Page Formatting: - Fixed the issue where the "Dedication" page displayed a page number despite using \pagestyle{empty}. It is now strictly unnumbered.
-
-Package Optimization: - Removed duplicate package calls.
-
-Includes pre-configuration for TikZ, longtable, rotating (landscape figures), and natbib.
-
-Directory Structure
-
-main.tex: The master file. Compile this file to generate the PDF.
-
-Thesis.cls: The class file defining the specific formatting styles (Margins, Fonts, Chapter Headers).
-
-Chapters/: Contains separate .tex files for each chapter (e.g., Chapter1.tex, Chapter2.tex).
-
-Appendices/: Contains appendix files.
-
-Pictures/: Store all your images here.
-
-references.bib: The BibTeX file for your citations.
-
-Usage Instructions
-
-Ensure you have a LaTeX distribution installed (TeX Live, MiKTeX, or Overleaf).
-
-Open main.tex.
-
-Update your personal details in the preamble:
-
-\title{Your Thesis Title}
-\author{Your Name}
-% Update supervisor and department details in the Title Page section
-
-
-Write your content in the files inside the Chapters/ folder.
-
-Uncomment the \input lines in main.tex corresponding to the chapters you are working on.
-
-Compile using XeLaTeX or PDFLaTeX.
-
-Credits
-
-Customized and maintained by Utkarsh Tripathi, PhD Scholar, ChE, IIT Kanpur.
-
-Feel free to contact me for suggestions or improvements.
+LaTeX template originally by Utkarsh Tripathi, PhD Scholar, Department of Chemical Engineering, IIT Kanpur.
