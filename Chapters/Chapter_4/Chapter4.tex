@@ -259,7 +259,7 @@ After processing all case files, the P/C graphs contain 2,554 nodes and 7,417 ed
 
 \subsection{MLP and RGCN Architectures}
 
-The MLP architecture uses three linear layers with dimensions 771$\to$64$\to$64$\to$64 with skip connections, and an edge classification head. The RGCN architecture consists of three RGCNConv layers with the same dimensions. RGCN processes node features and passes relational information through the graph, enabling the model to learn from both direct connections and the broader network of relations. Both models use AdamW optimizer with learning rate 0.001 and 10-fold cross-validation.
+The MLP architecture uses three linear layers with dimensions 770$\to$64$\to$64$\to$64 for P/C graphs and 771$\to$64$\to$64$\to$64 for P/C/NA graphs, incorporating skip connections and an edge classification head. The RGCN architecture consists of three RGCNConv layers with the same dimensions. RGCN processes node features and passes relational information through the graph, enabling the model to learn from both direct connections and the broader network of relations. Both models use AdamW optimizer with learning rate 0.001 and 10-fold cross-validation.
 
 \subsection{Results}
 

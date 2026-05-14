@@ -37,7 +37,7 @@
 \contentsline {table}{\numberline {A.1}{\ignorespaces Complete phase registry for the rhetorical role labelling experiments.}}{97}{table.caption.239}%
 \contentsline {table}{\numberline {A.2}{\ignorespaces Round 1 hyperparameter tuning grid. P47 (bold) is the winner.}}{97}{table.caption.242}%
 \contentsline {table}{\numberline {A.3}{\ignorespaces Round 2: LR epoch decay sweep bracketing P47's winning value.}}{98}{table.caption.244}%
-\contentsline {table}{\numberline {A.4}{\ignorespaces RR-Enhanced Binary Classification: per-fold macro-F1 scores.}}{98}{table.caption.247}%
+\contentsline {table}{\numberline {A.4}{\ignorespaces RR-Enhanced Binary Classification: mean and standard deviation of macro-F1 across 10 folds.}}{98}{table.caption.247}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {C.1}{\ignorespaces Clause [sentence-based] -- Model comparison (Bonferroni $\alpha $=0.0083)}}{104}{table.caption.379}%

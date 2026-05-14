@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.2.22)  15 MAY 2026 00:56
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.2.22)  15 MAY 2026 01:21
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1364,7 +1364,7 @@ Chapter 1.
 
 pdfTeX warning: pdflatex (file ./Images/Chapter1/full_pipeline.pdf): PDF inclus
 ion: found PDF version <1.7>, but at most version <1.5> allowed
-<Images/Chapter1/full_pipeline.pdf, id=1177, 886.27106pt x 493.845pt>
+<Images/Chapter1/full_pipeline.pdf, id=1178, 886.27106pt x 493.845pt>
 File: Images/Chapter1/full_pipeline.pdf Graphic file (type pdf)
 <use Images/Chapter1/full_pipeline.pdf>
 Package pdftex.def Info: Images/Chapter1/full_pipeline.pdf  used on input line 
@@ -1387,7 +1387,7 @@ Chapter 2.
 
 pdfTeX warning: pdflatex (file ./Images/Chapter2/theoriesOfArg.drawio.pdf): PDF
  inclusion: found PDF version <1.7>, but at most version <1.5> allowed
-<Images/Chapter2/theoriesOfArg.drawio.pdf, id=1272, 551.1792pt x 197.7789pt>
+<Images/Chapter2/theoriesOfArg.drawio.pdf, id=1273, 551.1792pt x 197.7789pt>
 File: Images/Chapter2/theoriesOfArg.drawio.pdf Graphic file (type pdf)
 <use Images/Chapter2/theoriesOfArg.drawio.pdf>
 Package pdftex.def Info: Images/Chapter2/theoriesOfArg.drawio.pdf  used on inpu
@@ -1450,7 +1450,7 @@ cmtt/m/n/10.95 <prem []ID="C33" SUP="C22|C23|C32"[]
  []
 
 [23]
-<Images/Chapter3/echr.pdf, id=1426, 679.53876pt x 353.32pt>
+<Images/Chapter3/echr.pdf, id=1427, 679.53876pt x 353.32pt>
 File: Images/Chapter3/echr.pdf Graphic file (type pdf)
 <use Images/Chapter3/echr.pdf>
 Package pdftex.def Info: Images/Chapter3/echr.pdf  used on input line 137.
@@ -1494,7 +1494,7 @@ nes a canon-i-cal 50-document
 
 [26] [27] [28]
 <Images/Chapter3/case_graphs/A2017_European Commission v Italian Republic_DT_gr
-aph.png, id=1455, 1098.504pt x 736.4313pt>
+aph.png, id=1456, 1098.504pt x 736.4313pt>
 File: Images/Chapter3/case_graphs/A2017_European Commission v Italian Republic_
 DT_graph.png Graphic file (type png)
 <use Images/Chapter3/case_graphs/A2017_European Commission v Italian Republic_D
@@ -1514,7 +1514,7 @@ ublic_DT_graph.png>] [31]
 pdfTeX warning: pdflatex (file ./Images/Chapter3/structure_analysis/arg_strengt
 h.pdf): PDF inclusion: found PDF version <1.7>, but at most version <1.5> allow
 ed
-<Images/Chapter3/structure_analysis/arg_strength.pdf, id=1473, 211.70091pt x 23
+<Images/Chapter3/structure_analysis/arg_strength.pdf, id=1474, 211.70091pt x 23
 6.34299pt>
 File: Images/Chapter3/structure_analysis/arg_strength.pdf Graphic file (type pd
 f)
@@ -1527,7 +1527,7 @@ sed on input line 280.
 pdfTeX warning: pdflatex (file ./Images/Chapter3/structure_analysis/vulnerabili
 ty.pdf): PDF inclusion: found PDF version <1.7>, but at most version <1.5> allo
 wed
-<Images/Chapter3/structure_analysis/vulnerability.pdf, id=1474, 131.54144pt x 2
+<Images/Chapter3/structure_analysis/vulnerability.pdf, id=1475, 131.54144pt x 2
 21.95924pt>
 File: Images/Chapter3/structure_analysis/vulnerability.pdf Graphic file (type p
 df)
@@ -1540,7 +1540,7 @@ used on input line 287.
 pdfTeX warning: pdflatex (file ./Images/Chapter3/structure_analysis/hierarchy1.
 pdf): PDF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
 
-<Images/Chapter3/structure_analysis/hierarchy1.pdf, id=1477, 63.68794pt x 381.2
+<Images/Chapter3/structure_analysis/hierarchy1.pdf, id=1478, 63.68794pt x 381.2
 8445pt>
 File: Images/Chapter3/structure_analysis/hierarchy1.pdf Graphic file (type pdf)
 
@@ -1553,7 +1553,7 @@ d on input line 306.
 pdfTeX warning: pdflatex (file ./Images/Chapter3/structure_analysis/hub_and_spo
 ke.pdf): PDF inclusion: found PDF version <1.7>, but at most version <1.5> allo
 wed
-<Images/Chapter3/structure_analysis/hub_and_spoke.pdf, id=1478, 134.61292pt x 2
+<Images/Chapter3/structure_analysis/hub_and_spoke.pdf, id=1479, 134.61292pt x 2
 21.95924pt>
 File: Images/Chapter3/structure_analysis/hub_and_spoke.pdf Graphic file (type p
 df)
@@ -1567,7 +1567,7 @@ structure_analysis/vulnerability.pdf>]
 pdfTeX warning: pdflatex (file ./Images/Chapter3/structure_analysis/counterargu
 ment.pdf): PDF inclusion: found PDF version <1.7>, but at most version <1.5> al
 lowed
-<Images/Chapter3/structure_analysis/counterargument.pdf, id=1502, 317.59654pt x
+<Images/Chapter3/structure_analysis/counterargument.pdf, id=1503, 317.59654pt x
  96.54068pt>
 File: Images/Chapter3/structure_analysis/counterargument.pdf Graphic file (type
  pdf)
@@ -1579,7 +1579,7 @@ Package pdftex.def Info: Images/Chapter3/structure_analysis/counterargument.pdf
 ructure_analysis/hub_and_spoke.pdf> <./Images/Chapter3/structure_analysis/count
 erargument.pdf>]
 <Images/Chapter3/cosine_similarity/argument_similarity_heatmap_no_numbers.png, 
-id=1534, 795.6927pt x 714.7503pt>
+id=1535, 795.6927pt x 714.7503pt>
 File: Images/Chapter3/cosine_similarity/argument_similarity_heatmap_no_numbers.
 png Graphic file (type png)
 <use Images/Chapter3/cosine_similarity/argument_similarity_heatmap_no_numbers.p
@@ -1588,7 +1588,7 @@ Package pdftex.def Info: Images/Chapter3/cosine_similarity/argument_similarity_
 heatmap_no_numbers.png  used on input line 349.
 (pdftex.def)             Requested size: 136.78122pt x 122.8583pt.
 <Images/Chapter3/cosine_similarity/pretrained_legalbert_argument_similarity_hea
-tmap.png, id=1535, 927.9468pt x 860.013pt>
+tmap.png, id=1536, 927.9468pt x 860.013pt>
 File: Images/Chapter3/cosine_similarity/pretrained_legalbert_argument_similarit
 y_heatmap.png Graphic file (type png)
 <use Images/Chapter3/cosine_similarity/pretrained_legalbert_argument_similarity
@@ -1597,7 +1597,7 @@ Package pdftex.def Info: Images/Chapter3/cosine_similarity/pretrained_legalbert
 _argument_similarity_heatmap.png  used on input line 356.
 (pdftex.def)             Requested size: 136.78122pt x 126.76552pt.
 <Images/Chapter3/cosine_similarity/finetuned_legalbert_argument_similarity_heat
-map.png, id=1536, 927.9468pt x 860.013pt>
+map.png, id=1537, 927.9468pt x 860.013pt>
 File: Images/Chapter3/cosine_similarity/finetuned_legalbert_argument_similarity
 _heatmap.png Graphic file (type png)
 <use Images/Chapter3/cosine_similarity/finetuned_legalbert_argument_similarity_
@@ -1609,7 +1609,7 @@ argument_similarity_heatmap.png  used on input line 363.
 s.png> <./Images/Chapter3/cosine_similarity/pretrained_legalbert_argument_simil
 arity_heatmap.png> <./Images/Chapter3/cosine_similarity/finetuned_legalbert_arg
 ument_similarity_heatmap.png>]
-<Images/Chapter3/lexical_analysis/class_distribution.png, id=1545, 860.013pt x 
+<Images/Chapter3/lexical_analysis/class_distribution.png, id=1546, 860.013pt x 
 336.0555pt>
 File: Images/Chapter3/lexical_analysis/class_distribution.png Graphic file (typ
 e png)
@@ -1618,7 +1618,7 @@ Package pdftex.def Info: Images/Chapter3/lexical_analysis/class_distribution.pn
 g  used on input line 383.
 (pdftex.def)             Requested size: 427.43153pt x 167.02228pt.
  [35 <./Images/Chapter3/lexical_analysis/class_distribution.png>]
-<Images/Chapter3/lexical_analysis/text_statistics.png, id=1553, 1293.633pt x 42
+<Images/Chapter3/lexical_analysis/text_statistics.png, id=1554, 1293.633pt x 42
 5.1885pt>
 File: Images/Chapter3/lexical_analysis/text_statistics.png Graphic file (type p
 ng)
@@ -1626,7 +1626,7 @@ ng)
 Package pdftex.def Info: Images/Chapter3/lexical_analysis/text_statistics.png  
 used on input line 394.
 (pdftex.def)             Requested size: 427.43153pt x 140.48131pt.
-<Images/Chapter3/lexical_analysis/top_words.png, id=1555, 1074.8958pt x 715.473
+<Images/Chapter3/lexical_analysis/top_words.png, id=1556, 1074.8958pt x 715.473
 pt>
 File: Images/Chapter3/lexical_analysis/top_words.png Graphic file (type png)
 <use Images/Chapter3/lexical_analysis/top_words.png>
@@ -1634,7 +1634,7 @@ Package pdftex.def Info: Images/Chapter3/lexical_analysis/top_words.png  used o
 n input line 405.
 (pdftex.def)             Requested size: 427.43153pt x 284.50288pt.
  [36 <./Images/Chapter3/lexical_analysis/text_statistics.png>]
-<Images/Chapter3/lexical_analysis/wordclouds.png, id=1561, 1727.253pt x 455.782
+<Images/Chapter3/lexical_analysis/wordclouds.png, id=1562, 1727.253pt x 455.782
 8pt>
 File: Images/Chapter3/lexical_analysis/wordclouds.png Graphic file (type png)
 <use Images/Chapter3/lexical_analysis/wordclouds.png>
@@ -1643,14 +1643,14 @@ on input line 412.
 (pdftex.def)             Requested size: 427.43153pt x 112.79094pt.
  [37 <./Images/Chapter3/lexical_analysis/top_words.png> <./Images/Chapter3/lexi
 cal_analysis/wordclouds.png>]
-<Images/Chapter3/lexical_analysis/keyness.png, id=1575, 1074.8958pt x 715.473pt
+<Images/Chapter3/lexical_analysis/keyness.png, id=1576, 1074.8958pt x 715.473pt
 >
 File: Images/Chapter3/lexical_analysis/keyness.png Graphic file (type png)
 <use Images/Chapter3/lexical_analysis/keyness.png>
 Package pdftex.def Info: Images/Chapter3/lexical_analysis/keyness.png  used on 
 input line 432.
 (pdftex.def)             Requested size: 427.43153pt x 284.50288pt.
-<Images/Chapter3/lexical_analysis/readability.png, id=1577, 1293.633pt x 425.18
+<Images/Chapter3/lexical_analysis/readability.png, id=1578, 1293.633pt x 425.18
 85pt>
 File: Images/Chapter3/lexical_analysis/readability.png Graphic file (type png)
 <use Images/Chapter3/lexical_analysis/readability.png>
@@ -1658,7 +1658,7 @@ Package pdftex.def Info: Images/Chapter3/lexical_analysis/readability.png  used
  on input line 443.
 (pdftex.def)             Requested size: 427.43153pt x 140.48131pt.
  [38 <./Images/Chapter3/lexical_analysis/keyness.png>]
-<Images/Chapter3/lexical_analysis/sentiment.png, id=1584, 1076.823pt x 425.1885
+<Images/Chapter3/lexical_analysis/sentiment.png, id=1585, 1076.823pt x 425.1885
 pt>
 File: Images/Chapter3/lexical_analysis/sentiment.png Graphic file (type png)
 <use Images/Chapter3/lexical_analysis/sentiment.png>
@@ -1667,7 +1667,7 @@ n input line 454.
 (pdftex.def)             Requested size: 427.43153pt x 168.76833pt.
  [39 <./Images/Chapter3/lexical_analysis/readability.png> <./Images/Chapter3/le
 xical_analysis/sentiment.png>]
-<Images/Chapter3/lexical_analysis/Premise_topic_optimization.png, id=1597, 860.
+<Images/Chapter3/lexical_analysis/Premise_topic_optimization.png, id=1598, 860.
 013pt x 425.1885pt>
 File: Images/Chapter3/lexical_analysis/Premise_topic_optimization.png Graphic f
 ile (type png)
@@ -1675,7 +1675,7 @@ ile (type png)
 Package pdftex.def Info: Images/Chapter3/lexical_analysis/Premise_topic_optimiz
 ation.png  used on input line 465.
 (pdftex.def)             Requested size: 427.43153pt x 211.3221pt.
-<Images/Chapter3/lexical_analysis/Conclusion_topic_optimization.png, id=1598, 8
+<Images/Chapter3/lexical_analysis/Conclusion_topic_optimization.png, id=1599, 8
 60.013pt x 425.1885pt>
 File: Images/Chapter3/lexical_analysis/Conclusion_topic_optimization.png Graphi
 c file (type png)
@@ -1685,7 +1685,7 @@ mization.png  used on input line 472.
 (pdftex.def)             Requested size: 427.43153pt x 211.3221pt.
  [40 <./Images/Chapter3/lexical_analysis/Premise_topic_optimization.png>]
 <Images/Chapter3/lexical_analysis/Non-Argumentative_topic_optimization.png, id=
-1606, 860.013pt x 425.1885pt>
+1607, 860.013pt x 425.1885pt>
 File: Images/Chapter3/lexical_analysis/Non-Argumentative_topic_optimization.png
  Graphic file (type png)
 <use Images/Chapter3/lexical_analysis/Non-Argumentative_topic_optimization.png>
@@ -1696,7 +1696,7 @@ ic_optimization.png  used on input line 479.
  [41 <./Images/Chapter3/lexical_analysis/Conclusion_topic_optimization.png> <./
 Images/Chapter3/lexical_analysis/Non-Argumentative_topic_optimization.png>] [42
 ]
-<Images/Chapter3/semantic_analysis/Analysis_springlayout.png, id=1620, 975.645p
+<Images/Chapter3/semantic_analysis/Analysis_springlayout.png, id=1621, 975.645p
 t x 658.46pt>
 File: Images/Chapter3/semantic_analysis/Analysis_springlayout.png Graphic file 
 (type png)
@@ -1704,7 +1704,7 @@ File: Images/Chapter3/semantic_analysis/Analysis_springlayout.png Graphic file
 Package pdftex.def Info: Images/Chapter3/semantic_analysis/Analysis_springlayou
 t.png  used on input line 508.
 (pdftex.def)             Requested size: 136.78122pt x 92.30434pt.
-<Images/Chapter3/semantic_analysis/Semantic_LegalBERT.png, id=1621, 755.32187pt
+<Images/Chapter3/semantic_analysis/Semantic_LegalBERT.png, id=1622, 755.32187pt
  x 526.96875pt>
 File: Images/Chapter3/semantic_analysis/Semantic_LegalBERT.png Graphic file (ty
 pe png)
@@ -1712,7 +1712,7 @@ pe png)
 Package pdftex.def Info: Images/Chapter3/semantic_analysis/Semantic_LegalBERT.p
 ng  used on input line 515.
 (pdftex.def)             Requested size: 136.78122pt x 95.42921pt.
-<Images/Chapter3/semantic_analysis/Analysis_SBERT_.png, id=1622, 552.56438pt x 
+<Images/Chapter3/semantic_analysis/Analysis_SBERT_.png, id=1623, 552.56438pt x 
 370.38374pt>
 File: Images/Chapter3/semantic_analysis/Analysis_SBERT_.png Graphic file (type 
 png)
@@ -1720,7 +1720,7 @@ png)
 Package pdftex.def Info: Images/Chapter3/semantic_analysis/Analysis_SBERT_.png 
  used on input line 522.
 (pdftex.def)             Requested size: 136.78122pt x 91.68015pt.
-<Images/Chapter3/semantic_analysis/IncaseLawBERT.png, id=1625, 573.8238pt x 476
+<Images/Chapter3/semantic_analysis/IncaseLawBERT.png, id=1626, 573.8238pt x 476
 .2593pt>
 File: Images/Chapter3/semantic_analysis/IncaseLawBERT.png Graphic file (type pn
 g)
@@ -1728,7 +1728,7 @@ g)
 Package pdftex.def Info: Images/Chapter3/semantic_analysis/IncaseLawBERT.png  u
 sed on input line 542.
 (pdftex.def)             Requested size: 205.1653pt x 170.2832pt.
-<Images/Chapter3/semantic_analysis/tf-idf.png, id=1626, 854.2314pt x 476.2593pt
+<Images/Chapter3/semantic_analysis/tf-idf.png, id=1627, 854.2314pt x 476.2593pt
 >
 File: Images/Chapter3/semantic_analysis/tf-idf.png Graphic file (type png)
 <use Images/Chapter3/semantic_analysis/tf-idf.png>
@@ -1807,7 +1807,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 37--37
 pdfTeX warning: pdflatex (file ./Images/Chapter4/graph_structure_dummy_cropped.
 pdf): PDF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
 
-<Images/Chapter4/graph_structure_dummy_cropped.pdf, id=1698, 542.70755pt x 560.
+<Images/Chapter4/graph_structure_dummy_cropped.pdf, id=1699, 542.70755pt x 560.
 13263pt>
 File: Images/Chapter4/graph_structure_dummy_cropped.pdf Graphic file (type pdf)
 
@@ -1819,7 +1819,7 @@ d on input line 255.
 
 pdfTeX warning: pdflatex (file ./Images/Chapter4/multi-task-legalbert.pdf): PDF
  inclusion: found PDF version <1.7>, but at most version <1.5> allowed
-<Images/Chapter4/multi-task-legalbert.pdf, id=1722, 542.025pt x 530.94356pt>
+<Images/Chapter4/multi-task-legalbert.pdf, id=1723, 542.025pt x 530.94356pt>
 File: Images/Chapter4/multi-task-legalbert.pdf Graphic file (type pdf)
 <use Images/Chapter4/multi-task-legalbert.pdf>
 Package pdftex.def Info: Images/Chapter4/multi-task-legalbert.pdf  used on inpu
@@ -2005,7 +2005,7 @@ Appendix D.
  D Confusion Matrices and Loss Curves
 ------------------------------------------------------------------------------
 <Images/AppendixD/sentence_based/arg_vs_non-arg/BERT/confusion_matrix.png, id=2
-157, 578.16pt x 433.62pt>
+158, 578.16pt x 433.62pt>
 File: Images/AppendixD/sentence_based/arg_vs_non-arg/BERT/confusion_matrix.png 
 Graphic file (type png)
 <use Images/AppendixD/sentence_based/arg_vs_non-arg/BERT/confusion_matrix.png>
@@ -2013,7 +2013,7 @@ Package pdftex.def Info: Images/AppendixD/sentence_based/arg_vs_non-arg/BERT/co
 nfusion_matrix.png  used on input line 20.
 (pdftex.def)             Requested size: 102.5859pt x 76.93666pt.
 <Images/AppendixD/sentence_based/arg_vs_non-arg/InCaseLawBERT/confusion_matrix.
-png, id=2158, 578.16pt x 433.62pt>
+png, id=2159, 578.16pt x 433.62pt>
 File: Images/AppendixD/sentence_based/arg_vs_non-arg/InCaseLawBERT/confusion_ma
 trix.png Graphic file (type png)
 <use Images/AppendixD/sentence_based/arg_vs_non-arg/InCaseLawBERT/confusion_mat
@@ -2022,7 +2022,7 @@ Package pdftex.def Info: Images/AppendixD/sentence_based/arg_vs_non-arg/InCaseL
 awBERT/confusion_matrix.png  used on input line 26.
 (pdftex.def)             Requested size: 102.5859pt x 76.93666pt.
 <Images/AppendixD/sentence_based/arg_vs_non-arg/LegalBERT/confusion_matrix.png,
- id=2159, 578.16pt x 433.62pt>
+ id=2160, 578.16pt x 433.62pt>
 File: Images/AppendixD/sentence_based/arg_vs_non-arg/LegalBERT/confusion_matrix
 .png Graphic file (type png)
 <use Images/AppendixD/sentence_based/arg_vs_non-arg/LegalBERT/confusion_matrix.
@@ -2031,7 +2031,7 @@ Package pdftex.def Info: Images/AppendixD/sentence_based/arg_vs_non-arg/LegalBE
 RT/confusion_matrix.png  used on input line 32.
 (pdftex.def)             Requested size: 102.5859pt x 76.93666pt.
 <Images/AppendixD/sentence_based/arg_vs_non-arg/RoBERTa/confusion_matrix.png, i
-d=2160, 578.16pt x 433.62pt>
+d=2161, 578.16pt x 433.62pt>
 File: Images/AppendixD/sentence_based/arg_vs_non-arg/RoBERTa/confusion_matrix.p
 ng Graphic file (type png)
 <use Images/AppendixD/sentence_based/arg_vs_non-arg/RoBERTa/confusion_matrix.pn
@@ -2039,7 +2039,7 @@ g>
 Package pdftex.def Info: Images/AppendixD/sentence_based/arg_vs_non-arg/RoBERTa
 /confusion_matrix.png  used on input line 38.
 (pdftex.def)             Requested size: 102.5859pt x 76.93666pt.
-<Images/AppendixD/sentence_based/arg_vs_non-arg/BERT/loss_curves.png, id=2161, 
+<Images/AppendixD/sentence_based/arg_vs_non-arg/BERT/loss_curves.png, id=2162, 
 578.16pt x 433.62pt>
 File: Images/AppendixD/sentence_based/arg_vs_non-arg/BERT/loss_curves.png Graph
 ic file (type png)
@@ -2048,7 +2048,7 @@ Package pdftex.def Info: Images/AppendixD/sentence_based/arg_vs_non-arg/BERT/lo
 ss_curves.png  used on input line 46.
 (pdftex.def)             Requested size: 102.5859pt x 76.93666pt.
 <Images/AppendixD/sentence_based/arg_vs_non-arg/InCaseLawBERT/loss_curves.png, 
-id=2162, 578.16pt x 433.62pt>
+id=2163, 578.16pt x 433.62pt>
 File: Images/AppendixD/sentence_based/arg_vs_non-arg/InCaseLawBERT/loss_curves.
 png Graphic file (type png)
 <use Images/AppendixD/sentence_based/arg_vs_non-arg/InCaseLawBERT/loss_curves.p
@@ -2057,7 +2057,7 @@ Package pdftex.def Info: Images/AppendixD/sentence_based/arg_vs_non-arg/InCaseL
 awBERT/loss_curves.png  used on input line 52.
 (pdftex.def)             Requested size: 102.5859pt x 76.93666pt.
 <Images/AppendixD/sentence_based/arg_vs_non-arg/LegalBERT/loss_curves.png, id=2
-163, 578.16pt x 433.62pt>
+164, 578.16pt x 433.62pt>
 File: Images/AppendixD/sentence_based/arg_vs_non-arg/LegalBERT/loss_curves.png 
 Graphic file (type png)
 <use Images/AppendixD/sentence_based/arg_vs_non-arg/LegalBERT/loss_curves.png>
@@ -2065,7 +2065,7 @@ Package pdftex.def Info: Images/AppendixD/sentence_based/arg_vs_non-arg/LegalBE
 RT/loss_curves.png  used on input line 58.
 (pdftex.def)             Requested size: 102.5859pt x 76.93666pt.
 <Images/AppendixD/sentence_based/arg_vs_non-arg/RoBERTa/loss_curves.png, id=216
-4, 578.16pt x 433.62pt>
+5, 578.16pt x 433.62pt>
 File: Images/AppendixD/sentence_based/arg_vs_non-arg/RoBERTa/loss_curves.png Gr
 aphic file (type png)
 <use Images/AppendixD/sentence_based/arg_vs_non-arg/RoBERTa/loss_curves.png>
@@ -2073,7 +2073,7 @@ Package pdftex.def Info: Images/AppendixD/sentence_based/arg_vs_non-arg/RoBERTa
 /loss_curves.png  used on input line 64.
 (pdftex.def)             Requested size: 102.5859pt x 76.93666pt.
 <Images/AppendixD/sentence_based/prem_vs_conc/BERT/confusion_matrix.png, id=216
-5, 578.16pt x 433.62pt>
+6, 578.16pt x 433.62pt>
 File: Images/AppendixD/sentence_based/prem_vs_conc/BERT/confusion_matrix.png Gr
 aphic file (type png)
 <use Images/AppendixD/sentence_based/prem_vs_conc/BERT/confusion_matrix.png>
@@ -2081,7 +2081,7 @@ Package pdftex.def Info: Images/AppendixD/sentence_based/prem_vs_conc/BERT/conf
 usion_matrix.png  used on input line 78.
 (pdftex.def)             Requested size: 102.5859pt x 76.93666pt.
 <Images/AppendixD/sentence_based/prem_vs_conc/InCaseLawBERT/confusion_matrix.pn
-g, id=2166, 578.16pt x 433.62pt>
+g, id=2167, 578.16pt x 433.62pt>
 File: Images/AppendixD/sentence_based/prem_vs_conc/InCaseLawBERT/confusion_matr
 ix.png Graphic file (type png)
 <use Images/AppendixD/sentence_based/prem_vs_conc/InCaseLawBERT/confusion_matri
@@ -2090,7 +2090,7 @@ Package pdftex.def Info: Images/AppendixD/sentence_based/prem_vs_conc/InCaseLaw
 BERT/confusion_matrix.png  used on input line 84.
 (pdftex.def)             Requested size: 102.5859pt x 76.93666pt.
 <Images/AppendixD/sentence_based/prem_vs_conc/LegalBERT/confusion_matrix.png, i
-d=2167, 578.16pt x 433.62pt>
+d=2168, 578.16pt x 433.62pt>
 File: Images/AppendixD/sentence_based/prem_vs_conc/LegalBERT/confusion_matrix.p
 ng Graphic file (type png)
 <use Images/AppendixD/sentence_based/prem_vs_conc/LegalBERT/confusion_matrix.pn
@@ -2099,7 +2099,7 @@ Package pdftex.def Info: Images/AppendixD/sentence_based/prem_vs_conc/LegalBERT
 /confusion_matrix.png  used on input line 90.
 (pdftex.def)             Requested size: 102.5859pt x 76.93666pt.
 <Images/AppendixD/sentence_based/prem_vs_conc/RoBERTa/confusion_matrix.png, id=
-2168, 578.16pt x 433.62pt>
+2169, 578.16pt x 433.62pt>
 File: Images/AppendixD/sentence_based/prem_vs_conc/RoBERTa/confusion_matrix.png
  Graphic file (type png)
 <use Images/AppendixD/sentence_based/prem_vs_conc/RoBERTa/confusion_matrix.png>
@@ -2107,7 +2107,7 @@ File: Images/AppendixD/sentence_based/prem_vs_conc/RoBERTa/confusion_matrix.png
 Package pdftex.def Info: Images/AppendixD/sentence_based/prem_vs_conc/RoBERTa/c
 onfusion_matrix.png  used on input line 96.
 (pdftex.def)             Requested size: 102.5859pt x 76.93666pt.
-<Images/AppendixD/sentence_based/prem_vs_conc/BERT/loss_curves.png, id=2169, 57
+<Images/AppendixD/sentence_based/prem_vs_conc/BERT/loss_curves.png, id=2170, 57
 8.16pt x 433.62pt>
 File: Images/AppendixD/sentence_based/prem_vs_conc/BERT/loss_curves.png Graphic
  file (type png)
@@ -2116,7 +2116,7 @@ Package pdftex.def Info: Images/AppendixD/sentence_based/prem_vs_conc/BERT/loss
 _curves.png  used on input line 104.
 (pdftex.def)             Requested size: 102.5859pt x 76.93666pt.
 <Images/AppendixD/sentence_based/prem_vs_conc/InCaseLawBERT/loss_curves.png, id
-=2170, 578.16pt x 433.62pt>
+=2171, 578.16pt x 433.62pt>
 File: Images/AppendixD/sentence_based/prem_vs_conc/InCaseLawBERT/loss_curves.pn
 g Graphic file (type png)
 <use Images/AppendixD/sentence_based/prem_vs_conc/InCaseLawBERT/loss_curves.png
@@ -2125,14 +2125,14 @@ Package pdftex.def Info: Images/AppendixD/sentence_based/prem_vs_conc/InCaseLaw
 BERT/loss_curves.png  used on input line 110.
 (pdftex.def)             Requested size: 102.5859pt x 76.93666pt.
 <Images/AppendixD/sentence_based/prem_vs_conc/LegalBERT/loss_curves.png, id=217
-1, 578.16pt x 433.62pt>
+2, 578.16pt x 433.62pt>
 File: Images/AppendixD/sentence_based/prem_vs_conc/LegalBERT/loss_curves.png Gr
 aphic file (type png)
 <use Images/AppendixD/sentence_based/prem_vs_conc/LegalBERT/loss_curves.png>
 Package pdftex.def Info: Images/AppendixD/sentence_based/prem_vs_conc/LegalBERT
 /loss_curves.png  used on input line 116.
 (pdftex.def)             Requested size: 102.5859pt x 76.93666pt.
-<Images/AppendixD/sentence_based/prem_vs_conc/RoBERTa/loss_curves.png, id=2172,
+<Images/AppendixD/sentence_based/prem_vs_conc/RoBERTa/loss_curves.png, id=2173,
  578.16pt x 433.62pt>
 File: Images/AppendixD/sentence_based/prem_vs_conc/RoBERTa/loss_curves.png Grap
 hic file (type png)
@@ -2140,7 +2140,7 @@ hic file (type png)
 Package pdftex.def Info: Images/AppendixD/sentence_based/prem_vs_conc/RoBERTa/l
 oss_curves.png  used on input line 122.
 (pdftex.def)             Requested size: 102.5859pt x 76.93666pt.
-<Images/AppendixD/ucreat/arg_vs__non-arg/BERT_confusion_matrix.png, id=2173, 57
+<Images/AppendixD/ucreat/arg_vs__non-arg/BERT_confusion_matrix.png, id=2174, 57
 8.16pt x 433.62pt>
 File: Images/AppendixD/ucreat/arg_vs__non-arg/BERT_confusion_matrix.png Graphic
  file (type png)
@@ -2149,7 +2149,7 @@ Package pdftex.def Info: Images/AppendixD/ucreat/arg_vs__non-arg/BERT_confusion
 _matrix.png  used on input line 136.
 (pdftex.def)             Requested size: 102.5859pt x 76.93666pt.
 <Images/AppendixD/ucreat/arg_vs__non-arg/LegalBERT_confusion_matrix.png, id=217
-4, 578.16pt x 433.62pt>
+5, 578.16pt x 433.62pt>
 File: Images/AppendixD/ucreat/arg_vs__non-arg/LegalBERT_confusion_matrix.png Gr
 aphic file (type png)
 <use Images/AppendixD/ucreat/arg_vs__non-arg/LegalBERT_confusion_matrix.png>
@@ -2157,7 +2157,7 @@ Package pdftex.def Info: Images/AppendixD/ucreat/arg_vs__non-arg/LegalBERT_conf
 usion_matrix.png  used on input line 142.
 (pdftex.def)             Requested size: 102.5859pt x 76.93666pt.
 <Images/AppendixD/ucreat/arg_vs__non-arg/InCaseLawBERT_confusion_matrix.png, id
-=2175, 578.16pt x 433.62pt>
+=2176, 578.16pt x 433.62pt>
 File: Images/AppendixD/ucreat/arg_vs__non-arg/InCaseLawBERT_confusion_matrix.pn
 g Graphic file (type png)
 <use Images/AppendixD/ucreat/arg_vs__non-arg/InCaseLawBERT_confusion_matrix.png
@@ -2165,7 +2165,7 @@ g Graphic file (type png)
 Package pdftex.def Info: Images/AppendixD/ucreat/arg_vs__non-arg/InCaseLawBERT_
 confusion_matrix.png  used on input line 148.
 (pdftex.def)             Requested size: 102.5859pt x 76.93666pt.
-<Images/AppendixD/ucreat/arg_vs__non-arg/RoBERTa_confusion_matrix.png, id=2176,
+<Images/AppendixD/ucreat/arg_vs__non-arg/RoBERTa_confusion_matrix.png, id=2177,
  578.16pt x 433.62pt>
 File: Images/AppendixD/ucreat/arg_vs__non-arg/RoBERTa_confusion_matrix.png Grap
 hic file (type png)
@@ -2178,7 +2178,7 @@ Overfull \hbox (3.12366pt too wide) in paragraph at lines 162--162
 []\T1/cmr/bx/n/17.28 U-CREAT Events: Ar-gu-ment Com-po-nent Clas-
  []
 
-<Images/AppendixD/ucreat/prem_vs__conc/BERT_confusion_matrix.png, id=2177, 578.
+<Images/AppendixD/ucreat/prem_vs__conc/BERT_confusion_matrix.png, id=2178, 578.
 16pt x 433.62pt>
 File: Images/AppendixD/ucreat/prem_vs__conc/BERT_confusion_matrix.png Graphic f
 ile (type png)
@@ -2186,7 +2186,7 @@ ile (type png)
 Package pdftex.def Info: Images/AppendixD/ucreat/prem_vs__conc/BERT_confusion_m
 atrix.png  used on input line 168.
 (pdftex.def)             Requested size: 102.5859pt x 76.93666pt.
-<Images/AppendixD/ucreat/prem_vs__conc/LegalBERT_confusion_matrix.png, id=2178,
+<Images/AppendixD/ucreat/prem_vs__conc/LegalBERT_confusion_matrix.png, id=2179,
  578.16pt x 433.62pt>
 File: Images/AppendixD/ucreat/prem_vs__conc/LegalBERT_confusion_matrix.png Grap
 hic file (type png)
@@ -2195,14 +2195,14 @@ Package pdftex.def Info: Images/AppendixD/ucreat/prem_vs__conc/LegalBERT_confus
 ion_matrix.png  used on input line 174.
 (pdftex.def)             Requested size: 102.5859pt x 76.93666pt.
 <Images/AppendixD/ucreat/prem_vs__conc/InCaseLawBERT_confusion_matrix.png, id=2
-179, 578.16pt x 433.62pt>
+180, 578.16pt x 433.62pt>
 File: Images/AppendixD/ucreat/prem_vs__conc/InCaseLawBERT_confusion_matrix.png 
 Graphic file (type png)
 <use Images/AppendixD/ucreat/prem_vs__conc/InCaseLawBERT_confusion_matrix.png>
 Package pdftex.def Info: Images/AppendixD/ucreat/prem_vs__conc/InCaseLawBERT_co
 nfusion_matrix.png  used on input line 180.
 (pdftex.def)             Requested size: 102.5859pt x 76.93666pt.
-<Images/AppendixD/ucreat/prem_vs__conc/RoBERTa_confusion_matrix.png, id=2180, 5
+<Images/AppendixD/ucreat/prem_vs__conc/RoBERTa_confusion_matrix.png, id=2181, 5
 78.16pt x 433.62pt>
 File: Images/AppendixD/ucreat/prem_vs__conc/RoBERTa_confusion_matrix.png Graphi
 c file (type png)
@@ -2233,7 +2233,7 @@ reat/arg_vs__non-arg/LegalBERT_confusion_matrix.png> <./Images/AppendixD/ucreat
 /arg_vs__non-arg/InCaseLawBERT_confusion_matrix.png> <./Images/AppendixD/ucreat
 /arg_vs__non-arg/RoBERTa_confusion_matrix.png>]
 <Images/AppendixD/ucreat/prem_vs__conc_vs__na/BERT_confusion_matrix.png, id=221
-1, 722.7pt x 578.16pt>
+2, 722.7pt x 578.16pt>
 File: Images/AppendixD/ucreat/prem_vs__conc_vs__na/BERT_confusion_matrix.png Gr
 aphic file (type png)
 <use Images/AppendixD/ucreat/prem_vs__conc_vs__na/BERT_confusion_matrix.png>
@@ -2241,7 +2241,7 @@ Package pdftex.def Info: Images/AppendixD/ucreat/prem_vs__conc_vs__na/BERT_conf
 usion_matrix.png  used on input line 200.
 (pdftex.def)             Requested size: 102.5859pt x 82.06224pt.
 <Images/AppendixD/ucreat/prem_vs__conc_vs__na/LegalBERT_confusion_matrix.png, i
-d=2212, 722.7pt x 578.16pt>
+d=2213, 722.7pt x 578.16pt>
 File: Images/AppendixD/ucreat/prem_vs__conc_vs__na/LegalBERT_confusion_matrix.p
 ng Graphic file (type png)
 <use Images/AppendixD/ucreat/prem_vs__conc_vs__na/LegalBERT_confusion_matrix.pn
@@ -2250,7 +2250,7 @@ Package pdftex.def Info: Images/AppendixD/ucreat/prem_vs__conc_vs__na/LegalBERT
 _confusion_matrix.png  used on input line 206.
 (pdftex.def)             Requested size: 102.5859pt x 82.06224pt.
 <Images/AppendixD/ucreat/prem_vs__conc_vs__na/InCaseLawBERT_confusion_matrix.pn
-g, id=2213, 722.7pt x 578.16pt>
+g, id=2214, 722.7pt x 578.16pt>
 File: Images/AppendixD/ucreat/prem_vs__conc_vs__na/InCaseLawBERT_confusion_matr
 ix.png Graphic file (type png)
 <use Images/AppendixD/ucreat/prem_vs__conc_vs__na/InCaseLawBERT_confusion_matri
@@ -2259,7 +2259,7 @@ Package pdftex.def Info: Images/AppendixD/ucreat/prem_vs__conc_vs__na/InCaseLaw
 BERT_confusion_matrix.png  used on input line 212.
 (pdftex.def)             Requested size: 102.5859pt x 82.06224pt.
 <Images/AppendixD/ucreat/prem_vs__conc_vs__na/RoBERTa_confusion_matrix.png, id=
-2214, 722.7pt x 578.16pt>
+2215, 722.7pt x 578.16pt>
 File: Images/AppendixD/ucreat/prem_vs__conc_vs__na/RoBERTa_confusion_matrix.png
  Graphic file (type png)
 <use Images/AppendixD/ucreat/prem_vs__conc_vs__na/RoBERTa_confusion_matrix.png>
@@ -2267,7 +2267,7 @@ File: Images/AppendixD/ucreat/prem_vs__conc_vs__na/RoBERTa_confusion_matrix.png
 Package pdftex.def Info: Images/AppendixD/ucreat/prem_vs__conc_vs__na/RoBERTa_c
 onfusion_matrix.png  used on input line 218.
 (pdftex.def)             Requested size: 102.5859pt x 82.06224pt.
-<Images/AppendixD/ucreat/relation/RGCN_confusion_matrix.png, id=2215, 722.7pt x
+<Images/AppendixD/ucreat/relation/RGCN_confusion_matrix.png, id=2216, 722.7pt x
  578.16pt>
 File: Images/AppendixD/ucreat/relation/RGCN_confusion_matrix.png Graphic file (
 type png)
@@ -2275,7 +2275,7 @@ type png)
 Package pdftex.def Info: Images/AppendixD/ucreat/relation/RGCN_confusion_matrix
 .png  used on input line 232.
 (pdftex.def)             Requested size: 192.34288pt x 153.87332pt.
-<Images/AppendixD/ucreat/relation/RGCN_learning_curve.png, id=2216, 578.16pt x 
+<Images/AppendixD/ucreat/relation/RGCN_learning_curve.png, id=2217, 578.16pt x 
 433.62pt>
 File: Images/AppendixD/ucreat/relation/RGCN_learning_curve.png Graphic file (ty
 pe png)
@@ -2284,7 +2284,7 @@ Package pdftex.def Info: Images/AppendixD/ucreat/relation/RGCN_learning_curve.p
 ng  used on input line 238.
 (pdftex.def)             Requested size: 192.34288pt x 144.25293pt.
 <Images/AppendixD/updated_events/arg_vs__non-arg/BERT_confusion_matrix.png, id=
-2217, 578.16pt x 433.62pt>
+2218, 578.16pt x 433.62pt>
 File: Images/AppendixD/updated_events/arg_vs__non-arg/BERT_confusion_matrix.png
  Graphic file (type png)
 <use Images/AppendixD/updated_events/arg_vs__non-arg/BERT_confusion_matrix.png>
@@ -2293,7 +2293,7 @@ Package pdftex.def Info: Images/AppendixD/updated_events/arg_vs__non-arg/BERT_c
 onfusion_matrix.png  used on input line 252.
 (pdftex.def)             Requested size: 102.5859pt x 76.93666pt.
 <Images/AppendixD/updated_events/arg_vs__non-arg/LegalBERT_confusion_matrix.png
-, id=2218, 578.16pt x 433.62pt>
+, id=2219, 578.16pt x 433.62pt>
 File: Images/AppendixD/updated_events/arg_vs__non-arg/LegalBERT_confusion_matri
 x.png Graphic file (type png)
 <use Images/AppendixD/updated_events/arg_vs__non-arg/LegalBERT_confusion_matrix
@@ -2302,7 +2302,7 @@ Package pdftex.def Info: Images/AppendixD/updated_events/arg_vs__non-arg/LegalB
 ERT_confusion_matrix.png  used on input line 258.
 (pdftex.def)             Requested size: 102.5859pt x 76.93666pt.
 <Images/AppendixD/updated_events/arg_vs__non-arg/InCaseLawBERT_confusion_matrix
-.png, id=2219, 578.16pt x 433.62pt>
+.png, id=2220, 578.16pt x 433.62pt>
 File: Images/AppendixD/updated_events/arg_vs__non-arg/InCaseLawBERT_confusion_m
 atrix.png Graphic file (type png)
 <use Images/AppendixD/updated_events/arg_vs__non-arg/InCaseLawBERT_confusion_ma
@@ -2311,7 +2311,7 @@ Package pdftex.def Info: Images/AppendixD/updated_events/arg_vs__non-arg/InCase
 LawBERT_confusion_matrix.png  used on input line 264.
 (pdftex.def)             Requested size: 102.5859pt x 76.93666pt.
 <Images/AppendixD/updated_events/arg_vs__non-arg/RoBERTa_confusion_matrix.png, 
-id=2220, 578.16pt x 433.62pt>
+id=2221, 578.16pt x 433.62pt>
 File: Images/AppendixD/updated_events/arg_vs__non-arg/RoBERTa_confusion_matrix.
 png Graphic file (type png)
 <use Images/AppendixD/updated_events/arg_vs__non-arg/RoBERTa_confusion_matrix.p
@@ -2323,7 +2323,7 @@ a_confusion_matrix.png  used on input line 270.
 ages/AppendixD/ucreat/prem_vs__conc/LegalBERT_confusion_matrix.png> <./Images/A
 ppendixD/ucreat/prem_vs__conc/InCaseLawBERT_confusion_matrix.png> <./Images/App
 endixD/ucreat/prem_vs__conc/RoBERTa_confusion_matrix.png>]
-<Images/AppendixD/updated_events/relation/RGCN_confusion_matrix.png, id=2229, 7
+<Images/AppendixD/updated_events/relation/RGCN_confusion_matrix.png, id=2230, 7
 22.7pt x 578.16pt>
 File: Images/AppendixD/updated_events/relation/RGCN_confusion_matrix.png Graphi
 c file (type png)
@@ -2331,7 +2331,7 @@ c file (type png)
 Package pdftex.def Info: Images/AppendixD/updated_events/relation/RGCN_confusio
 n_matrix.png  used on input line 284.
 (pdftex.def)             Requested size: 192.34288pt x 153.87332pt.
-<Images/AppendixD/updated_events/relation/RGCN_learning_curve.png, id=2230, 578
+<Images/AppendixD/updated_events/relation/RGCN_learning_curve.png, id=2231, 578
 .16pt x 433.62pt>
 File: Images/AppendixD/updated_events/relation/RGCN_learning_curve.png Graphic 
 file (type png)
@@ -2340,7 +2340,7 @@ Package pdftex.def Info: Images/AppendixD/updated_events/relation/RGCN_learning
 _curve.png  used on input line 290.
 (pdftex.def)             Requested size: 192.34288pt x 144.25293pt.
 <Images/AppendixD/llm_llama/Argumentative Clause Classification (llama-3-8b-ins
-truct, without case file context, few-shot).png, id=2231, 578.16pt x 433.62pt>
+truct, without case file context, few-shot).png, id=2232, 578.16pt x 433.62pt>
 File: Images/AppendixD/llm_llama/Argumentative Clause Classification (llama-3-8
 b-instruct, without case file context, few-shot).png Graphic file (type png)
 <use Images/AppendixD/llm_llama/Argumentative Clause Classification (llama-3-8b
@@ -2350,7 +2350,7 @@ fication (llama-3-8b-instruct, without case file context, few-shot).png  used o
 n input line 304.
 (pdftex.def)             Requested size: 102.5859pt x 76.93666pt.
 <Images/AppendixD/llm_llama/Argumentative Clause Classification (llama-3-8b-ins
-truct, without case file context, zero-shot).png, id=2232, 578.16pt x 433.62pt>
+truct, without case file context, zero-shot).png, id=2233, 578.16pt x 433.62pt>
 
 File: Images/AppendixD/llm_llama/Argumentative Clause Classification (llama-3-8
 b-instruct, without case file context, zero-shot).png Graphic file (type png)
@@ -2361,7 +2361,7 @@ fication (llama-3-8b-instruct, without case file context, zero-shot).png  used
 on input line 310.
 (pdftex.def)             Requested size: 102.5859pt x 76.93666pt.
 <Images/AppendixD/llm_llama/Argumentative Component Classification (llama-3-8b-
-instruct, without case file context, few-shot).png, id=2233, 578.16pt x 433.62p
+instruct, without case file context, few-shot).png, id=2234, 578.16pt x 433.62p
 t>
 File: Images/AppendixD/llm_llama/Argumentative Component Classification (llama-
 3-8b-instruct, without case file context, few-shot).png Graphic file (type png)
@@ -2378,7 +2378,7 @@ Underfull \hbox (badness 1845) in paragraph at lines 317--317
  []
 
 <Images/AppendixD/llm_llama/Argumentative Component Classification (llama-3-8b-
-instruct, without case file context, zero-shot).png, id=2234, 578.16pt x 433.62
+instruct, without case file context, zero-shot).png, id=2235, 578.16pt x 433.62
 pt>
 File: Images/AppendixD/llm_llama/Argumentative Component Classification (llama-
 3-8b-instruct, without case file context, zero-shot).png Graphic file (type png
@@ -2395,7 +2395,7 @@ Underfull \hbox (badness 1496) in paragraph at lines 323--323
  []
 
 <Images/AppendixD/llm_llama/Three-Way Classification (llama-3-8b-instruct, with
-out case file context, few-shot).png, id=2235, 578.16pt x 433.62pt>
+out case file context, few-shot).png, id=2236, 578.16pt x 433.62pt>
 File: Images/AppendixD/llm_llama/Three-Way Classification (llama-3-8b-instruct,
  without case file context, few-shot).png Graphic file (type png)
 <use Images/AppendixD/llm_llama/Three-Way Classification (llama-3-8b-instruct, 
@@ -2410,7 +2410,7 @@ Underfull \hbox (badness 6825) in paragraph at lines 331--331
  []
 
 <Images/AppendixD/llm_llama/Three-Way Classification (llama-3-8b-instruct, with
-out case file context, zero-shot).png, id=2236, 578.16pt x 433.62pt>
+out case file context, zero-shot).png, id=2237, 578.16pt x 433.62pt>
 File: Images/AppendixD/llm_llama/Three-Way Classification (llama-3-8b-instruct,
  without case file context, zero-shot).png Graphic file (type png)
 <use Images/AppendixD/llm_llama/Three-Way Classification (llama-3-8b-instruct, 
@@ -2425,7 +2425,7 @@ Underfull \hbox (badness 7451) in paragraph at lines 337--337
  []
 
 <Images/AppendixD/llm_llama/Relation Classification (meta-llama3-8b-instruct, w
-ithout case file context, few-shot).png, id=2237, 722.7pt x 578.16pt>
+ithout case file context, few-shot).png, id=2238, 722.7pt x 578.16pt>
 File: Images/AppendixD/llm_llama/Relation Classification (meta-llama3-8b-instru
 ct, without case file context, few-shot).png Graphic file (type png)
 <use Images/AppendixD/llm_llama/Relation Classification (meta-llama3-8b-instruc
@@ -2440,7 +2440,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 343--343
  []
 
 <Images/AppendixD/llm_llama/Relation Classification (meta-llama3-8b-instruct, w
-ithout case file context, zero-shot).png, id=2238, 722.7pt x 578.16pt>
+ithout case file context, zero-shot).png, id=2239, 722.7pt x 578.16pt>
 File: Images/AppendixD/llm_llama/Relation Classification (meta-llama3-8b-instru
 ct, without case file context, zero-shot).png Graphic file (type png)
 <use Images/AppendixD/llm_llama/Relation Classification (meta-llama3-8b-instruc
@@ -2460,7 +2460,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 349--349
 x.png> <./Images/AppendixD/ucreat/prem_vs__conc_vs__na/RoBERTa_confusion_matrix
 .png> <./Images/AppendixD/ucreat/relation/RGCN_confusion_matrix.png> <./Images/
 AppendixD/ucreat/relation/RGCN_learning_curve.png>]
-<Images/Chapter4/llm_prompting/support_vs_attack_vs_nr.png, id=2249, 722.7pt x 
+<Images/Chapter4/llm_prompting/support_vs_attack_vs_nr.png, id=2250, 722.7pt x 
 578.16pt>
 File: Images/Chapter4/llm_prompting/support_vs_attack_vs_nr.png Graphic file (t
 ype png)
@@ -2498,7 +2498,7 @@ Appendix E.
  E Argument Graph Visualizations
 ------------------------------------------------------------------------------
 <Images/AppendixE/A2008_Commission of the European Communities v Salzgitter AG_
-graph.png, id=2273, 1098.504pt x 736.4313pt>
+graph.png, id=2274, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/A2008_Commission of the European Communities v Salzgitte
 r AG_graph.png Graphic file (type png)
 <use Images/AppendixE/A2008_Commission of the European Communities v Salzgitter
@@ -2507,7 +2507,7 @@ Package pdftex.def Info: Images/AppendixE/A2008_Commission of the European Comm
 unities v Salzgitter AG_graph.png  used on input line 14.
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
 <Images/AppendixE/A2009_3F v Commission of the European Communities_graph.png, 
-id=2274, 1098.504pt x 736.4313pt>
+id=2275, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/A2009_3F v Commission of the European Communities_graph.
 png Graphic file (type png)
 <use Images/AppendixE/A2009_3F v Commission of the European Communities_graph.p
@@ -2516,7 +2516,7 @@ Package pdftex.def Info: Images/AppendixE/A2009_3F v Commission of the European
  Communities_graph.png  used on input line 20.
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
 <Images/AppendixE/A2009_Commission of the European Communities v Koninklijke Fr
-ieslandCampina NV_M_graph.png, id=2275, 1098.504pt x 736.4313pt>
+ieslandCampina NV_M_graph.png, id=2276, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/A2009_Commission of the European Communities v Koninklij
 ke FrieslandCampina NV_M_graph.png Graphic file (type png)
 <use Images/AppendixE/A2009_Commission of the European Communities v Koninklijk
@@ -2525,7 +2525,7 @@ Package pdftex.def Info: Images/AppendixE/A2009_Commission of the European Comm
 unities v Koninklijke FrieslandCampina NV_M_graph.png  used on input line 28.
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
 <Images/AppendixE/A2010_NDSHT Nya Destination Stockholm Hotell & Teaterpaket AB
- v European Commission_graph.png, id=2276, 1098.504pt x 736.4313pt>
+ v European Commission_graph.png, id=2277, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/A2010_NDSHT Nya Destination Stockholm Hotell & Teaterpak
 et AB v European Commission_graph.png Graphic file (type png)
 <use Images/AppendixE/A2010_NDSHT Nya Destination Stockholm Hotell & Teaterpake
@@ -2535,7 +2535,7 @@ Package pdftex.def Info: Images/AppendixE/A2010_NDSHT Nya Destination Stockholm
 .
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
 <Images/AppendixE/A2011_European Commission (C-106_09 P) and Kingdom of Spain (
-C-107_09 P) v Government of Gibraltar.png, id=2277, 1098.504pt x 736.4313pt>
+C-107_09 P) v Government of Gibraltar.png, id=2278, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/A2011_European Commission (C-106_09 P) and Kingdom of Sp
 ain (C-107_09 P) v Government of Gibraltar.png Graphic file (type png)
 <use Images/AppendixE/A2011_European Commission (C-106_09 P) and Kingdom of Spa
@@ -2545,7 +2545,7 @@ Package pdftex.def Info: Images/AppendixE/A2011_European Commission (C-106_09 P
 t line 42.
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
 <Images/AppendixE/A2012_BNP Paribas and Banca Nazionale del Lavoro SpA (BNL) v 
-European Commission_graph.png, id=2278, 1098.504pt x 736.4313pt>
+European Commission_graph.png, id=2279, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/A2012_BNP Paribas and Banca Nazionale del Lavoro SpA (BN
 L) v European Commission_graph.png Graphic file (type png)
 <use Images/AppendixE/A2012_BNP Paribas and Banca Nazionale del Lavoro SpA (BNL
@@ -2554,7 +2554,7 @@ Package pdftex.def Info: Images/AppendixE/A2012_BNP Paribas and Banca Nazionale
  del Lavoro SpA (BNL) v European Commission_graph.png  used on input line 48.
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
 <Images/AppendixE/A2013_European Commission v Ireland and Others_graph.png, id=
-2279, 1098.504pt x 736.4313pt>
+2280, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/A2013_European Commission v Ireland and Others_graph.png
  Graphic file (type png)
 <use Images/AppendixE/A2013_European Commission v Ireland and Others_graph.png>
@@ -2563,7 +2563,7 @@ Package pdftex.def Info: Images/AppendixE/A2013_European Commission v Ireland a
 nd Others_graph.png  used on input line 60.
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
 <Images/AppendixE/A2013_Frucona Košice a.s. v European Commission_graph.png, i
-d=2280, 1098.504pt x 736.4313pt>
+d=2281, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/A2013_Frucona Košice a.s. v European Commission_graph.p
 ng Graphic file (type png)
 <use Images/AppendixE/A2013_Frucona Košice a.s. v European Commission_graph.pn
@@ -2572,7 +2572,7 @@ Package pdftex.def Info: Images/AppendixE/A2013_Frucona Košice a.s. v European
  Commission_graph.png  used on input line 66.
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
 <Images/AppendixE/A2016_European Commission v Aer Lingus Ltd and Ryanair Design
-ated Activity Company_graph.png, id=2281, 1098.504pt x 736.4313pt>
+ated Activity Company_graph.png, id=2282, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/A2016_European Commission v Aer Lingus Ltd and Ryanair D
 esignated Activity Company_graph.png Graphic file (type png)
 <use Images/AppendixE/A2016_European Commission v Aer Lingus Ltd and Ryanair De
@@ -2582,7 +2582,7 @@ s Ltd and Ryanair Designated Activity Company_graph.png  used on input line 74.
 
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
 <Images/AppendixE/A2016_European_Commission_v_World_Duty_Free_graph.png, id=228
-2, 1098.504pt x 736.4313pt>
+3, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/A2016_European_Commission_v_World_Duty_Free_graph.png Gr
 aphic file (type png)
 <use Images/AppendixE/A2016_European_Commission_v_World_Duty_Free_graph.png>
@@ -2595,7 +2595,7 @@ Underfull \hbox (badness 5771) in paragraph at lines 81--81
  []
 
 <Images/AppendixE/A2017_Ellinikos Chrysos AE Metalleion kai Viomichanias Chryso
-u v European Commission_graph.png, id=2283, 1098.504pt x 736.4313pt>
+u v European Commission_graph.png, id=2284, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/A2017_Ellinikos Chrysos AE Metalleion kai Viomichanias C
 hrysou v European Commission_graph.png Graphic file (type png)
 <use Images/AppendixE/A2017_Ellinikos Chrysos AE Metalleion kai Viomichanias Ch
@@ -2605,7 +2605,7 @@ Package pdftex.def Info: Images/AppendixE/A2017_Ellinikos Chrysos AE Metalleion
 8.
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
 <Images/AppendixE/A2017_European Commission v Italian Republic_DT_graph.png, id
-=2284, 1098.504pt x 736.4313pt>
+=2285, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/A2017_European Commission v Italian Republic_DT_graph.pn
 g Graphic file (type png)
 <use Images/AppendixE/A2017_European Commission v Italian Republic_DT_graph.png
@@ -2614,14 +2614,14 @@ Package pdftex.def Info: Images/AppendixE/A2017_European Commission v Italian R
 epublic_DT_graph.png  used on input line 94.
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
 <Images/AppendixE/A2017_European Commission v TV2_Danmark A_S_graph.png, id=228
-5, 1098.504pt x 736.4313pt>
+6, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/A2017_European Commission v TV2_Danmark A_S_graph.png Gr
 aphic file (type png)
 <use Images/AppendixE/A2017_European Commission v TV2_Danmark A_S_graph.png>
 Package pdftex.def Info: Images/AppendixE/A2017_European Commission v TV2_Danma
 rk A_S_graph.png  used on input line 106.
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
-<Images/AppendixE/A2018_Commission v Spain_graph.png, id=2286, 1098.504pt x 736
+<Images/AppendixE/A2018_Commission v Spain_graph.png, id=2287, 1098.504pt x 736
 .4313pt>
 File: Images/AppendixE/A2018_Commission v Spain_graph.png Graphic file (type pn
 g)
@@ -2629,7 +2629,7 @@ g)
 Package pdftex.def Info: Images/AppendixE/A2018_Commission v Spain_graph.png  u
 sed on input line 112.
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
-<Images/AppendixE/A2018_Dirk Andres v European Commission_graph.png, id=2287, 1
+<Images/AppendixE/A2018_Dirk Andres v European Commission_graph.png, id=2288, 1
 098.504pt x 736.4313pt>
 File: Images/AppendixE/A2018_Dirk Andres v European Commission_graph.png Graphi
 c file (type png)
@@ -2638,7 +2638,7 @@ Package pdftex.def Info: Images/AppendixE/A2018_Dirk Andres v European Commissi
 on_graph.png  used on input line 120.
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
 <Images/AppendixE/A2018_Scuola Elementare Maria Montessori Srl v European Commi
-ssion_graph.png, id=2288, 1098.504pt x 736.4313pt>
+ssion_graph.png, id=2289, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/A2018_Scuola Elementare Maria Montessori Srl v European 
 Commission_graph.png Graphic file (type png)
 <use Images/AppendixE/A2018_Scuola Elementare Maria Montessori Srl v European C
@@ -2647,7 +2647,7 @@ Package pdftex.def Info: Images/AppendixE/A2018_Scuola Elementare Maria Montess
 ori Srl v European Commission_graph.png  used on input line 126.
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
 <Images/AppendixE/R1997_Tiercé Ladbroke SA v Commission of the European Commun
-ities_graph.png, id=2289, 1098.504pt x 736.4313pt>
+ities_graph.png, id=2290, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/R1997_Tiercé Ladbroke SA v Commission of the European C
 ommunities_graph.png Graphic file (type png)
 <use Images/AppendixE/R1997_Tiercé Ladbroke SA v Commission of the European Co
@@ -2656,7 +2656,7 @@ Package pdftex.def Info: Images/AppendixE/R1997_Tiercé Ladbroke SA v Commissio
 n of the European Communities_graph.png  used on input line 134.
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
 <Images/AppendixE/R2000_French Republic v Ladbroke Racing Ltd and Commission of
- the European Communitie_graph.png, id=2290, 1098.504pt x 736.4313pt>
+ the European Communitie_graph.png, id=2291, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/R2000_French Republic v Ladbroke Racing Ltd and Commissi
 on of the European Communitie_graph.png Graphic file (type png)
 <use Images/AppendixE/R2000_French Republic v Ladbroke Racing Ltd and Commissio
@@ -2666,7 +2666,7 @@ ng Ltd and Commission of the European Communitie_graph.png  used on input line
 140.
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
 <Images/AppendixE/R2002_associação dos refinadores de açúcar portugueses_gr
-aph.png, id=2291, 1098.504pt x 736.4313pt>
+aph.png, id=2292, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/R2002_associação dos refinadores de açúcar portugues
 es_graph.png Graphic file (type png)
 <use Images/AppendixE/R2002_associação dos refinadores de açúcar portuguese
@@ -2675,7 +2675,7 @@ Package pdftex.def Info: Images/AppendixE/R2002_associação dos refinadores de
  açúcar portugueses_graph.png  used on input line 152.
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
 <Images/AppendixE/R2004_Daewoo Electronics Manufacturing España SA and Territo
-rio.png, id=2292, 1098.504pt x 736.4313pt>
+rio.png, id=2293, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/R2004_Daewoo Electronics Manufacturing España SA and Te
 rritorio.png Graphic file (type png)
 <use Images/AppendixE/R2004_Daewoo Electronics Manufacturing España SA and Ter
@@ -2684,7 +2684,7 @@ Package pdftex.def Info: Images/AppendixE/R2004_Daewoo Electronics Manufacturin
 g España SA and Territorio.png  used on input line 158.
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
 <Images/AppendixE/R2004_Italian Republic v Commission of the European Communiti
-es_graph.png, id=2293, 1098.504pt x 736.4313pt>
+es_graph.png, id=2294, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/R2004_Italian Republic v Commission of the European Comm
 unities_graph.png Graphic file (type png)
 <use Images/AppendixE/R2004_Italian Republic v Commission of the European Commu
@@ -2692,14 +2692,14 @@ nities_graph.png>
 Package pdftex.def Info: Images/AppendixE/R2004_Italian Republic v Commission o
 f the European Communities_graph.png  used on input line 166.
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
-<Images/AppendixE/R2004_RamondinSA.png, id=2294, 1098.504pt x 736.4313pt>
+<Images/AppendixE/R2004_RamondinSA.png, id=2295, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/R2004_RamondinSA.png Graphic file (type png)
 <use Images/AppendixE/R2004_RamondinSA.png>
 Package pdftex.def Info: Images/AppendixE/R2004_RamondinSA.png  used on input l
 ine 172.
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
 <Images/AppendixE/R2006_European Commission v Italian Republic_graph.png, id=22
-95, 1098.504pt x 736.4313pt>
+96, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/R2006_European Commission v Italian Republic_graph.png G
 raphic file (type png)
 <use Images/AppendixE/R2006_European Commission v Italian Republic_graph.png>
@@ -2707,7 +2707,7 @@ Package pdftex.def Info: Images/AppendixE/R2006_European Commission v Italian R
 epublic_graph.png  used on input line 180.
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
 <Images/AppendixE/R2010_AceaElectrabel Produzione SpA v European Commission_gra
-ph.png, id=2296, 1098.504pt x 736.4313pt>
+ph.png, id=2297, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/R2010_AceaElectrabel Produzione SpA v European Commissio
 n_graph.png Graphic file (type png)
 <use Images/AppendixE/R2010_AceaElectrabel Produzione SpA v European Commission
@@ -2716,7 +2716,7 @@ Package pdftex.def Info: Images/AppendixE/R2010_AceaElectrabel Produzione SpA v
  European Commission_graph.png  used on input line 186.
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
 <Images/AppendixE/R2011_European Commission v Kronoply GmbH & Co_graph.png, id=
-2297, 1098.504pt x 736.4313pt>
+2298, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/R2011_European Commission v Kronoply GmbH & Co_graph.png
  Graphic file (type png)
 <use Images/AppendixE/R2011_European Commission v Kronoply GmbH & Co_graph.png>
@@ -2725,7 +2725,7 @@ Package pdftex.def Info: Images/AppendixE/R2011_European Commission v Kronoply
 GmbH & Co_graph.png  used on input line 198.
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
 <Images/AppendixE/R2011_France Télécom SA v European Commission_graph.png, id
-=2298, 1098.504pt x 736.4313pt>
+=2299, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/R2011_France Télécom SA v European Commission_graph.pn
 g Graphic file (type png)
 <use Images/AppendixE/R2011_France Télécom SA v European Commission_graph.png
@@ -2734,7 +2734,7 @@ Package pdftex.def Info: Images/AppendixE/R2011_France Télécom SA v European
 Commission_graph.png  used on input line 204.
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
 <Images/AppendixE/R2012_European Commission v Électricité de France (EDF)_gra
-ph.png, id=2299, 1098.504pt x 736.4313pt>
+ph.png, id=2300, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/R2012_European Commission v Électricité de France (EDF
 )_graph.png Graphic file (type png)
 <use Images/AppendixE/R2012_European Commission v Électricité de France (EDF)
@@ -2743,7 +2743,7 @@ Package pdftex.def Info: Images/AppendixE/R2012_European Commission v Électric
 ité de France (EDF)_graph.png  used on input line 212.
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
 <Images/AppendixE/R2013_3F, formerly Specialarbejderforbundet i Danmark (SID) v
- European Commission_graph.png, id=2300, 1098.504pt x 736.4313pt>
+ European Commission_graph.png, id=2301, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/R2013_3F, formerly Specialarbejderforbundet i Danmark (S
 ID) v European Commission_graph.png Graphic file (type png)
 <use Images/AppendixE/R2013_3F, formerly Specialarbejderforbundet i Danmark (SI
@@ -2752,7 +2752,7 @@ Package pdftex.def Info: Images/AppendixE/R2013_3F, formerly Specialarbejderfor
 bundet i Danmark (SID) v European Commission_graph.png  used on input line 218.
 
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
-<Images/AppendixE/R2013_Telefónica SA v European Commission_graph.png, id=2301
+<Images/AppendixE/R2013_Telefónica SA v European Commission_graph.png, id=2302
 , 1098.504pt x 736.4313pt>
 File: Images/AppendixE/R2013_Telefónica SA v European Commission_graph.png Gra
 phic file (type png)
@@ -2761,7 +2761,7 @@ Package pdftex.def Info: Images/AppendixE/R2013_Telefónica SA v European Commi
 ssion_graph.png  used on input line 226.
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
 <Images/AppendixE/R2015_European Commission v MOL Magyar Olaj- és Gázipari Ny
-rt_graph.png, id=2302, 1098.504pt x 736.4313pt>
+rt_graph.png, id=2303, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/R2015_European Commission v MOL Magyar Olaj- és Gázipa
 ri Nyrt_graph.png Graphic file (type png)
 <use Images/AppendixE/R2015_European Commission v MOL Magyar Olaj- és Gázipar
@@ -2770,7 +2770,7 @@ Package pdftex.def Info: Images/AppendixE/R2015_European Commission v MOL Magya
 r Olaj- és Gázipari Nyrt_graph.png  used on input line 232.
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
 <Images/AppendixE/R2016_DTS Distribuidora de Televisión Digital_graph.png, id=
-2303, 1098.504pt x 736.4313pt>
+2304, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/R2016_DTS Distribuidora de Televisión Digital_graph.png
  Graphic file (type png)
 <use Images/AppendixE/R2016_DTS Distribuidora de Televisión Digital_graph.png>
@@ -2779,7 +2779,7 @@ Package pdftex.def Info: Images/AppendixE/R2016_DTS Distribuidora de Televisió
 n Digital_graph.png  used on input line 244.
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
 <Images/AppendixE/R2016_European Commission v Hansestadt Lübeck_graph.png, id=
-2304, 1098.504pt x 736.4313pt>
+2305, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/R2016_European Commission v Hansestadt Lübeck_graph.png
  Graphic file (type png)
 <use Images/AppendixE/R2016_European Commission v Hansestadt Lübeck_graph.png>
@@ -2788,7 +2788,7 @@ Package pdftex.def Info: Images/AppendixE/R2016_European Commission v Hansestad
 t Lübeck_graph.png  used on input line 250.
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
 <Images/AppendixE/R2016_Hellenic Republic v European Commission_graph.png, id=2
-305, 1098.504pt x 736.4313pt>
+306, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/R2016_Hellenic Republic v European Commission_graph.png 
 Graphic file (type png)
 <use Images/AppendixE/R2016_Hellenic Republic v European Commission_graph.png>
@@ -2796,7 +2796,7 @@ Package pdftex.def Info: Images/AppendixE/R2016_Hellenic Republic v European Co
 mmission_graph.png  used on input line 258.
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
 <Images/AppendixE/R2016_Netherlands Maritime Technology Association formerly Sc
-heepsbouw Nederland v European Commission_graph.png, id=2306, 1098.504pt x 736.
+heepsbouw Nederland v European Commission_graph.png, id=2307, 1098.504pt x 736.
 4313pt>
 File: Images/AppendixE/R2016_Netherlands Maritime Technology Association former
 ly Scheepsbouw Nederland v European Commission_graph.png Graphic file (type png
@@ -2807,7 +2807,7 @@ Package pdftex.def Info: Images/AppendixE/R2016_Netherlands Maritime Technology
  Association formerly Scheepsbouw Nederland v European Commission_graph.png  us
 ed on input line 264.
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
-<Images/AppendixE/R2016_Orange v European Commission_graph.png, id=2307, 1098.5
+<Images/AppendixE/R2016_Orange v European Commission_graph.png, id=2308, 1098.5
 04pt x 736.4313pt>
 File: Images/AppendixE/R2016_Orange v European Commission_graph.png Graphic fil
 e (type png)
@@ -2816,7 +2816,7 @@ Package pdftex.def Info: Images/AppendixE/R2016_Orange v European Commission_gr
 aph.png  used on input line 272.
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
 <Images/AppendixE/R2017_European Commission v Frucona Košice a_graph.png, id=2
-308, 1098.504pt x 736.4313pt>
+309, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/R2017_European Commission v Frucona Košice a_graph.png 
 Graphic file (type png)
 <use Images/AppendixE/R2017_European Commission v Frucona Košice a_graph.png>
@@ -2829,7 +2829,7 @@ Underfull \hbox (badness 1383) in paragraph at lines 279--279
  []
 
 <Images/AppendixE/R2017_Viasat Broadcasting UK Ltd v European Commission_graph.
-png, id=2309, 1098.504pt x 736.4313pt>
+png, id=2310, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/R2017_Viasat Broadcasting UK Ltd v European Commission_g
 raph.png Graphic file (type png)
 <use Images/AppendixE/R2017_Viasat Broadcasting UK Ltd v European Commission_gr
@@ -2843,7 +2843,7 @@ Underfull \hbox (badness 2181) in paragraph at lines 291--291
  []
 
 <Images/AppendixE/R2021_FVE Holýšov I and Others v Commission_graph.png, id=2
-310, 1098.504pt x 736.4313pt>
+311, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/R2021_FVE Holýšov I and Others v Commission_graph.png 
 Graphic file (type png)
 <use Images/AppendixE/R2021_FVE Holýšov I and Others v Commission_graph.png>
@@ -2851,7 +2851,7 @@ Package pdftex.def Info: Images/AppendixE/R2021_FVE Holýšov I and Others v Co
 mmission_graph.png  used on input line 296.
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
 <Images/AppendixE/R2021_Prosegur Compañía de Seguridad SA, established in Mad
-rid (Spain) v Commission_graph.png, id=2311, 1098.504pt x 736.4313pt>
+rid (Spain) v Commission_graph.png, id=2312, 1098.504pt x 736.4313pt>
 File: Images/AppendixE/R2021_Prosegur Compañía de Seguridad SA, established i
 n Madrid (Spain) v Commission_graph.png Graphic file (type png)
 <use Images/AppendixE/R2021_Prosegur Compañía de Seguridad SA, established in
@@ -2860,7 +2860,7 @@ Package pdftex.def Info: Images/AppendixE/R2021_Prosegur Compañía de Segurida
 d SA, established in Madrid (Spain) v Commission_graph.png  used on input line 
 304.
 (pdftex.def)             Requested size: 205.1653pt x 137.54115pt.
-<Images/AppendixE/R2021_World Duty Free v. Commission_graph.png, id=2312, 1098.
+<Images/AppendixE/R2021_World Duty Free v. Commission_graph.png, id=2313, 1098.
 504pt x 736.4313pt>
 File: Images/AppendixE/R2021_World Duty Free v. Commission_graph.png Graphic fi
 le (type png)
@@ -2985,10 +2985,10 @@ pfb></usr/share/texmf/fonts/type1/public/cm-super/sfti2488.pfb></usr/share/texm
 f/fonts/type1/public/cm-super/sftt0800.pfb></usr/share/texmf/fonts/type1/public
 /cm-super/sftt1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt1095.p
 fb></usr/share/texmf/fonts/type1/public/cm-super/sftt1200.pfb>
-Output written on main.pdf (153 pages, 17516086 bytes).
+Output written on main.pdf (153 pages, 17516053 bytes).
 PDF statistics:
- 2752 PDF objects out of 2984 (max. 8388607)
- 2252 compressed objects within 23 object streams
+ 2753 PDF objects out of 2984 (max. 8388607)
+ 2253 compressed objects within 23 object streams
  648 named destinations out of 1000 (max. 500000)
  1916 words of extra memory for PDF output out of 10000 (max. 10000000)
 
