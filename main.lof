@@ -1,0 +1,52 @@
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {1.1}{\ignorespaces Argumentation Mining Pipeline showing the four tasks addressed in this thesis.}}{4}{figure.caption.17}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Various theories of argumentation and their models.}}{12}{figure.caption.40}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Example of the data structure of the ECHR dataset.}}{24}{figure.caption.67}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Argument graph for \texttt {A2017\_European Commission v Italian Republic}. Premise B18 is supported by fifteen different premises, indicating a key argument in the case's reasoning.}}{30}{figure.caption.75}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Structural patterns in legal argument graphs: (a) Argument Strength, (b) Vulnerability Analysis.}}{32}{figure.caption.78}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Hierarchical structures in legal argument graphs.}}{33}{figure.caption.79}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces This structure captures bifurcated reasoning and highlights where synthesis or focused rebuttal may be required.}}{33}{figure.caption.80}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Cosine similarity heatmaps. (a) TF-IDF: no distinct patterns. (b) Pretrained LegalBERT: high similarity across all arguments. (c) Finetuned LegalBERT: premises cluster together and conclusions cluster together.}}{34}{figure.caption.82}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Class Distribution for the Demosthenes dataset.}}{35}{figure.caption.85}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Text Statistics for the Demosthenes dataset.}}{36}{figure.caption.87}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces Most Frequent Words in Each Class.}}{37}{figure.caption.89}%
+\contentsline {figure}{\numberline {3.10}{\ignorespaces Wordclouds for Non-Argumentative, Premise, and Conclusion.}}{37}{figure.caption.90}%
+\contentsline {figure}{\numberline {3.11}{\ignorespaces Top Key Words for Each Class.}}{38}{figure.caption.93}%
+\contentsline {figure}{\numberline {3.12}{\ignorespaces Readability scores across classes.}}{39}{figure.caption.95}%
+\contentsline {figure}{\numberline {3.13}{\ignorespaces Sentiment scores for Polarity (left) and Subjectivity (right).}}{39}{figure.caption.97}%
+\contentsline {figure}{\numberline {3.14}{\ignorespaces Premise Topic Optimization (3 topics selected).}}{40}{figure.caption.99}%
+\contentsline {figure}{\numberline {3.15}{\ignorespaces Conclusion Topic Optimization (5 topics selected).}}{41}{figure.caption.100}%
+\contentsline {figure}{\numberline {3.16}{\ignorespaces Non-Argumentative Topic Optimization (4 topics selected).}}{41}{figure.caption.101}%
+\contentsline {figure}{\numberline {3.17}{\ignorespaces Clustering analysis of Demosthenes dataset: (a) Spring Layout shows structural argument communities. (b) LegalBERT embeddings show similar clustering. (c) S-BERT clusters by argumentative role (premise vs. conclusion).}}{43}{figure.caption.106}%
+\contentsline {figure}{\numberline {3.18}{\ignorespaces Clustering analysis continued: (a) InCaseLawBERT produces distinct clustering patterns. (b) TF-IDF captures vocabulary-based role distinctions.}}{44}{figure.caption.109}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Example graph data object for a dummy case file (X vs. Y). The P/C/NA graph includes non-argumentative nodes. The P/C graph would not have NA nodes, and node types would be 2d one-hot vectors.}}{57}{figure.caption.130}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Multi-task LegalBERT architecture.}}{60}{figure.caption.137}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces BertHSLN architecture pipeline for rhetorical role labelling.}}{68}{figure.caption.155}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {D.1}{\ignorespaces Confusion matrices (top) and loss curves (bottom) for Argument Clause Classification (sentence-based fine-tuning).}}{109}{figure.caption.396}%
+\contentsline {figure}{\numberline {D.2}{\ignorespaces Confusion matrices (top) and loss curves (bottom) for Argument Component Classification (sentence-based fine-tuning).}}{109}{figure.caption.398}%
+\contentsline {figure}{\numberline {D.3}{\ignorespaces Confusion matrices for Argument Clause Classification using U-CREAT Events.}}{109}{figure.caption.400}%
+\contentsline {figure}{\numberline {D.4}{\ignorespaces Confusion matrices for Argument Component Classification using U-CREAT Events.}}{110}{figure.caption.402}%
+\contentsline {figure}{\numberline {D.5}{\ignorespaces Confusion matrices for Three-way Classification using U-CREAT Events.}}{111}{figure.caption.404}%
+\contentsline {figure}{\numberline {D.6}{\ignorespaces Confusion matrix and learning curves for Relation Prediction with RGCN using U-CREAT Events.}}{111}{figure.caption.406}%
+\contentsline {figure}{\numberline {D.7}{\ignorespaces Confusion matrices for Argument Clause Classification using Updated Events.}}{112}{figure.caption.408}%
+\contentsline {figure}{\numberline {D.8}{\ignorespaces Confusion matrix and learning curves for Relation Prediction with RGCN using Updated Events.}}{112}{figure.caption.410}%
+\contentsline {figure}{\numberline {D.9}{\ignorespaces Confusion matrices for Llama-3-8B-Instruct across all tasks (few-shot and zero-shot).}}{113}{figure.caption.412}%
+\contentsline {figure}{\numberline {D.10}{\ignorespaces Confusion matrix for Gemini Flash 2.5: Relation Classification (zero-shot).}}{113}{figure.caption.414}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {E.1}{\ignorespaces Argument graphs for cases 1--6.}}{115}{figure.caption.416}%
+\contentsline {figure}{\numberline {E.2}{\ignorespaces Argument graphs for cases 7--12.}}{116}{figure.caption.417}%
+\contentsline {figure}{\numberline {E.3}{\ignorespaces Argument graphs for cases 13--18.}}{117}{figure.caption.418}%
+\contentsline {figure}{\numberline {E.4}{\ignorespaces Argument graphs for cases 19--24.}}{118}{figure.caption.419}%
+\contentsline {figure}{\numberline {E.5}{\ignorespaces Argument graphs for cases 25--30.}}{119}{figure.caption.420}%
+\contentsline {figure}{\numberline {E.6}{\ignorespaces Argument graphs for cases 31--36.}}{120}{figure.caption.421}%
+\contentsline {figure}{\numberline {E.7}{\ignorespaces Argument graphs for cases 37--40.}}{121}{figure.caption.422}%
+\addvspace {10\p@ }

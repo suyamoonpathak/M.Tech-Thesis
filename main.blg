@@ -1,0 +1,81 @@
+This is BibTeX, Version 0.99d (TeX Live 2023/Debian)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+A level-1 auxiliary file: title.aux
+The style file: ieeetr.bst
+Database file #1: references.bib
+Repeated entry---line 247 of file references.bib
+ : @article{al2023performance
+ :                           ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 303 of file references.bib
+ : @article{al2023performance
+ :                           ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 352 of file references.bib
+ : @inproceedings{grundler-etal-2022-detecting
+ :                                            ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 385 of file references.bib
+ : @inproceedings{lippi2015argument
+ :                                 ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 413 of file references.bib
+ : @inproceedings{zhang2022decade
+ :                               ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 421 of file references.bib
+ : @inproceedings{palau2009argumentation
+ :                                      ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 636 of file references.bib
+ : @article{mochales2011argumentation
+ :                                   ,
+I'm skipping whatever remains of this entry
+Warning--empty school in rach2023krankheitserfahrung
+Warning--can't use both volume and number fields in nguyen2018argument
+Warning--can't use both volume and number fields in louis2024interpretable
+Warning--empty journal in proianeural
+Warning--empty year in proianeural
+You've used 65 entries,
+            1876 wiz_defined-function locations,
+            845 strings with 17849 characters,
+and the built_in function-call counts, 19217 in all, are:
+= -- 1772
+> -- 943
+< -- 0
++ -- 336
+- -- 271
+* -- 1417
+:= -- 2711
+add.period$ -- 70
+call.type$ -- 65
+change.case$ -- 59
+chr.to.int$ -- 0
+cite$ -- 70
+duplicate$ -- 1012
+empty$ -- 1792
+format.name$ -- 271
+if$ -- 4636
+int.to.chr$ -- 0
+int.to.str$ -- 65
+missing$ -- 62
+newline$ -- 204
+num.names$ -- 77
+pop$ -- 288
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 0
+skip$ -- 678
+stack$ -- 0
+substring$ -- 1131
+swap$ -- 409
+text.length$ -- 0
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 0
+warning$ -- 5
+while$ -- 175
+width$ -- 67
+write$ -- 630
+(There were 7 error messages)

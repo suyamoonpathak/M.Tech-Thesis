@@ -1,0 +1,97 @@
+\chapter{Topic Modeling Detailed Results}
+\label{AppendixF}
+\lhead{Appendix F. \emph{Topic Modeling Results}}
+
+This appendix presents the complete topic modeling results for all algorithms and all three classes (Premise, Conclusion, Non-Argumentative) from the lexical analysis in Chapter~\ref{Chapter3}.
+
+\section{Premise Topics}
+
+\begin{tcolorbox}[colback=gray!3, colframe=gray!40, boxrule=0.3pt, left=3pt, right=3pt, top=3pt, bottom=3pt, title={\small\textbf{Premise Topics}}]
+{\scriptsize
+\begin{tabular}{@{}l p{11cm}@{}}
+\toprule
+\textbf{Algorithm} & \textbf{Top Words} \\
+\midrule
+LDA Topic 1 & court, first, appeal, article, commission, decision, general, law, aid, general court \\
+LDA Topic 2 & commission, paragraph, eu, case, law, case law, judgment, see, cited, state \\
+LDA Topic 3 & general, court, general court, judgment, tax, aid, commission, issue, judgment appeal, measure \\
+\midrule
+LSA Topic 1 & court, commission, judgment, general, appeal, aid, paragraph, case, general court, law \\
+LSA Topic 2 & appeal, first, ground, ground appeal, part, court, judgment appeal, first part, rejected, second \\
+LSA Topic 3 & tax, measure, system, general, issue, goodwill, judgment, general court, reference, measure issue \\
+\midrule
+BERT (2) & T1: court, commission, general, paragraph, judgment, aid, case, appeal, general court, law; T2: ecli eu, ecli, judgment, eu, judgment ecli \\
+\midrule
+RoBERTa (2) & T1: court, commission, general, paragraph, judgment, aid, case, appeal, general court, law; T2: ecli, ecli eu, judgment, judgment ecli, eu \\
+\midrule
+LegalBERT (2) & T1: court, commission, general, paragraph, judgment, aid, case, appeal, general court, law; T2: ecli, ecli eu, judgment, eu, judgment ecli \\
+\midrule
+InCaseLawBERT (3) & T1: judgment, third must, must confer, advantage recipient; T2: ecli eu, ecli, judgment ecli, eu; T3: court, commission, general, paragraph, judgment, aid \\
+\bottomrule
+\end{tabular}
+}
+\end{tcolorbox}
+
+\section{Conclusion Topics}
+
+\begin{tcolorbox}[colback=gray!3, colframe=gray!40, boxrule=0.3pt, left=3pt, right=3pt, top=3pt, bottom=3pt, title={\small\textbf{Conclusion Topics}}]
+{\scriptsize
+\begin{tabular}{@{}l p{11cm}@{}}
+\toprule
+\textbf{Algorithm} & \textbf{Top Words} \\
+\midrule
+LDA Topic 1 & judgment, 4153 judgment, 4153, judgment 29, 29, support appeal, support, relied, follows \\
+LDA Topic 2 & appeal, must, ground, ground appeal, rejected, appeal must, part, must rejected, first, second \\
+LDA Topic 3 & qualifying, arguments, objective, issue, undertakings qualifying, measure issue, compared \\
+LDA Topic 4 & article, court, tfeu, plea well, founded, well founded, well, accordingly, aside, set aside \\
+LDA Topic 5 & appeals must, appeals, must, commission, commission appeals, court, judgment, follows \\
+\midrule
+LSA Topic 1 & ground, ground appeal, appeal, appeal must, rejected, must, first, must rejected, part \\
+LSA Topic 2 & therefore rejected, must therefore, plea must, therefore, plea, second plea, first plea \\
+LSA Topic 3 & single ground, single, part single, part, first part, must therefore, rejected ineffective \\
+\midrule
+BERT (3) & T1: plea, plea must, rejected, must, first plea, therefore rejected; T2: appeal, must, part, ground appeal; T3: appeal, ground, must, ground appeal, appeal must, rejected \\
+\midrule
+RoBERTa (4) & T1: light foregoing, light, foregoing, appeal; T2: appeal, must, ground, second; T3: must, appeal must, rejected, follows; T4: part, ground appeal, first, single ground \\
+\midrule
+LegalBERT (4) & T1: appeal, ground, ground appeal, must, part, single ground; T2: appeal must, ground appeal, must, rejected; T3: follows, ground appeal, rejected, therefore; T4: foregoing, follows foregoing, light foregoing \\
+\midrule
+InCaseLawBERT (2) & T1: foregoing, light foregoing, light, appeal, appeal must; T2: appeal, must, ground, ground appeal, rejected, appeal must \\
+\bottomrule
+\end{tabular}
+}
+\end{tcolorbox}
+
+\section{Non-Argumentative Topics}
+
+\begin{tcolorbox}[colback=gray!3, colframe=gray!40, boxrule=0.3pt, left=3pt, right=3pt, top=3pt, bottom=3pt, title={\small\textbf{Non-Argumentative Topics}}]
+{\scriptsize
+\begin{tabular}{@{}l p{11cm}@{}}
+\toprule
+\textbf{Algorithm} & \textbf{Top Words} \\
+\midrule
+LDA Topic 1 & appeal, court, commission, general, general court, judgment, decision, ground, first \\
+LDA Topic 2 & aid, commission, decision, state, article, state aid, contested, measures, market, tax \\
+LDA Topic 3 & court, judgment, commission, first, case, instance, first instance, general, appeal \\
+LDA Topic 4 & tax, article, commission, law, measure, procedure, scheme, system, issue, companies \\
+\midrule
+LSA Topic 1 & court, judgment, appeal, commission, decision, general, aid, first, general court, article \\
+LSA Topic 2 & judgment, appeal, judgment 16, costs, court, 16, judgment appeal, ecli eu \\
+LSA Topic 3 & judgment, judgment 16, 16, eu, ecli, ecli eu, judgment 11, aid, tax \\
+LSA Topic 4 & costs, article, judgment, pay, party, pay costs, rules, ordered, procedure \\
+\midrule
+BERT (3) & T1: commission, court, appeal, judgment, general, article, aid, first, case, decision; T2: decision, contested decision, contested; T3: signatures, signatures language, language case, english \\
+\midrule
+RoBERTa (3) & T1: court, commission, appeal, judgment, general, article, decision; T2: judgment, ecli, ecli eu, eu, signatures; T3: represented, established, european, sa, acting \\
+\midrule
+LegalBERT (3) & T1: commission, court, appeal, decision, article, general, aid, judgment; T2: judgment, ecli, ecli eu, eu, chamber; T3: language case, signatures, language, english \\
+\midrule
+InCaseLawBERT (3) & T1: commission, court, appeal, judgment, article, general, decision, aid; T2: decision, contested decision, contested; T3: language case, signatures, language, english \\
+\bottomrule
+\end{tabular}
+}
+\end{tcolorbox}
+
+\section{Summary}
+
+Across all algorithms, we observe consistent patterns. Premise topics focus on procedural context (court, commission, appeal, judgment), legal citations (case identifiers like ECLI), and domain-specific terms (tax, measure). Conclusion topics focus on outcome determination (rejected, unfounded), structure markers (ground, appeal, plea), and scope (entirety, foregoing). Non-argumentative topics focus on procedural discussions (court, commission, decision), legal procedure (aid, article, state, measure, scheme), and administrative content (language, signatures). These patterns are consistent across LDA, LSA, and transformer-based topic modeling.

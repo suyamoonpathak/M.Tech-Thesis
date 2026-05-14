@@ -1,0 +1,367 @@
+\chapter{Confusion Matrices and Loss Curves}
+\label{AppendixD}
+\lhead{Appendix D. \emph{Confusion Matrices and Loss Curves}}
+
+\captionsetup{font=small}
+\captionsetup[subfigure]{font=scriptsize}
+
+% Force all subcaptions to uniform 2-line height for alignment
+\newcommand{\twoline}[1]{\parbox[t]{0.24\textwidth}{\centering #1\strut\par\strut}}
+
+This appendix presents the confusion matrices and training loss curves for all models across all tasks and input representations.
+
+%======================================================================
+\section{Sentence-based Fine-tuning: Argument Clause Classification}
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/sentence_based/arg_vs_non-arg/BERT/confusion_matrix.png}
+        \caption{BERT\\~}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/sentence_based/arg_vs_non-arg/InCaseLawBERT/confusion_matrix.png}
+        \caption{InCaseLaw-\\BERT}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/sentence_based/arg_vs_non-arg/LegalBERT/confusion_matrix.png}
+        \caption{LegalBERT\\~}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/sentence_based/arg_vs_non-arg/RoBERTa/confusion_matrix.png}
+        \caption{RoBERTa\\~}
+    \end{subfigure}
+
+    \vspace{-5pt}
+
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/sentence_based/arg_vs_non-arg/BERT/loss_curves.png}
+        \caption{BERT\\~}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/sentence_based/arg_vs_non-arg/InCaseLawBERT/loss_curves.png}
+        \caption{InCaseLaw-\\BERT}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/sentence_based/arg_vs_non-arg/LegalBERT/loss_curves.png}
+        \caption{LegalBERT\\~}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/sentence_based/arg_vs_non-arg/RoBERTa/loss_curves.png}
+        \caption{RoBERTa\\~}
+    \end{subfigure}
+    \caption{Confusion matrices (top) and loss curves (bottom) for Argument Clause Classification (sentence-based fine-tuning).}
+    \label{fig:app_clause_cm_loss_sent}
+\end{figure}
+
+%======================================================================
+\section{Sentence-based Fine-tuning: Argument Component Classification}
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/sentence_based/prem_vs_conc/BERT/confusion_matrix.png}
+        \caption{BERT\\~}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/sentence_based/prem_vs_conc/InCaseLawBERT/confusion_matrix.png}
+        \caption{InCaseLaw-\\BERT}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/sentence_based/prem_vs_conc/LegalBERT/confusion_matrix.png}
+        \caption{LegalBERT\\~}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/sentence_based/prem_vs_conc/RoBERTa/confusion_matrix.png}
+        \caption{RoBERTa\\~}
+    \end{subfigure}
+
+    \vspace{-5pt}
+
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/sentence_based/prem_vs_conc/BERT/loss_curves.png}
+        \caption{BERT\\~}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/sentence_based/prem_vs_conc/InCaseLawBERT/loss_curves.png}
+        \caption{InCaseLaw-\\BERT}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/sentence_based/prem_vs_conc/LegalBERT/loss_curves.png}
+        \caption{LegalBERT\\~}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/sentence_based/prem_vs_conc/RoBERTa/loss_curves.png}
+        \caption{RoBERTa\\~}
+    \end{subfigure}
+    \caption{Confusion matrices (top) and loss curves (bottom) for Argument Component Classification (sentence-based fine-tuning).}
+    \label{fig:app_comp_cm_loss_sent}
+\end{figure}
+
+%======================================================================
+\section{U-CREAT Events: Argument Clause Classification}
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/ucreat/arg_vs__non-arg/BERT_confusion_matrix.png}
+        \caption{BERT\\~}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/ucreat/arg_vs__non-arg/LegalBERT_confusion_matrix.png}
+        \caption{LegalBERT\\~}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/ucreat/arg_vs__non-arg/InCaseLawBERT_confusion_matrix.png}
+        \caption{InCaseLaw-\\BERT}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/ucreat/arg_vs__non-arg/RoBERTa_confusion_matrix.png}
+        \caption{RoBERTa\\~}
+    \end{subfigure}
+    \caption{Confusion matrices for Argument Clause Classification using U-CREAT Events.}
+    \label{fig:app_clause_cm_ucreat}
+\end{figure}
+
+%======================================================================
+\section{U-CREAT Events: Argument Component Classification}
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/ucreat/prem_vs__conc/BERT_confusion_matrix.png}
+        \caption{BERT\\~}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/ucreat/prem_vs__conc/LegalBERT_confusion_matrix.png}
+        \caption{LegalBERT\\~}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/ucreat/prem_vs__conc/InCaseLawBERT_confusion_matrix.png}
+        \caption{InCaseLaw-\\BERT}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/ucreat/prem_vs__conc/RoBERTa_confusion_matrix.png}
+        \caption{RoBERTa\\~}
+    \end{subfigure}
+    \caption{Confusion matrices for Argument Component Classification using U-CREAT Events.}
+    \label{fig:app_comp_cm_ucreat}
+\end{figure}
+
+%======================================================================
+\section{U-CREAT Events: Three-way Classification}
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/ucreat/prem_vs__conc_vs__na/BERT_confusion_matrix.png}
+        \caption{BERT\\~}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/ucreat/prem_vs__conc_vs__na/LegalBERT_confusion_matrix.png}
+        \caption{LegalBERT\\~}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/ucreat/prem_vs__conc_vs__na/InCaseLawBERT_confusion_matrix.png}
+        \caption{InCaseLaw-\\BERT}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/ucreat/prem_vs__conc_vs__na/RoBERTa_confusion_matrix.png}
+        \caption{RoBERTa\\~}
+    \end{subfigure}
+    \caption{Confusion matrices for Three-way Classification using U-CREAT Events.}
+    \label{fig:app_3way_cm_ucreat}
+\end{figure}
+
+%======================================================================
+\section{U-CREAT Events: Relation Prediction}
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/ucreat/relation/RGCN_confusion_matrix.png}
+        \caption{RGCN Confusion Matrix}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/ucreat/relation/RGCN_learning_curve.png}
+        \caption{RGCN Learning Curves}
+    \end{subfigure}
+    \caption{Confusion matrix and learning curves for Relation Prediction with RGCN using U-CREAT Events.}
+    \label{fig:app_rel_ucreat}
+\end{figure}
+
+%======================================================================
+\section{Updated Events: Argument Clause Classification}
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/updated_events/arg_vs__non-arg/BERT_confusion_matrix.png}
+        \caption{BERT\\~}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/updated_events/arg_vs__non-arg/LegalBERT_confusion_matrix.png}
+        \caption{LegalBERT\\~}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/updated_events/arg_vs__non-arg/InCaseLawBERT_confusion_matrix.png}
+        \caption{InCaseLaw-\\BERT}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/updated_events/arg_vs__non-arg/RoBERTa_confusion_matrix.png}
+        \caption{RoBERTa\\~}
+    \end{subfigure}
+    \caption{Confusion matrices for Argument Clause Classification using Updated Events.}
+    \label{fig:app_clause_cm_updated}
+\end{figure}
+
+%======================================================================
+\section{Updated Events: Relation Prediction}
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/updated_events/relation/RGCN_confusion_matrix.png}
+        \caption{RGCN Confusion Matrix}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/updated_events/relation/RGCN_learning_curve.png}
+        \caption{RGCN Learning Curves}
+    \end{subfigure}
+    \caption{Confusion matrix and learning curves for Relation Prediction with RGCN using Updated Events.}
+    \label{fig:app_rel_updated}
+\end{figure}
+
+%======================================================================
+\section{LLM Prompting: Llama-3-8B-Instruct}
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/llm_llama/Argumentative Clause Classification (llama-3-8b-instruct, without case file context, few-shot).png}
+        \caption{Clause (few-shot)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/llm_llama/Argumentative Clause Classification (llama-3-8b-instruct, without case file context, zero-shot).png}
+        \caption{Clause (zero-shot)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/llm_llama/Argumentative Component Classification (llama-3-8b-instruct, without case file context, few-shot).png}
+        \caption{Component (few-shot)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/llm_llama/Argumentative Component Classification (llama-3-8b-instruct, without case file context, zero-shot).png}
+        \caption{Component (zero-shot)}
+    \end{subfigure}
+
+    \vspace{-5pt}
+
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/llm_llama/Three-Way Classification (llama-3-8b-instruct, without case file context, few-shot).png}
+        \caption{Three-Way (few-shot)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/llm_llama/Three-Way Classification (llama-3-8b-instruct, without case file context, zero-shot).png}
+        \caption{Three-Way (zero-shot)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/llm_llama/Relation Classification (meta-llama3-8b-instruct, without case file context, few-shot).png}
+        \caption{Relation (few-shot)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{AppendixD/llm_llama/Relation Classification (meta-llama3-8b-instruct, without case file context, zero-shot).png}
+        \caption{Relation (zero-shot)}
+    \end{subfigure}
+    \caption{Confusion matrices for Llama-3-8B-Instruct across all tasks (few-shot and zero-shot).}
+    \label{fig:app_llama_all}
+\end{figure}
+
+%======================================================================
+\section{LLM Prompting: Gemini Flash 2.5}
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Chapter4/llm_prompting/support_vs_attack_vs_nr.png}
+        \caption{Relation Classification (zero-shot)}
+    \end{subfigure}
+    \caption{Confusion matrix for Gemini Flash 2.5: Relation Classification (zero-shot).}
+    \label{fig:app_gemini_rel}
+\end{figure}

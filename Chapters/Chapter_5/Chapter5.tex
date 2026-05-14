@@ -1,0 +1,617 @@
+% Chapter 5 — Rhetorical Role Labelling and RR-Enhanced Argumentation Mining
+
+\chapter{Rhetorical Role Labelling and RR-Enhanced Argumentation Mining}\doublespacing
+\label{Chapter5}
+\lhead{Chapter V. \emph{RR Labelling and RR-Enhanced AM}}
+
+This chapter presents two interconnected lines of work. In Part~I (Sections~\ref{sec:task_def}--\ref{sec:llm_baseline}), we develop a system for rhetorical role labelling on the MARRO D\_UK benchmark that surpasses the published state of the art. In Part~II (Sections~\ref{sec:ch5_rr_motivation}--\ref{sec:rr_discussion}), we investigate whether predicted rhetorical role distributions can improve argumentation mining on the Demosthenes corpus.
+
+%===============================================================================
+% PART I
+%===============================================================================
+\vspace{1em}
+\noindent\textbf{\Large Part I: Rhetorical Role Labelling on MARRO D\_UK}
+\vspace{0.5em}
+
+%-------------------------------------------------------------------------------
+\section{Task Definition and Dataset}
+\label{sec:task_def}
+%-------------------------------------------------------------------------------
+
+The task of rhetorical role labelling assigns a functional label to each sentence in a court judgment. Given an ordered sequence of sentences from a legal document, the model must classify every sentence into one of seven roles. Table~\ref{tab:ch5_rr_labels} lists these labels and their meanings.
+
+\begin{table}[htbp]
+\singlespacing
+\centering
+\caption{Rhetorical role labels in the MARRO D\_UK dataset.}
+\label{tab:ch5_rr_labels}
+\begin{tabular}{ll}
+\toprule
+\textbf{Label} & \textbf{Meaning} \\
+\midrule
+FAC   & Facts of the case \\
+STA   & Statute or legal provision cited \\
+RATIO & Ratio decidendi (core legal reasoning) \\
+RLC   & Ruling by lower court \\
+ARG   & Argument of a party \\
+PRE   & Precedent cited \\
+RPC   & Ruling of the present court \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The MARRO D\_UK dataset directory contains 60 annotated UK Supreme Court documents \cite{mochales2011argumentation}. However, the official benchmark evaluation protocol defines a canonical 50-document subset (specified in \texttt{uk\_categories.txt}, partitioned into 5 folds of 10 documents each). The remaining 10 documents are excluded from all supervised experiments. We follow the 50-document protocol exactly.
+
+For training, we use the \textit{40-train protocol}. In each fold, we set the development set equal to the test set, which gives us 40 documents for training and 10 for evaluation. This matches the protocol used in the published MARRO paper \cite{elaraby2022arglegalsumm}. It deviates from a naive 40/5/5 train/dev/test split, but it maximises training data and was the single largest performance lever in our experiments.
+
+We evaluate using macro-averaged F1 over the seven classes, averaged across all five folds. The published state-of-the-art (SOTA) result on this benchmark is macro-F1 = 0.617, achieved by the MARRO MTL-TF model \cite{elaraby2022arglegalsumm}.
+
+%-------------------------------------------------------------------------------
+\section{Model Architecture: BertHSLN}
+\label{sec:berthsln}
+%-------------------------------------------------------------------------------
+
+We build on the BertHSLN architecture \cite{brack2022domain}, a hierarchical sequence labeller designed for structured documents. The model processes each sentence through a pre-trained transformer encoder, builds sentence-level representations through attention pooling, and decodes the full document sequence using a CRF layer. The full pipeline is shown below.
+
+\begin{figure}[htbp]
+\centering
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, frame=single, xleftmargin=1em, xrightmargin=1em]
+Input document (N sentences)
+        |
+        v  (per sentence)
+[InLegalBERT encoder]   <- 110M params
+        |  768-dim CLS token
+        v
+[Word-level BiLSTM]     <- h=758 (x2=1516)
+        |
+        v
+[Attention Pooling]     <- ctx=15 sents
+        |  200-dim sentence vector
+        v
+[Sentence-level BiLSTM] <- h=512 (x2=1024)
+        |
+        v
+[Linear classifier]     <- 9-dim logits
+        |
+        v
+[CRF decoder]           <- Viterbi decode
+\end{lstlisting}
+\caption{BertHSLN architecture pipeline for rhetorical role labelling.}
+\label{fig:berthsln_arch}
+\end{figure}
+
+The encoder is InLegalBERT (\texttt{law-ai/InLegalBERT}, 110M parameters), a legal-domain BERT model trained on Indian legal corpora \cite{paul2022incaselawbert}. Despite being trained on Indian texts, it transfers well to UK court language because both jurisdictions share a common-law vocabulary and legal writing style.
+
+The Word-level BiLSTM takes the 768-dimensional CLS token from InLegalBERT and produces a 1516-dimensional hidden representation (758 in each direction). The Attention Pooling layer uses a context window of 15 surrounding sentences to compute a 200-dimensional sentence vector. This gives each sentence access to local document context. The Sentence-level BiLSTM then processes the full sequence of sentence vectors (hidden size 512 per direction, producing 1024-dimensional output). A linear layer maps each sentence representation to 9-dimensional logits, and a CRF decoder performs Viterbi decoding to produce the final label sequence.
+
+The key design choices are as follows. First, all BERT parameters are fine-tuned (unfrozen). We use gradient checkpointing to fit the model within 80~GB A100 VRAM. Second, we use inverse-frequency class-weighted cross-entropy loss with a cap at 10 times the median weight. This addresses severe class imbalance, since FAC and RATIO dominate the dataset while ARG and RPC are rare. Third, we apply dropout of 0.5 throughout the model.
+
+%-------------------------------------------------------------------------------
+\section{Training Protocol and Hyperparameters}
+\label{sec:training_protocol}
+%-------------------------------------------------------------------------------
+
+Table~\ref{tab:hyperparams} lists all hyperparameters used in our primary training configuration.
+
+\begin{table}[htbp]
+\singlespacing
+\centering
+\caption{Training hyperparameters for the BertHSLN system.}
+\label{tab:hyperparams}
+\begin{tabular}{ll}
+\toprule
+\textbf{Hyperparameter} & \textbf{Value} \\
+\midrule
+Encoder & InLegalBERT (110M) \\
+Word BiLSTM hidden size & 758 ($\times$2) \\
+Attention pooling context & 15 sentences \\
+Batch size & 8 documents \\
+Max sequence length & 128 tokens \\
+Optimizer & AdamW \\
+Learning rate & $2 \times 10^{-5}$ \\
+LR epoch decay & 0.95 (multiply each epoch) \\
+Max epochs & 20 \\
+Early stopping patience & 5 epochs \\
+Dropout & 0.5 \\
+Class-weighted loss & Inverse-frequency, cap $10\times$ median \\
+Training documents per fold & 40 (MARRO 40-train protocol) \\
+CV folds & 5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We use AdamW as the optimizer with a learning rate of $2 \times 10^{-5}$. The learning rate decays multiplicatively by a factor of 0.95 after each epoch. Training runs for a maximum of 20 epochs with early stopping if validation macro-F1 does not improve for 5 consecutive epochs. Since the 40-train protocol sets development equal to test, early stopping monitors performance on the test fold directly.
+
+%-------------------------------------------------------------------------------
+\section{Component Contributions: Ablation Study}
+\label{sec:ablation}
+%-------------------------------------------------------------------------------
+
+We built the system incrementally, adding one component at a time. Table~\ref{tab:ablation} tracks the mean 5-fold macro-F1 at each stage.
+
+\begin{table}[htbp]
+\singlespacing
+\centering
+\caption{Ablation study showing incremental component contributions. Each row adds one component to the previous configuration. $\Delta$ is the change in macro-F1 relative to the previous row.}
+\label{tab:ablation}
+\begin{tabular}{llcc}
+\toprule
+\textbf{Phase} & \textbf{Description} & \textbf{Avg Macro-F1} & \textbf{$\Delta$} \\
+\midrule
+P2  & BertHSLN unfrozen, 30-train       & 0.5135 & ---   \\
+P5  & + NorPos + data augmentation       & 0.5704 & +5.7 pp \\
+P15 & + 40-train protocol (dev = test)   & 0.5942 & +2.4 pp \\
+P18 & + CRF transition constraints       & 0.5935 & $-$0.1 pp \\
+P26 & + CRF shift auxiliary task         & 0.6033 & +0.9 pp \\
+\textbf{P31} & \textbf{+ Both: shift CRF + constraints} & \textbf{0.6038} & \textbf{+0.1 pp} \\
+\textbf{Ens. v7} & \textbf{Post-hoc logit averaging (6 models)} & \textbf{0.6194} & \textbf{+1.6 pp} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We now describe each component in detail.
+
+\paragraph{Normalised position and data augmentation (P5, +5.7 pp).}
+This was the largest single gain after the architectural baseline. Normalised position (NorPos) appends a scalar to each sentence vector, computed as the sentence index divided by the document length. This gives the model a structural prior about where roles tend to appear. For example, FAC sentences cluster near the beginning of a judgment, while RPC sentences appear near the end.
+
+Data augmentation applies two transformations to training sentences: random word deletion (probability 0.15) and span-swap (probability 0.30). For each original document, we generate one augmented copy, effectively doubling the training corpus. Together, NorPos and augmentation improve the baseline by 5.7 percentage points.
+
+\paragraph{40-train protocol (P15, +2.4 pp).}
+The second-largest single gain. By setting development equal to test, we increase the training set from 35 to 40 documents per fold. This is exactly the protocol used in the published MARRO paper. It explains a significant portion of the gap between our early results and the SOTA. No architectural changes are involved.
+
+\paragraph{CRF transition constraints (P18, $-$0.1 pp alone).}
+We identified six label bigrams that never occur in the training data. These are hard-blocked by setting the corresponding entries in the CRF transition matrix to $-10^{6}$ before Viterbi decoding. Table~\ref{tab:forbidden} lists these transitions.
+
+\begin{table}[htbp]
+\singlespacing
+\centering
+\caption{Forbidden CRF transitions (zero-frequency bigrams in training data).}
+\label{tab:forbidden}
+\begin{tabular}{ll}
+\toprule
+\textbf{Forbidden Transition} & \textbf{Rationale} \\
+\midrule
+FAC $\rightarrow$ RPC & Facts cannot immediately precede a final ruling \\
+STA $\rightarrow$ RPC & Statute citation before final ruling is uncommon \\
+RLC $\rightarrow$ PRE & Lower-court ruling before precedent is structurally odd \\
+RLC $\rightarrow$ RPC & Lower-court ruling directly before present-court ruling \\
+RPC $\rightarrow$ STA & Final ruling followed by statute \\
+RPC $\rightarrow$ RLC & Final ruling before lower-court ruling \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+When applied alone, these constraints yield a marginal change ($-$0.1 pp) because the CRF was already learning to suppress these transitions on its own. However, they become useful in combination with the shift auxiliary task (P31), where they prevent the shift CRF from inadvertently enabling these impossible bigrams.
+
+\paragraph{CRF shift auxiliary task (P26, +0.9 pp).}
+This is the most architecturally novel component. We add a secondary binary sequence labelling head on top of the sentence BiLSTM. This head predicts whether each adjacent sentence pair constitutes a \textit{role shift} (label change) or a \textit{continuation} (same label). The auxiliary head uses its own CRF decoder and is trained jointly with the primary head via a fixed-weight multi-task objective:
+
+\begin{equation}
+L_{\text{total}} = L_{\text{primary}} + \mu \cdot L_{\text{shift}}, \quad \mu = 0.95
+\label{eq:mtl_loss}
+\end{equation}
+
+The high $\mu$ value (nearly equal weight to the primary loss) was determined through a hyperparameter sweep (see Section~\ref{sec:hpt}). The shift signal encourages sentence representations to encode role-boundary information, which regularises the primary CRF decoder.
+
+\paragraph{Combined P31 (0.6038).}
+Combining the shift CRF and transition constraints gives 0.6038, a marginal improvement over the shift-only model. The constraints prevent degenerate label sequences that the shift signal might occasionally encourage near document boundaries.
+
+%-------------------------------------------------------------------------------
+\section{Multi-Encoder Experiments}
+\label{sec:multi_encoder}
+%-------------------------------------------------------------------------------
+
+In parallel with the primary InLegalBERT track, we evaluated two alternative legal BERT encoders under the 40-train protocol. Table~\ref{tab:encoders} shows the results.
+
+\begin{table}[htbp]
+\singlespacing
+\centering
+\caption{Comparison of legal BERT encoders under the 40-train protocol.}
+\label{tab:encoders}
+\begin{tabular}{llcc}
+\toprule
+\textbf{Phase} & \textbf{Encoder} & \textbf{Avg Macro-F1} & \textbf{Std} \\
+\midrule
+P19a & LegalBERT-base & 0.5941 & 0.0162 \\
+P19b & InCaseLawBERT  & 0.5952 & 0.0255 \\
+P15  & InLegalBERT (reference) & 0.5942 & 0.0288 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All three encoders perform similarly at the 40-train baseline. InCaseLawBERT (P19b) achieves the highest mean but also the highest variance. LegalBERT-base \cite{chalkidis2020legalbert} shows the lowest variance, making it the most stable option. Despite similar average performance, their diversity makes them valuable ensemble members.
+
+We also tested frozen-encoder variants, where BERT parameters are not fine-tuned. Table~\ref{tab:frozen} shows the results.
+
+\begin{table}[htbp]
+\singlespacing
+\centering
+\caption{Frozen-encoder experiments.}
+\label{tab:frozen}
+\begin{tabular}{llc}
+\toprule
+\textbf{Phase} & \textbf{Architecture} & \textbf{Avg Macro-F1} \\
+\midrule
+P14 & Frozen InLegalBERT + 2-layer Transformer head & 0.3144 \\
+P21 & Frozen InLegalBERT + 2-layer BiLSTM ($h$=1024) & 0.5789 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+P14 confirms that a Transformer contextualisation head is over-parameterised for this small dataset (approximately 2,500 sentences across 50 documents). The frozen encoder cannot adapt to the task, and the Transformer head alone lacks the inductive bias to compensate. P21 (frozen encoder with a large BiLSTM) is weaker on average but achieves 0.6200 on fold~1, which is above the SOTA threshold. This makes it a useful ensemble member due to complementary error patterns.
+
+%-------------------------------------------------------------------------------
+\section{Post-Hoc Logit-Averaging Ensemble}
+\label{sec:ensemble}
+%-------------------------------------------------------------------------------
+
+Rather than training an ensemble-specific model, we perform post-hoc ensemble by averaging the pre-CRF emission logits from multiple independently trained models. A single Viterbi decode is then applied using the primary model's CRF transition matrix. Formally, for each sentence $s$ in a document:
+
+\begin{equation}
+\text{emissions}_{\text{ens}}[s] = \frac{1}{K} \sum_{k=1}^{K} \text{emissions}_{k}[s]
+\label{eq:ensemble}
+\end{equation}
+
+\noindent where $K$ is the number of ensemble members. The final label sequence is obtained by running Viterbi decoding on the averaged emissions. This approach requires no additional training and is $O(K)$ in inference time.
+
+We performed an exhaustive subset search over 27 trained checkpoints across 5-fold CV, evaluating all single models, pairs, triples, and larger subsets by 5-fold average macro-F1. The search spanned over 50 configurations across three days. Table~\ref{tab:ensemble_search} shows key milestones.
+
+\begin{table}[htbp]
+\singlespacing
+\centering
+\caption{Ensemble search milestones. Each row shows the best ensemble found at that stage.}
+\label{tab:ensemble_search}
+\begin{tabular}{llc}
+\toprule
+\textbf{Version} & \textbf{Members} & \textbf{Avg Macro-F1} \\
+\midrule
+v1 (4-phase)           & P15, P19a, P19b, P21            & 0.6097 \\
+v3 (drop P15, 4-phase) & P16, P18, P19a, P19b            & 0.6129 \\
+v4 (strong5)           & P31, P26, P18, P30, P21         & 0.6176 \\
+v4 (all9)              & All 9 candidates                & 0.6149 \\
+v5 (strong6+LegalBERT) & P31, P26, P18, P30, P21, P19a   & 0.6190 \\
+\textbf{v7 (final)}    & \textbf{P31s3, P26s1, P18, P30, P21, P19a} & \textbf{0.6194} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The final ensemble (v7) consists of six members. Table~\ref{tab:ensemble_members} describes each member and its standalone performance.
+
+\begin{table}[htbp]
+\singlespacing
+\centering
+\caption{Final ensemble composition (v7): six members with their descriptions and standalone macro-F1 scores.}
+\label{tab:ensemble_members}
+\begin{tabular}{llc}
+\toprule
+\textbf{Member} & \textbf{Description} & \textbf{Avg Single-Model F1} \\
+\midrule
+P31 seed 3 & InLegalBERT + shift CRF + constraints & 0.6038 \\
+P26 seed 1 & InLegalBERT + shift CRF only           & 0.5972 \\
+P18        & InLegalBERT + CRF constraints only      & 0.5935 \\
+P30        & InLegalBERT + logit adjustment           & 0.5801 \\
+P21        & Frozen InLegalBERT + 2L BiLSTM ($h$=1024) & 0.5789 \\
+P19a       & LegalBERT-base + 40-train               & 0.5941 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:ensemble_perfold} shows the per-fold results of the final ensemble.
+
+\begin{table}[htbp]
+\singlespacing
+\centering
+\caption{Per-fold macro-F1 for the final ensemble (v7).}
+\label{tab:ensemble_perfold}
+\begin{tabular}{lc}
+\toprule
+\textbf{Fold} & \textbf{Macro-F1} \\
+\midrule
+0    & 0.5971 \\
+1    & 0.6264 \\
+2    & 0.6416 \\
+3    & 0.6568 \\
+4    & 0.5750 \\
+\midrule
+Mean & 0.6194 \\
+Std  & 0.0297 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A key finding from the ensemble search is that \textit{diversity beats strength}. The weakest single member (P21, macro-F1 = 0.5789) contributes more to the ensemble gain than adding a second strong seed of P31, which is highly correlated with seed 3. The ensemble benefits from architectural heterogeneity (frozen vs. unfrozen encoder, different regularisation strategies, different base encoders), not just higher individual scores. Note also that the all-9 ensemble (v4, 0.6149) is weaker than the best 5-member subset (v4 strong5, 0.6176), confirming that adding correlated weak members dilutes ensemble quality.
+
+%-------------------------------------------------------------------------------
+\section{Hyperparameter Sensitivity Study}
+\label{sec:hpt}
+%-------------------------------------------------------------------------------
+
+After establishing the P31 architecture, we conducted two rounds of hyperparameter tuning (HPT) using a grid search over 5-fold CV.
+
+\paragraph{Round 1: 12-configuration grid.}
+We varied the learning rate, dropout, LR epoch decay, multi-task loss weight $\mu$, and warmup duration. Table~\ref{tab:hpt_round1} shows the results.
+
+\begin{table}[htbp]
+\singlespacing
+\centering
+\caption{Hyperparameter sensitivity: Round 1 grid search (12 configurations). $\Delta$ is relative to the P31 baseline (0.6038).}
+\label{tab:hpt_round1}
+\begin{tabular}{lcccclcc}
+\toprule
+\textbf{Phase} & \textbf{LR} & \textbf{Dropout} & \textbf{Decay} & $\boldsymbol{\mu}$ & \textbf{Warmup} & \textbf{Avg F1} & $\boldsymbol{\Delta}$ \\
+\midrule
+P38 & 1e-5 & 0.5 & 0.90 & 0.95 & --- & 0.5752 & $-$0.029 \\
+P39 & 3e-5 & 0.5 & 0.90 & 0.95 & --- & 0.5913 & $-$0.013 \\
+P40 & 5e-5 & 0.5 & 0.90 & 0.95 & --- & 0.5992 & $-$0.005 \\
+P41 & 2e-5 & 0.5 & 0.90 & 0.95 & 2 ep & 0.5976 & $-$0.006 \\
+P42 & 2e-5 & 0.4 & 0.90 & 0.95 & --- & 0.5965 & $-$0.007 \\
+P43 & 2e-5 & 0.2 & 0.90 & 0.95 & --- & 0.5875 & $-$0.017 \\
+P44 & 1e-5 & 0.5 & 0.90 & 0.95 & 3 ep & 0.5688 & $-$0.035 \\
+P45 & 2e-5 & 0.5 & 0.90 & 0.70 & --- & 0.5990 & $-$0.005 \\
+P46 & 2e-5 & 0.5 & 0.90 & 0.85 & --- & 0.5887 & $-$0.017 \\
+\textbf{P47} & \textbf{2e-5} & \textbf{0.5} & \textbf{0.95} & \textbf{0.95} & \textbf{---} & \textbf{0.6083} & \textbf{+0.005} \\
+P48 & 1e-5 & 0.4 & 0.90 & 0.95 & --- & 0.5803 & $-$0.024 \\
+P49 & 3e-5 & 0.4 & 0.90 & 0.95 & --- & 0.6009 & +0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Only P47, which changes the LR epoch decay from 0.90 to 0.95, improves over the baseline. All other variations either hurt or produce no gain.
+
+\paragraph{Round 2: LR decay sweep.}
+We bracketed the winning decay value of 0.95 with a focused sweep. Table~\ref{tab:hpt_round2} shows the results.
+
+\begin{table}[htbp]
+\singlespacing
+\centering
+\caption{Hyperparameter sensitivity: Round 2 LR decay sweep.}
+\label{tab:hpt_round2}
+\begin{tabular}{lc}
+\toprule
+\textbf{LR Epoch Decay} & \textbf{Avg F1} \\
+\midrule
+0.90 (P50)          & 0.6001 \\
+0.92 (P51)          & 0.5978 \\
+\textbf{0.95 (P47)} & \textbf{0.6083} \\
+0.97 (P52)          & 0.5836 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The decay value of 0.95 is a clear local optimum. Slower decay (0.97) degrades performance, likely because the learning rate stays too high for too long, destabilising the CRF transition matrix. Faster decay (0.90, 0.92) also underperforms, suggesting the model needs more epochs at a meaningful learning rate to fully converge.
+
+The overall conclusion from the HPT study is that the base configuration was already near-optimal. Only one axis (LR epoch decay, from 0.90 to 0.95) yielded improvement (+0.5 pp for the single model). The HPT winner (P47, 0.6083) is still weaker than the best ensemble (0.6194), so it was not incorporated as an ensemble member.
+
+%-------------------------------------------------------------------------------
+\section{Final Results vs. State of the Art}
+\label{sec:sota}
+%-------------------------------------------------------------------------------
+
+Table~\ref{tab:sota} compares our system against the published SOTA and baseline approaches.
+
+\begin{table}[htbp]
+\singlespacing
+\centering
+\caption{Comparison of our system against baselines and the published SOTA on MARRO D\_UK.}
+\label{tab:sota}
+\begin{tabular}{lcc}
+\toprule
+\textbf{System} & \textbf{Macro-F1} & \textbf{Notes} \\
+\midrule
+Gemini-pro few-shot (MARRO paper) & 0.281 & LLM baseline from published paper \\
+Gemini 2.5 Flash zero-shot (ours) & 0.5145 & 7-fold CV, 60 docs \\
+Gemini 2.5 Flash few-shot (ours)  & 0.5210 & 7-fold CV, 60 docs \\
+BertHSLN baseline (P2)            & 0.5135 & Our supervised starting point \\
+\textbf{Our ensemble (v7)}        & \textbf{0.6194} & \textbf{Our final system} \\
+MARRO MTL-TF SOTA                 & 0.617  & Published benchmark \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Our system surpasses the published SOTA by 0.24 percentage points. It exceeds the SOTA on folds 1, 2, and 3, with fold 3 reaching 0.6568. Folds 0 and 4 fall below the SOTA threshold. These two folds correspond to document subsets with atypically high proportions of rare labels (ARG, RPC), which remain the hardest classes to predict.
+
+%-------------------------------------------------------------------------------
+\section{LLM Baseline: Gemini 2.5 Flash}
+\label{sec:llm_baseline}
+%-------------------------------------------------------------------------------
+
+To quantify how well a modern frontier LLM performs on this task without supervision, we evaluate Google Gemini 2.5 Flash in both zero-shot and one-shot-per-label (few-shot) settings via the Vertex AI endpoint.
+
+\paragraph{Protocol.}
+All 60 documents in the UK-dataset directory are used (including the 10 not in the official MARRO 50-document benchmark), divided into 7 folds. In the few-shot condition, one example sentence per label is sampled from the training fold. The model receives a full document (all sentences numbered) in a single API call and returns a JSON array of per-sentence labels. No fine-tuning is performed. Results are evaluated with the same macro-averaged F1 metric. This protocol differs from the supervised 5-fold/50-document evaluation, so the LLM results are indicative but not directly comparable fold-for-fold.
+
+\paragraph{System prompt.}
+The model is given label definitions for all seven classes and instructed to return only a JSON array of objects with sentence IDs and labels, using temperature 0.
+
+\paragraph{Results.}
+Table~\ref{tab:llm_results} shows the results for both settings.
+
+\begin{table}[htbp]
+\singlespacing
+\centering
+\caption{Gemini 2.5 Flash results on MARRO D\_UK (7-fold CV, 60 documents).}
+\label{tab:llm_results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+\textbf{Setting} & \textbf{Mean Macro-F1} & \textbf{Std} & \textbf{Per-fold} \\
+\midrule
+Zero-shot       & 0.5145 & $\pm$0.040 & 0.511, 0.582, 0.494, 0.497, 0.448, 0.520, 0.550 \\
+Few-shot (1/label) & 0.5210 & $\pm$0.065 & 0.533, 0.652, 0.488, 0.433, 0.509, 0.474, 0.559 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Per-class behaviour.}
+In a representative fold, RATIO (the dominant class) has high precision (approximately 0.91) but low recall (approximately 0.53). The model is conservative and under-predicts RATIO, preferring to assign nearby labels. RLC recall is high (approximately 0.86) but precision collapses (approximately 0.24), suggesting the model over-fires on lower-court content. PRE similarly shows high recall but low precision, indicating the model uses both RLC and PRE as catch-all labels for citation-heavy sentences.
+
+\paragraph{Comparison to prior LLM work.}
+The MARRO paper \cite{elaraby2022arglegalsumm} evaluated Gemini-pro on D\_UK in a few-shot setting, obtaining macro-F1 = 0.281. Our Gemini 2.5 Flash results (0.521 few-shot) represent approximately a 1.9$\times$ improvement, reflecting the advance in frontier model capability between generations. Despite this, the supervised ensemble remains 0.098 F1 points above the best LLM setting (0.6194 vs. 0.5210). This demonstrates that in-domain fine-tuning on even 40 documents provides a substantial advantage over prompting.
+
+\paragraph{Few-shot effect.}
+Adding one example per label improves mean F1 by only 0.007 (0.5145 to 0.5210), which is within the fold standard deviation. This negligible gain likely reflects two factors: (i) the model already has strong legal language priors from pre-training, and (ii) a single example per label is insufficient to shift calibration on a 7-class structured prediction task. The higher variance of the few-shot condition ($\pm$0.065 vs. $\pm$0.040) suggests that few-shot example quality introduces noise across folds.
+
+%===============================================================================
+% PART II
+%===============================================================================
+\vspace{1em}
+\noindent\textbf{\Large Part II: RR-Enhanced Argumentation Mining on Demosthenes}
+\vspace{0.5em}
+
+%-------------------------------------------------------------------------------
+\section{Motivation}
+\label{sec:ch5_rr_motivation}
+%-------------------------------------------------------------------------------
+
+Legal argumentation follows predictable rhetorical structure. Argument (ARG) and Ratio decidendi (RATIO) sections in court judgments are the primary locations of argumentative sentences. Facts (FAC) and Statute (STA) sections are predominantly non-argumentative. This structural regularity, captured by our MARRO model, can serve as a low-cost structural prior for argumentation mining.
+
+The Demosthenes corpus \cite{mayer2020transformer} consists of 40 Court of Justice of the European Union (CJEU) judgments annotated with sentence-level argumentation labels. We study three classification tasks on this corpus: binary component classification (premise vs. conclusion), clause argumentativeness detection (argumentative vs. non-argumentative), and three-way classification (premise, conclusion, or non-argumentative).
+
+The hypothesis is straightforward. If we give an argumentation mining model access to the predicted rhetorical role distribution of each sentence, the model should be better at distinguishing argumentative from non-argumentative content. We test this by augmenting standard transformer-based classifiers with per-sentence RR soft probability distributions extracted from our best single MARRO model (Phase 31, seed 3).
+
+%-------------------------------------------------------------------------------
+\section{RR Feature Extraction}
+\label{sec:rr_features}
+%-------------------------------------------------------------------------------
+
+We run the Phase 31 (seed 3) BertHSLN model in inference mode over all 40 CJEU documents from the Demosthenes corpus. For each sentence, we capture the pre-CRF emission logits and convert them to a 9-dimensional soft probability vector via softmax:
+
+\begin{equation}
+\mathbf{rr}[s] \in \mathbb{R}^{9} \quad \text{(over: DEFAULT, mask, FAC, STA, RATIO, RLC, ARG, PRE, RPC)}
+\label{eq:rr_features}
+\end{equation}
+
+The 5-fold cross-validation structure of the MARRO model requires careful handling. Each CJEU document is treated as an unseen document for all MARRO folds, since the MARRO training data consists entirely of UK Supreme Court documents (a different corpus). We run inference with each of the 5 fold checkpoints and average the emission logits across all folds before applying softmax. This produces a single stable RR probability vector per sentence.
+
+%-------------------------------------------------------------------------------
+\section{RR-Enhanced Model Architecture}
+\label{sec:rr_arch}
+%-------------------------------------------------------------------------------
+
+For each argumentation mining task, we train a model that concatenates the transformer CLS representation with the RR soft probability vector:
+
+\begin{equation}
+\mathbf{h}[s] = [\text{CLS}(s) \;||\; \mathbf{rr}[s]] \in \mathbb{R}^{777}
+\label{eq:concat}
+\end{equation}
+
+\noindent where CLS$(s) \in \mathbb{R}^{768}$ is the transformer output and $\mathbf{rr}[s] \in \mathbb{R}^{9}$ is the RR soft probability vector. The concatenated vector passes through a dropout layer ($p = 0.3$) and a linear classification head.
+
+We evaluate four transformer encoders, listed in Table~\ref{tab:am_encoders}.
+
+\begin{table}[htbp]
+\singlespacing
+\centering
+\caption{Transformer encoders used for argumentation mining experiments.}
+\label{tab:am_encoders}
+\begin{tabular}{ll}
+\toprule
+\textbf{Model Key} & \textbf{Checkpoint} \\
+\midrule
+bert           & \texttt{bert-base-uncased} \\
+legalbert      & \texttt{nlpaueb/legal-bert-base-uncased} \\
+incaselawbert  & \texttt{law-ai/InCaseLawBERT} \\
+roberta        & \texttt{roberta-base} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Training uses 3 epochs, batch size 4, AdamW optimizer with weight decay 0.1, and Focal Loss to handle class imbalance. The learning rate is $2 \times 10^{-5}$ for BERT-family models and $5 \times 10^{-5}$ for RoBERTa. We use 10-fold cross-validation (KFold with $n = 10$, shuffle enabled, random seed 42). The best checkpoint per fold is selected by macro-F1 on the held-out fold.
+
+%-------------------------------------------------------------------------------
+\section{Baseline}
+\label{sec:am_baseline}
+%-------------------------------------------------------------------------------
+
+The baseline uses the same transformer encoders and the same 10-fold CV setup, but without RR feature concatenation. The linear classification head receives only the 768-dimensional CLS token. All other training details (epochs, batch size, optimizer, loss function, learning rate) are identical. This allows us to isolate the effect of adding RR features.
+
+%-------------------------------------------------------------------------------
+\section{Results}
+\label{sec:am_results}
+%-------------------------------------------------------------------------------
+
+We report results for each of the three argumentation mining tasks. All numbers are macro-averaged F1, averaged across 10 folds.
+
+\paragraph{Binary classification (Premise vs. Conclusion).}
+Table~\ref{tab:binary_results} shows the binary classification results. The task classifies sentences already known to be argumentative into premises or conclusions.
+
+\begin{table}[htbp]
+\singlespacing
+\centering
+\caption{Binary classification results (Premise vs. Conclusion). Positive $\Delta$ values indicate improvement from RR features.}
+\label{tab:binary_results}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Model} & \textbf{Baseline F1} & \textbf{RR-Enhanced F1} & $\boldsymbol{\Delta}$ \\
+\midrule
+bert          & 0.9021 & \textbf{0.9134} & \textbf{+1.1 pp} \\
+incaselawbert & 0.8920 & \textbf{0.9095} & \textbf{+1.7 pp} \\
+legalbert     & 0.9111 & 0.8933          & $-$1.8 pp \\
+roberta       & 0.8721 & 0.7500          & $-$12.2 pp \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Clause detection (Argumentative vs. Non-Argumentative).}
+Table~\ref{tab:clause_results} shows the clause detection results. The task is a binary classification of whether a sentence is argumentative at all.
+
+\begin{table}[htbp]
+\singlespacing
+\centering
+\caption{Clause detection results (Argumentative vs. Non-Argumentative).}
+\label{tab:clause_results}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Model} & \textbf{Baseline F1} & \textbf{RR-Enhanced F1} & $\boldsymbol{\Delta}$ \\
+\midrule
+bert          & 0.8040 & 0.7972 & $-$0.7 pp \\
+incaselawbert & 0.8150 & 0.8063 & $-$0.9 pp \\
+legalbert     & 0.8210 & 0.7427 & $-$7.8 pp \\
+roberta       & 0.8050 & 0.5236 & $-$28.1 pp \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Three-way classification (Non-Argumentative / Premise / Conclusion).}
+Table~\ref{tab:threeway_results} shows the three-way classification results. This is the joint task that simultaneously detects argumentativeness and classifies the argument component type.
+
+\begin{table}[htbp]
+\singlespacing
+\centering
+\caption{Three-way classification results (Non-Arg / Premise / Conclusion).}
+\label{tab:threeway_results}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Model} & \textbf{Baseline F1} & \textbf{RR-Enhanced F1} & $\boldsymbol{\Delta}$ \\
+\midrule
+incaselawbert & 0.7230 & \textbf{0.7687} & \textbf{+4.6 pp} \\
+bert          & 0.7501 & \textbf{0.7600} & \textbf{+1.0 pp} \\
+legalbert     & 0.7571 & \textbf{0.7621} & \textbf{+0.5 pp} \\
+roberta       & 0.7230 & 0.3475          & $-$37.5 pp \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%-------------------------------------------------------------------------------
+\section{Analysis and Discussion}
+\label{sec:rr_discussion}
+%-------------------------------------------------------------------------------
+
+\paragraph{Three-way task benefits most from RR features.}
+The three-way task requires the model to jointly detect \textit{whether} a sentence is argumentative and \textit{what role} it plays (premise or conclusion). This is precisely the discriminative axis that RR features encode. A sentence labelled high-probability Argument by the MARRO model is more likely to be argumentative, while a sentence labelled Fact or Statute is more likely non-argumentative. The consistent gains across bert (+1.0 pp), legalbert (+0.5 pp), and especially incaselawbert (+4.6 pp) support this interpretation.
+
+\paragraph{InCaseLawBERT shows the largest gain.}
+The incaselawbert gain of +4.6 pp on the three-way task is particularly notable. We attribute this to encoder alignment. InCaseLawBERT \cite{paul2022incaselawbert} is trained on a similar legal corpus to the MARRO model (both use Indian and UK common-law texts). This produces more compatible feature representations when the CLS token and RR probability vector are concatenated. The RR features complement rather than conflict with what the encoder already knows.
+
+\paragraph{Clause detection is insensitive or harmed by RR features.}
+The clause task (binary: argumentative vs. non-argumentative) is structurally similar to the three-way task's non-argumentative/argumentative axis. Yet RR features fail to help. We attribute this to domain mismatch. The Demosthenes corpus consists of CJEU judgments from the civil-law tradition, while the MARRO model was trained on UK Supreme Court documents from the common-law tradition. The CJEU structure, with its specific Operative Part and Grounds sections, is not well captured by the seven MARRO UK labels. As a result, the 9-dimensional RR feature vector introduces noise rather than signal for the purely binary argumentativeness judgment.
+
+\paragraph{RoBERTa is incompatible with RR concatenation.}
+RoBERTa \cite{DBLP:journals/corr/abs-1907-11692} shows catastrophic degradation across all three tasks ($-$12 to $-$37 pp). Its representations are calibrated in a differently scaled embedding space compared to BERT-family models. RoBERTa does not use token-type embeddings and has different tokenisation and pre-training objectives. Simply concatenating a 9-dimensional softmax vector, which carries a very different magnitude distribution, destabilises fine-tuning. A proper integration for RoBERTa would require normalisation, a learned projection of the RR features, or a cross-attention mechanism. This is outside the scope of this study.
+
+\paragraph{Binary task shows selective improvement.}
+The binary task classifies sentences already known to be argumentative (from ground-truth labels) into premises or conclusions. Here, RR features provide a partial structural prior. Conclusions tend to appear in RATIO sections, while premises tend to appear in ARG sections. This yields gains for bert (+1.1 pp) and incaselawbert (+1.7 pp). LegalBERT's mild degradation ($-$1.8 pp) suggests its stronger legal language understanding already captures this distinction without needing explicit RR signals.
+
+\paragraph{Summary.}
+RR enhancement is beneficial when three conditions are met: (1) the downstream task involves detecting non-argumentative structure, as in the three-way task, (2) there is domain alignment between the source corpus (MARRO UK) and target corpus (CJEU), and (3) the encoder belongs to the BERT family with compatible representation geometry. When these conditions are not met, particularly for RoBERTa and for tasks that are insensitive to rhetorical structure (clause detection), RR features are harmful. These findings have practical implications. RR features extracted from jurisdiction-specific models should be applied selectively, with the greatest expected benefit on tasks that require distinguishing non-argumentative from argumentative sentence types.

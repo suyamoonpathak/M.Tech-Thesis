@@ -1,0 +1,373 @@
+\documentclass[12pt, a4paper, oneside]{Thesis} % Paper size, default font size and one-sided paper
+\usepackage[utf8]{inputenc}
+\usepackage{wrapfig}
+\usepackage{lscape}
+\usepackage{rotating}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{amsmath, nccmath}
+\usepackage{comment}
+\usepackage{afterpage}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{makecell}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{placeins}
+\usepackage{adjustbox}
+\usepackage{arydshln} % dashed midline
+\usepackage{ragged2e}
+\usepackage{mathtools} % To use box inside an aligned environment
+\usepackage{enumitem} % for roman letter lists
+\usepackage{tabularx} % for flexible-width tables
+\usepackage{float} % for [H] placement
+\usepackage{xcolor} % for colored text (annotation errors)
+\usepackage{tcolorbox} % for annotation example boxes
+% listings already loaded by Thesis.cls
+\usepackage{soul} % for strikethrough
+
+% Color definitions for annotation error highlighting
+\definecolor{errred}{rgb}{0.8,0.0,0.0}
+\definecolor{errgreen}{rgb}{0.0,0.6,0.0}
+\newcommand{\red}[1]{\textcolor{errred}{#1}}
+\newcommand{\green}[1]{\textcolor{errgreen}{#1}}
+
+% --- PACKAGE FIXES ---
+\usepackage{subcaption}
+
+% Cleveref must be loaded LAST
+\usepackage{cleveref}
+
+\newcommand\myemptypage{}
+
+\graphicspath{{Images/}} % Specifies the directory where pictures are stored
+\usepackage[numbers,sort&compress]{natbib}
+\hypersetup{urlcolor=blue, colorlinks=true} 
+
+\title{\ttitle} 
+
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows}
+
+% Defining Tikz Style
+\tikzstyle{startstop} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm, text centered, text width = 10cm, draw=black, fill=white]
+
+\tikzstyle{process} = [rectangle, minimum width=3cm, minimum height=1cm, text centered, text width = 6cm, draw=black, fill=white, text width = 10cm]
+
+\tikzstyle{arrow} = [ultra thick,->,>=stealth, line width=0.7mm]
+
+\usepackage[T1]{fontenc}
+
+% --- PDF METADATA FIX ---
+% These lines often cause "Undefined control sequence" at \begin{document} 
+% if \ttitle, \authornames etc. are not perfectly defined or contain formatting.
+% We comment them out to fix the error.
+% \hypersetup{pdftitle={\ttitle}}
+% \hypersetup{pdfsubject=\subjectname}
+% \hypersetup{pdfauthor=\authornames}
+% \hypersetup{pdfkeywords=\keywordnames}
+\begin{document}
+
+\frontmatter 
+
+\setstretch{1.6} 
+
+% Define the page headers using the FancyHdr package
+\fancyhead{} 
+\rhead{\thepage} 
+\lhead{} 
+
+\pagestyle{fancy} 
+
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}} 
+
+%----------------------------------------------------------------------------------------
+%	TITLE PAGE
+%----------------------------------------------------------------------------------------
+\include{title}
+\newpage
+\myemptypage
+
+%----------------------------------------------------------------------------------------
+% Certificate from Supervisor
+%----------------------------------------------------------------------------------------
+\clearpage
+\pagenumbering{roman} 
+\setcounter{page}{2}
+\let\oldaddcontentsline\addcontentsline
+\renewcommand{\addcontentsline}[3]{}
+\Declaration{
+It is certified that the work contained in the thesis titled \textbf{``Towards Automated Legal Argumentation''}, by \textbf{``Suyamoon Pathak''} (\textbf{Roll No. 241110091}) has been carried out under my supervision and that this work has not been submitted elsewhere for a degree.
+\vspace*{15mm}
+\begin{flushright}
+  \textbf{Dr. Ashutosh Modi}\\
+Department of Computer Science and Engineering,\\
+Indian Institute of Technology Kanpur.
+\end{flushright}
+\vspace*{-15mm}
+May, 2026
+\vfill{}
+}
+\let\addcontentsline\oldaddcontentsline
+
+\clearpage 
+
+\myemptypage 
+
+\clearpage 
+
+%-------------------------------------------------------------
+%	DECLARATION PAGE
+%-------------------------------------------------------------
+\setcounter{page}{3}  
+\thispagestyle{plain} 
+
+\begin{center}
+    \LARGE \textbf{Declaration}
+\end{center}
+\vspace{1em}
+
+This is to certify that the thesis titled \textbf{``Towards Automated Legal Argumentation''} has been authored by me.
+It presents the research conducted by me under the supervision of \textbf{Dr. Ashutosh Modi}.\par
+
+To the best of my knowledge, it is an original work, both in terms of research content and narrative, and has not been submitted elsewhere, in part or in full, for a degree.
+Further, due credit has been attributed to the relevant state-of-the-art and collaborations with appropriate citations and acknowledgments, in line with established norms and practices.
+\bigskip
+\bigskip
+\bigskip
+\bigskip
+
+\begin{flushright}
+   \vspace{2mm}
+\textbf{Suyamoon Pathak} \\
+\textbf{Roll No.} 241110091 \\
+Master of Technology\\
+Department of Computer Science and Engineering, \\
+Indian Institute of Technology Kanpur,\\
+Kanpur, 208016, India.
+\end{flushright}
+
+\newpage
+\myemptypage
+
+%----------------------------------------------------------------------------------------
+%	ABSTRACT PAGE
+%----------------------------------------------------------------------------------------
+%\addtotoc{Synopsis}
+\clearpage
+\abstract{
+\thispagestyle{plain}
+\vspace{-10mm}
+{\bigskip
+    \HRule \\[0.1cm]
+		\textbf{Name of the Student}: Suyamoon Pathak	\hfill \textbf{Roll No}: 241110091 \\
+		\textbf{Degree for which submitted}: Master of Technology \hfill \textbf{Department}: CSE \\
+		\textbf{Thesis Title}: Towards Automated Legal Argumentation\\
+		\textbf{Thesis Supervisor}: Dr. Ashutosh Modi \\
+		\textbf{Month and Year of Thesis Submission}: May 2026\\[0.1cm] }
+		\HRule \\[0.1cm]
+
+Reasoning is central to legal decision-making, yet computational approaches to modeling legal reasoning remain relatively underexplored in Natural Language Processing. This thesis examines aspects of legal reasoning through Argumentation Mining, focusing on the structure of arguments in judicial decisions. We study four foundational tasks: Argument Clause Classification, Argument Component Classification, Argument Relation Classification, and Joint Argument Component and Relation Classification.
+
+We conduct experiments on two legal argumentation datasets: the Demosthenes corpus (40 CJEU judgments) and the European Court of Human Rights (ECHR) corpus (42 decisions). We evaluate sentence-based and event-based representations using transformer models (BERT, RoBERTa, LegalBERT, InCaseLawBERT), graph-based models (MLP, Relational Graph Convolutional Networks), Natural Language Inference baselines, and Large Language Model prompting (Gemini Flash 2.5, Meta-Llama-3-8B, Gemma-3-27b). We also extend the Demosthenes dataset by adding non-argumentative sentences from the original CJEU judgments. Results show that domain-specific models, particularly LegalBERT, achieve the best performance for classification tasks. Sentence-based representations outperform event-based approaches across all tasks. For relation prediction, RGCN significantly outperforms simpler architectures, highlighting the importance of modeling structural dependencies between arguments.
+
+As an extension, we develop a state-of-the-art system for rhetorical role labelling on the MARRO D\_UK benchmark (50 UK Supreme Court documents, 7 labels), achieving a macro-F1 of 0.6194 using a post-hoc logit-averaging ensemble of six BertHSLN models, surpassing the published state of the art of 0.617. We then investigate whether predicted rhetorical role distributions can improve argumentation mining on the Demosthenes corpus. We find that rhetorical role enhancement yields consistent gains on the three-way classification task (up to +4.6 percentage points macro-F1 for InCaseLawBERT) but is neutral or harmful on clause detection, showing the task-specificity of cross-corpus rhetorical transfer.
+}
+\newpage
+\myemptypage
+
+%----------------------------------------------------------------------------------------
+%	ACKNOWLEDGEMENTS
+%----------------------------------------------------------------------------------------
+\setstretch{1.3} 
+
+\acknowledgements{\addtocontents{toc}{} 
+
+I would like to express my sincere gratitude to my thesis supervisor, Dr. Ashutosh Modi, for his guidance, patience, and support throughout this work. His insights and feedback have been invaluable in shaping this research.
+
+I am thankful to the members of the Exploration Lab at IIT Kanpur for the discussions, feedback, and collaborative environment that helped me refine my ideas.
+
+I am grateful to my family for their constant encouragement and support during my time at IIT Kanpur.
+\\
+
+\begin{flushleft}
+    \textbf{Suyamoon Pathak}
+\end{flushleft}
+
+}
+\clearpage 
+\myemptypage
+
+%----------------------------------------------------------------------------------------
+%	LIST OF CONTENTS/FIGURES/TABLES PAGES
+%----------------------------------------------------------------------------------------
+
+\pagestyle{fancy} 
+\lhead{\emph{Contents}} 
+
+% --- TOC FIX ---
+\begingroup
+    \let\cleardoublepage\clearpage 
+    \tableofcontents 
+\endgroup
+
+\begingroup
+    \let\cleardoublepage\clearpage 
+    \lhead{\emph{List of Figures}} 
+    \listoffigures 
+\endgroup
+\myemptypage
+
+% --- LIST OF TABLES ---
+\clearpage 
+\begingroup 
+  \let\cleardoublepage\clearpage 
+  \lhead{\emph{List of Tables}} 
+  \listoftables 
+\endgroup
+
+\clearpage
+\myemptypage
+
+%----------------------------------------------------------------------------------------
+%	ABBREVIATIONS
+%----------------------------------------------------------------------------------------
+\setstretch{1.25} 
+\clearpage 
+\begingroup 
+  \let\cleardoublepage\clearpage 
+\lhead{\emph{Abbreviations}}  
+\listofsymbols{ll}
+{
+\textbf{AM}  & Argumentation Mining \\
+\textbf{ASPIC+}  & Argumentation System with Preferences, Incompatibility, and Contrariness \\
+\textbf{BERT}  & Bidirectional Encoder Representations from Transformers \\
+\textbf{BertHSLN}  & BERT-based Hierarchical Sequence Labelling Network \\
+\textbf{BiLSTM}  & Bidirectional Long Short-Term Memory \\
+\textbf{CE}  & Cross Entropy \\
+\textbf{CJEU}  & Court of Justice of the European Union \\
+\textbf{CLS}  & Classification Token (special BERT token) \\
+\textbf{CRF}  & Conditional Random Field \\
+\textbf{CV}  & Cross-Validation \\
+\textbf{DA}  & Data Augmentation \\
+\textbf{ECHR}  & European Court of Human Rights \\
+\textbf{F1}  & F1-Score (harmonic mean of precision and recall) \\
+\textbf{GNN}  & Graph Neural Network \\
+\textbf{HDBSCAN}  & Hierarchical Density-Based Spatial Clustering of Applications with Noise \\
+\textbf{HPT}  & Hyperparameter Tuning \\
+\textbf{LDA}  & Latent Dirichlet Allocation \\
+\textbf{LLM}  & Large Language Model \\
+\textbf{LLRD}  & Layer-wise Learning Rate Decay \\
+\textbf{LSA}  & Latent Semantic Analysis \\
+\textbf{MARRO}  & Multi-domain Annotation of Rhetorical Roles \\
+\textbf{MLM}  & Masked Language Modeling \\
+\textbf{MLP}  & Multi-Layer Perceptron \\
+\textbf{MTL}  & Multi-Task Learning \\
+\textbf{NA}  & Non-Argumentative \\
+\textbf{NER}  & Named Entity Recognition \\
+\textbf{NLI}  & Natural Language Inference \\
+\textbf{NLP}  & Natural Language Processing \\
+\textbf{NorPos}  & Normalised Position \\
+\textbf{OCR}  & Optical Character Recognition \\
+\textbf{P/C}  & Premise/Conclusion (graph with only argumentative nodes) \\
+\textbf{P/C/NA}  & Premise/Conclusion/Non-Argumentative (graph with all nodes) \\
+\textbf{RGCN}  & Relational Graph Convolutional Network \\
+\textbf{RR}  & Rhetorical Role \\
+\textbf{S-BERT}  & Sentence-BERT \\
+\textbf{SMOG}  & Simple Measure of Gobbledygook (readability index) \\
+\textbf{SOTA}  & State of the Art \\
+\textbf{SWA}  & Stochastic Weight Averaging \\
+\textbf{TF-IDF}  & Term Frequency -- Inverse Document Frequency \\
+\textbf{U-CREAT}  & Unsupervised Case Retrieval using Events Extraction \\
+}
+\endgroup
+\clearpage
+\myemptypage
+
+%----------------------------------------------------------------------------------------
+%	SYMBOLS
+%----------------------------------------------------------------------------------------
+\begingroup 
+    \let\cleardoublepage\clearpage 
+    \lhead{\emph{Symbols}} 
+    \listofnomenclature{lll}
+    {
+    $\alpha$ & Class weight / significance level  \\
+    $\gamma$ & Focusing parameter (Focal Loss)  \\
+    $\kappa$ & Cohen's kappa (inter-annotator agreement)  \\
+    $\mu$ & Multi-task loss weight / auxiliary loss coefficient  \\
+    $p_c$ & Predicted probability of true class  \\
+    $K$ & Number of ensemble members  \\
+    $AF$ & Abstract Argumentation Framework $(A, R)$  \\
+    $A$ & Set of arguments  \\
+    $R$ & Attack relation ($R \subseteq A \times A$)  \\
+    $FL$ & Focal Loss  \\
+    $CE$ & Cross-Entropy Loss  \\
+    }
+\endgroup 
+
+\clearpage
+\myemptypage 
+% List of Publications removed
+%----------------------------------------------------------------------------------------
+%	DEDICATION
+%----------------------------------------------------------------------------------------
+\setstretch{1.3} 
+\pagestyle{empty} 
+\dedicatory{\thispagestyle{empty}\textit{Dedicated to my beloved family.}} 
+\addtocontents{toc}{\vspace{2em}} 
+
+%----------------------------------------------------------------------------------------
+%	THESIS CONTENT - CHAPTERS
+%----------------------------------------------------------------------------------------
+
+\mainmatter 
+
+\pagestyle{fancy} 
+
+\input{Chapters/Chapter_1/Chapter1}
+\input{Chapters/Chapter_2/Chapter2} 
+\input{Chapters/Chapter_3/Chapter3}
+\input{Chapters/Chapter_4/Chapter4} 
+\input{Chapters/Chapter_5/Chapter5} 
+\input{Chapters/Chapter_6/Chapter6} 
+
+\clearpage 
+
+%----------------------------------------------------------------------------------------
+%	APPENDICES
+%----------------------------------------------------------------------------------------
+
+\addtocontents{toc}{\vspace{2em}} 
+
+\appendix 
+
+\input{Appendices/AppendixA}
+\input{Appendices/AppendixB}
+\input{Appendices/AppendixC}
+\input{Appendices/AppendixD}
+\input{Appendices/AppendixE}
+\input{Appendices/AppendixF}
+
+\addtocontents{toc}{\vspace{2em}} 
+
+\backmatter
+
+%----------------------------------------------------------------------------------------
+%	BIBLIOGRAPHY
+%----------------------------------------------------------------------------------------
+
+\label{References}
+
+\lhead{\emph{References}} 
+\renewcommand\bibname{References}
+\bibliographystyle{ieeetr}
+
+\bibliography{references} 
+
+%\newpage
+%\include{LOP}
+\newpage
+%\include{Biography} % removed
+
+\end{document}

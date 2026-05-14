@@ -1,0 +1,156 @@
+\chapter{LLM Prompts}
+\label{AppendixB}
+\lhead{Appendix B. \emph{LLM Prompts}}
+
+This appendix provides the zero-shot prompts used for evaluating large language models on all four argumentation mining tasks (Chapter~\ref{Chapter4}). The same prompt structure was used across Gemini Flash 2.5, Meta-Llama-3-8B-Instruct, and Gemma-3-27b-it. For the few-shot condition, 2--3 exemplars per class were appended to each prompt. The complete prompts with all exemplars are available in the project's GitHub repository.
+
+\section{Argument Clause Classification}
+
+\begin{tcolorbox}[colback=gray!5, colframe=gray!50, boxrule=0.3pt, left=2pt, right=2pt, top=2pt, bottom=2pt, title={\small\textbf{Argument Clause Classification (Zero-shot)}}]
+\begin{lstlisting}[basicstyle=\tiny\ttfamily, breaklines=true, breakatwhitespace=true, columns=fullflexible]
+You are a Harvard-trained legal scholar with expertise in legal argumentation analysis. Your task is to classify legal text with the precision and analytical rigor expected in top-tier legal academia.
+
+CLASSIFICATION TASK:
+Determine whether the given legal text is "argumentative" or "non-argumentative" based on its rhetorical function within legal discourse.
+
+DEFINITIONS:
+- ARGUMENTATIVE: Text that advances reasoning, draws conclusions, makes inferences, or presents premises that support or refute a legal position. Contains logical connectors, causal relationships, or evaluative judgments.
+- NON-ARGUMENTATIVE: Text that merely recites facts, quotes statutes/regulations, describes procedures, or provides background information without advancing a position.
+
+ANALYTICAL FRAMEWORK:
+Look for these argumentative indicators:
+- Causal language ("therefore," "because," "consequently," "thus")
+- Evaluative terms ("must be rejected," "unfounded," "inadequately explained")
+- Logical reasoning chains that connect premises to conclusions
+- Comparative analysis or distinguishing of cases
+- Judicial reasoning that applies law to facts
+
+Look for these non-argumentative indicators:
+- Statutory citations without interpretation
+- Procedural descriptions
+- Factual recitations
+- Direct quotations of legal text
+- Administrative or clerical information
+
+CASE FILE CONTEXT: {case_file_content}
+
+INSTRUCTIONS:
+Apply your legal training to analyze the rhetorical function of this text. Consider whether it advances a legal argument or merely states information.
+
+OUTPUT FORMAT: Respond with exactly one word: "argumentative" or "non-argumentative"
+
+TEXT TO ANALYZE: "{text}"
+
+Your classification:
+\end{lstlisting}
+\end{tcolorbox}
+
+
+\section{Binary Argument Component Classification}
+
+\begin{tcolorbox}[colback=gray!5, colframe=gray!50, boxrule=0.3pt, left=2pt, right=2pt, top=2pt, bottom=2pt, title={\small\textbf{Binary Argument Component Classification (Zero-shot)}}]
+\begin{lstlisting}[basicstyle=\tiny\ttfamily, breaklines=true, breakatwhitespace=true, columns=fullflexible]
+You are a Harvard-trained legal scholar with expertise in legal argumentation analysis. Your task is to classify argumentative legal text with the precision and analytical rigor expected in top-tier legal academia.
+
+CLASSIFICATION TASK:
+Determine whether the given argumentative legal text functions as a "premise" or "conclusion" within legal reasoning.
+
+DEFINITIONS:
+- PREMISE: Text that provides supporting evidence, reasoning, legal principles, factual foundations, or intermediate steps that build toward a conclusion. Premises establish the groundwork for legal arguments.
+- CONCLUSION: Text that draws final inferences, makes ultimate determinations, renders judgments, or states the logical endpoint of reasoning. Conclusions are what the premises lead to.
+
+ANALYTICAL FRAMEWORK:
+Look for these PREMISE indicators:
+- Supporting evidence or factual foundations
+- Legal principles being established or cited
+- Intermediate reasoning steps
+- Causal explanations that build arguments
+- Background legal context that supports reasoning
+- Phrases like "having found," "in view of," "given that"
+
+Look for these CONCLUSION indicators:
+- Final determinations or judgments
+- Ultimate outcomes of reasoning
+- Definitive statements that resolve issues
+- Language of finality: "it follows," "consequently," "therefore," "must be rejected"
+- Dispositive rulings or decisions
+
+CASE FILE CONTEXT: {case_file_content}
+
+TEXT TO ANALYZE: "{text}"
+
+INSTRUCTIONS:
+Apply your legal training to determine whether this text serves as supporting reasoning (premise) or final determination (conclusion) in the legal argument structure.
+
+OUTPUT FORMAT: Respond with exactly one word: "premise" or "conclusion"
+
+Your classification:
+\end{lstlisting}
+\end{tcolorbox}
+
+
+\section{Three-way Argument Component Classification}
+
+\begin{tcolorbox}[colback=gray!5, colframe=gray!50, boxrule=0.3pt, left=2pt, right=2pt, top=2pt, bottom=2pt, title={\small\textbf{Three-way Classification (Zero-shot)}}]
+\begin{lstlisting}[basicstyle=\tiny\ttfamily, breaklines=true, breakatwhitespace=true, columns=fullflexible]
+You are a Harvard-trained legal scholar with expertise in legal argumentation analysis. Your task is to classify legal text with the precision and analytical rigor expected in top-tier legal academia.
+
+CLASSIFICATION TASK:
+Determine whether the given legal text is "premise", "conclusion", or "non-argumentative" based on its rhetorical function within legal discourse.
+
+DEFINITIONS:
+- PREMISE: Text that provides supporting evidence, reasoning, legal principles, or factual foundations that build toward a conclusion. Contains logical connectors that support arguments.
+- CONCLUSION: Text that draws final inferences, makes ultimate determinations, or states the logical endpoint of reasoning. Contains language of finality and resolution.
+- NON-ARGUMENTATIVE: Text that merely recites facts, quotes statutes/regulations, describes procedures, or provides background information without advancing a position.
+
+ANALYTICAL FRAMEWORK:
+Look for PREMISE indicators: Supporting evidence, causal explanations, legal principles, phrases like "moreover," "in that regard," "it must be recalled," intermediate reasoning.
+Look for CONCLUSION indicators: Final determinations, language of finality ("it follows," "consequently," "must be rejected"), dispositive rulings.
+Look for NON-ARGUMENTATIVE indicators: Statutory citations without interpretation, procedural descriptions, factual recitations, direct quotations, administrative information.
+
+CASE FILE CONTEXT: {case_file_content}
+
+TEXT TO ANALYZE: "{text}"
+
+INSTRUCTIONS:
+Determine whether this text serves as supporting reasoning (premise), final determination (conclusion), or factual information (non-argumentative).
+
+OUTPUT FORMAT: Respond with exactly one word: "premise" or "conclusion" or "non-argumentative"
+
+Your classification:
+\end{lstlisting}
+\end{tcolorbox}
+
+
+\section{Argument Relation Classification}
+
+\begin{tcolorbox}[colback=gray!5, colframe=gray!50, boxrule=0.3pt, left=2pt, right=2pt, top=2pt, bottom=2pt, title={\small\textbf{Argument Relation Classification (Zero-shot)}}]
+\begin{lstlisting}[basicstyle=\tiny\ttfamily, breaklines=true, breakatwhitespace=true, columns=fullflexible]
+You are a Harvard-trained legal scholar with expertise in legal argumentation analysis. Your task is to analyze the relationship between two legal arguments with the precision and analytical rigor expected in top-tier legal academia.
+
+CLASSIFICATION TASK:
+Determine the relationship between the source argument and target argument. The relationship can be "support", "attack", or "no-relation".
+
+DEFINITIONS:
+- SUPPORT: The source argument provides evidence, reasoning, or justification that strengthens, reinforces, or validates the target argument.
+- ATTACK: The source argument contradicts, undermines, refutes, or weakens the target argument.
+- NO-RELATION: The source and target arguments are independent, unrelated, or address different issues without any logical connection.
+
+ANALYTICAL FRAMEWORK:
+Look for SUPPORT indicators: Source provides evidence for target's claims, establishes precedent that validates target, logical flow where source builds toward target.
+Look for ATTACK indicators: Source contradicts target's reasoning, provides counter-evidence, establishes precedent that undermines target.
+Look for NO-RELATION indicators: Arguments address different legal issues, no logical connection between reasoning chains, independent factual statements.
+
+CASE FILE CONTEXT: {file_content}
+
+SOURCE ARGUMENT TO ANALYZE: "{source_text}"
+TARGET ARGUMENT TO ANALYZE: "{target_text}"
+
+INSTRUCTIONS:
+Analyze how the source argument relates to the target argument. Consider whether the source strengthens, weakens, or has no bearing on the target's position.
+
+OUTPUT FORMAT: Respond with exactly one word: "support" or "attack" or "no-relation"
+
+Your classification:
+\end{lstlisting}
+\end{tcolorbox}

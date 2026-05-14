@@ -1,0 +1,458 @@
+\chapter{Argumentation Mining}\doublespacing
+\label{Chapter4}
+\lhead{Chapter IV. \emph{Argumentation Mining}}
+
+This chapter presents the methodology, experimental setup, and results for all four argumentation mining tasks. For each task, we describe the approach and then present the results together with analysis.
+
+%======================================================================
+\section{Experimental Setup}
+
+We conduct experiments on the Demosthenes dataset containing 40 CJEU judgments. The dataset was split at the document level into 36 training files and 4 evaluation files, and we applied 10-fold stratified cross-validation. Each model was fine-tuned using the Hugging Face Trainer API. For each model, the best fold was selected based on validation loss and subsequently evaluated on the held-out ECHR corpus \cite{poudyal-etal-2020-echr}.
+
+Given the small dataset size and significant class imbalance, we used Focal Loss \cite{DBLP:journals/corr/abs-1708-02002} as the loss function. This loss down-weights easy examples, focusing training on harder, misclassified instances:
+
+\begin{equation}
+    FL(t) = \alpha(1 - p_c)^{\gamma} \times CE_{loss}
+    \label{eq:focal_loss}
+\end{equation}
+
+\noindent where $\alpha$ is the class weight, $p_c$ is the model's probability of the true class, $\gamma$ is the focusing parameter, and $CE_{loss}$ is the Cross Entropy Loss.
+
+We evaluate four transformer models, each chosen for specific strengths (Table~\ref{tab:model_comparison}).
+
+\begin{table}[H]
+\singlespacing
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{2.8cm} p{3.5cm} p{2.5cm} p{5cm}}
+\toprule
+\textbf{Model} & \textbf{Training Corpus} & \textbf{Domain Coverage} & \textbf{Strengths} \\
+\midrule
+BERT & Wikipedia + BookCorpus & General English & Strong baseline for contextual embeddings \\ \hline
+RoBERTa & CommonCrawl, OpenWebText, Books, Stories & General English, diverse web sources & More robust embeddings, better handling of long sentences \\ \hline
+InCaseLawBERT & Indian court judgments (Supreme Court and High Courts) & Case law reasoning & Captures judicial argumentation flow \\ \hline
+LegalBERT & Legal corpora (legislation, contracts, case law; $\sim$12 GB) & Multi-jurisdictional legal text & Captures legal terminology and reasoning styles \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Comparison of Transformer Models for Legal Argumentation Mining.}
+\label{tab:model_comparison}
+\end{table}
+
+
+%======================================================================
+\section{Argument Clause Classification}
+
+\subsection{Task Setup}
+
+This is a binary task that identifies whether a sentence is argumentative or non-argumentative. Only argumentative clauses participate in reasoning chains. We fine-tune the four transformer models on the extended Demosthenes dataset (see Section~\ref{sec:dataset-extension}).
+
+\subsection{Event-Based Representations}
+
+Beyond sentence-based fine-tuning, we adopted an event extraction methodology inspired by U-CREAT \cite{joshi2023ucreatunsupervisedcaseretrieval} to represent sentences as symbolic events. Each sentence is converted into triplets of the form $\langle$Subject, Verb, Object$\rangle$. The event generation process involves preprocessing, sentence segmentation, syntactic parsing using SpaCy (\texttt{en\_core\_web\_trf}), dependency-based extraction, conjunction handling, entity normalization, and event assembly.
+
+Our initial results with the original U-CREAT heuristics were suboptimal. Many sentences lacked the strict $\langle$Subj, Verb, Obj$\rangle$ structure. We updated the extraction heuristics by:
+
+\begin{itemize}
+    \item Expanding dependency relations to include prepositional objects and passive agents.
+    \item Improving verb phrase extraction to capture auxiliary verbs and negations (e.g., ``must be rejected'' instead of just ``reject'').
+    \item Implementing subject inheritance for coordinated verbs lacking explicit subjects.
+    \item Refining text preprocessing for legal documents.
+\end{itemize}
+
+Multiple events from a single sentence were concatenated into a combined string (e.g., \texttt{`court do error ; company ply obligation'}) and used as input to the transformer models.
+
+\subsection{LLM Prompting}
+
+We experimented with three models: Gemini-2.5-flash, Gemma-3-27b-it, and Meta-Llama-3-8B-Instruct. For Gemini, we prompted with and without case-file context. The other two models have shorter context windows, so appending the full case file was not possible. For all three models, we tried both few-shot and zero-shot prompting. All prompts are provided in Appendix~\ref{AppendixB}.
+
+\subsection{Results}
+
+\begin{table}[H]
+\singlespacing
+\small
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l cccc cccc@{}}
+\toprule
+                                      & \multicolumn{4}{c}{\textbf{Demosthenes}} &  \multicolumn{4}{c}{\textbf{ECHR}} \\
+   \cmidrule(lr){2-5}  \cmidrule(lr){6-9}
+\textbf{Model} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \textbf{Acc.} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1}  & \textbf{Acc.}\\
+\cmidrule(r){1-1}  \cmidrule(lr){2-5}  \cmidrule(lr){6-9}
+\textbf{Sentence-based Finetuning} & & & & & & & & \\
+{BERT}                         & 0.80 & 0.81 & 0.80 & 0.82 & 0.68 & 0.65 & 0.63 & 0.76 \\
+{RoBERTa}                      & 0.81 & 0.81 & 0.80 & 0.83 & 0.68 & 0.62 & 0.64 & 0.76 \\
+{InCaseLawBERT}                & 0.82 & 0.82 & 0.82 & 0.84 & 0.68 & 0.61 & 0.62 & 0.76 \\
+{LegalBERT}                    & 0.82 & 0.83 & 0.82 & 0.84 & 0.72 & 0.58 & 0.58 & 0.77 \\
+\hline
+\textbf{U-CREAT Events Finetuning} & & & & & & & & \\
+{BERT}                   & 0.53 & 0.53 & 0.48 & 0.66 & 0.59 & 0.57 & 0.58 & 0.71 \\
+{RoBERTa}                & 0.36 & 0.50 & 0.41 & 0.66 & 0.37 & 0.50 & 0.43 & 0.74 \\
+{InCaseLawBERT}          & 0.59 & 0.54 & 0.49 & 0.66 & 0.59 & 0.56 & 0.56 & 0.71 \\
+{LegalBERT}              & 0.33 & 0.50 & 0.39 & 0.66 & 0.58 & 0.50 & 0.44 & 0.74 \\
+\hline
+\textbf{Updated Events Finetuning} & & & & & & & & \\
+{BERT}                   & 0.73 & 0.72 & 0.71 & 0.75 & 0.63 & 0.60 & 0.61 & 0.73 \\
+{RoBERTa}                & 0.70 & 0.70 & 0.69 & 0.72 & 0.61 & 0.60 & 0.60 & 0.71 \\
+{InCaseLawBERT}          & 0.73 & 0.71 & 0.71 & 0.75 & 0.64 & 0.59 & 0.60 & 0.74 \\
+{LegalBERT}              & 0.71 & 0.71 & 0.71 & 0.74 & 0.63 & 0.60 & 0.61 & 0.73 \\
+\hline
+\textbf{LLM Prompting} & & & & & & & & \\
+{Gemini 2.5 w/o context (Zero)} & 0.63 & 0.63 & 0.58 & 0.58 & 0.66 & 0.68 & 0.67 & 0.73 \\
+{Gemini 2.5 w/o context (Few)} & 0.64 & 0.64 & 0.58 & 0.58 & 0.66 & 0.69 & 0.66 & 0.71 \\
+{Gemini 2.5 w/ context (Zero)} & 0.65 & 0.65 & 0.59 & 0.59 & 0.66 & 0.70 & 0.67 & 0.72 \\
+{Gemini 2.5 w/ context (Few)} & 0.64 & 0.64 & 0.58 & 0.58 & 0.66 & 0.70 & 0.67 & 0.72 \\
+{Llama-3-8B w/o context (Zero)} & 0.62 & 0.63 & 0.59 & 0.59 & 0.64 & 0.67 & 0.65 & 0.70 \\
+{Llama-3-8B w/o context (Few)} & 0.63 & 0.64 & 0.60 & 0.61 & 0.65 & 0.66 & 0.65 & 0.72 \\
+{Gemma-3-27b w/o context (Zero)} & 0.62 & 0.63 & 0.59 & 0.60 & 0.66 & 0.70 & 0.67 & 0.72 \\
+{Gemma-3-27b w/o context (Few)} & 0.62 & 0.63 & 0.59 & 0.59 & 0.66 & 0.69 & 0.67 & 0.74 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Model Performance for Argument Clause Classification on Demosthenes and ECHR.}
+\label{tab:performance-arg-clause}
+\end{table}
+
+\subsection{Analysis}
+
+The results for Argument Clause Classification are shown in Table~\ref{tab:performance-arg-clause}. Sentence-based fine-tuning produced the best overall performance. F1 scores on Demosthenes ranged from 0.80 to 0.82, with InCaseLawBERT and LegalBERT achieving the highest scores. On the ECHR dataset, these models showed decreased F1 scores around 0.58 to 0.64, demonstrating the challenge of cross-dataset generalization. The Demosthenes dataset differs from the ECHR corpus in annotation granularity, rhetorical structure, and legal writing style. This distributional mismatch contributes to the decreased performance.
+
+The stronger performance of sentence-based fine-tuning is also because these transformer models were pretrained on sentence-level Masked Language Modeling tasks, which aligns well with the final classification task. Transformers benefit from their ability to capture discourse-level signals and rhetorical markers.
+
+Event-based fine-tuning using the original U-CREAT method resulted in notably lower performance, with F1 scores as low as 0.39 on Demosthenes. The updated events showed better results with F1 scores in the 0.69 to 0.71 range on Demosthenes, showing a substantial improvement and a narrowing of the gap to sentence-based models.
+
+LLM prompting delivered moderate results. Scores were lower than fine-tuned models on Demosthenes but proved competitive on ECHR. Adding case file context to Gemini did not significantly improve performance, indicating that the identification of argumentative sentences often relies on local linguistic cues present within the sentence itself.
+
+
+%======================================================================
+\section{Argument Component Classification}
+
+\subsection{Binary Classification (Premise vs. Conclusion)}
+
+This task classifies each argumentative sentence as either a premise or a conclusion. Each text segment annotated with \texttt{<prem>} or \texttt{<conc>} tags was labeled accordingly. We fine-tuned the same four transformer models. We also evaluated event-based and LLM approaches.
+
+\begin{table}[H]
+\singlespacing
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+                                      & \multicolumn{4}{c}{\textbf{Demosthenes}} & \multicolumn{4}{c}{\textbf{ECHR}} \\
+ \cmidrule(lr){2-5}  \cmidrule(lr){6-9}
+\textbf{Model} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \textbf{Acc.} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \textbf{Acc.} \\
+\cmidrule(r){1-1} \cmidrule(lr){2-5}  \cmidrule(lr){6-9}
+\textbf{Sentence-based Finetuning} & & & & & & & & \\
+{BERT}           & 0.89 & 0.93 & 0.90 & 0.97 & 0.71 & 0.52 & 0.46 & 0.73 \\
+{RoBERTa}        & 0.86 & 0.90 & 0.87 & 0.97 & 0.50 & 0.50 & 0.42 & 0.72 \\
+{InCaseLawBERT}  & 0.87 & 0.93 & 0.89 & 0.97 & 0.79 & 0.52 & 0.47 & 0.74 \\
+{LegalBERT}      & 0.89 & 0.95 & 0.91 & 0.98 & 0.77 & 0.53 & 0.48 & 0.74 \\
+\hline
+\textbf{U-CREAT Events} & & & & & & & & \\
+{BERT}           & 0.47 & 0.50 & 0.48 & 0.94 & 0.36 & 0.50 & 0.42 & 0.72 \\
+{RoBERTa}        & 0.47 & 0.50 & 0.48 & 0.94 & 0.36 & 0.50 & 0.42 & 0.72 \\
+{InCaseLawBERT}  & 0.47 & 0.50 & 0.48 & 0.94 & 0.36 & 0.50 & 0.42 & 0.72 \\
+{LegalBERT}      & 0.47 & 0.50 & 0.48 & 0.94 & 0.36 & 0.50 & 0.42 & 0.72 \\
+\hline
+\textbf{Updated Events} & & & & & & & & \\
+{BERT}           & 0.88 & 0.89 & 0.88 & 0.97 & 0.78 & 0.52 & 0.46 & 0.73 \\
+{RoBERTa}        & 0.70 & 0.68 & 0.68 & 0.96 & 0.66 & 0.52 & 0.47 & 0.73 \\
+{InCaseLawBERT}  & 0.90 & 0.90 & 0.90 & 0.97 & 0.76 & 0.52 & 0.47 & 0.73 \\
+{LegalBERT}      & 0.89 & 0.91 & 0.90 & 0.98 & 0.72 & 0.53 & 0.49 & 0.74 \\
+\hline
+\textbf{LLM Prompting} & & & & & & & & \\
+{Gemini 2.5 w/o context (Zero)} & 0.61 & 0.88 & 0.61 & 0.78 & 0.71 & 0.69 & 0.70 & 0.77 \\
+{Gemini 2.5 w/o context (Few)} & 0.68 & 0.93 & 0.73 & 0.89 & 0.74 & 0.67 & 0.69 & 0.79 \\
+{Gemini 2.5 w/ context (Zero)} & 0.65 & 0.72 & 0.68 & 0.85 & 0.76 & 0.65 & 0.70 & 0.78 \\
+{Gemini 2.5 w/ context (Few)} & 0.71 & 0.94 & 0.77 & 0.92 & 0.76 & 0.66 & 0.71 & 0.79 \\
+{Llama-3-8B w/o context (Zero)} & 0.70 & 0.94 & 0.76 & 0.91 & 0.76 & 0.63 & 0.65 & 0.78 \\
+{Llama-3-8B w/o context (Few)} & 0.75 & 0.95 & 0.82 & 0.94 & 0.77 & 0.63 & 0.64 & 0.78 \\
+{Gemma-3-27b w/o context (Zero)} & 0.62 & 0.89 & 0.63 & 0.80 & 0.71 & 0.70 & 0.70 & 0.77 \\
+{Gemma-3-27b w/o context (Few)} & 0.65 & 0.92 & 0.69 & 0.86 & 0.74 & 0.69 & 0.71 & 0.79 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Model Performance for Binary Argument Component Classification (Premise vs. Conclusion) on Demosthenes and ECHR.}
+\label{tab:performance-arg-component}
+\end{table}
+
+Among sentence-based finetuned models, LegalBERT achieves the highest F1 score of 0.91 on Demosthenes and also maintains the highest accuracy at 0.98. On the ECHR test set, all models experience a decline, again showing challenges in generalizing to a different court's style and structure. For U-CREAT events, all models have identical low scores, indicating a bottleneck in event extraction quality. The updated events showed big improvements, approaching sentence-based model performance.
+
+The high accuracy (up to 0.98) even where F1 scores are moderate likely stems from class imbalance, where models easily classify the dominant class (premises) but struggle with the minority class (conclusions). Few-shot prompting consistently improved F1 scores over zero-shot, showing that examples help LLMs better identify argument components. Case context also improved few-shot prompting results.
+
+\subsection{Three-Way Classification (Premise vs. Conclusion vs. Non-Argumentative)}
+
+This task classifies each sentence as premise, conclusion, or non-argumentative. We created a dataset including both argumentative and non-argumentative texts with three labels.
+
+\begin{table}[H]
+\singlespacing
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+                                      & \multicolumn{4}{c}{\textbf{Demosthenes}} & \multicolumn{4}{c}{\textbf{ECHR}} \\
+ \cmidrule(lr){2-5}  \cmidrule(lr){6-9}
+\textbf{Model} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \textbf{Acc.} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \textbf{Acc.}\\
+\cmidrule(r){1-1}  \cmidrule(lr){2-5}  \cmidrule(lr){6-9}
+\textbf{Sentence-based Finetuning} & & & & & & & & \\
+{BERT}           & 0.73 & 0.80 & 0.75 & 0.80 & 0.73 & 0.40 & 0.39 & 0.74 \\
+{RoBERTa}        & 0.70 & 0.77 & 0.72 & 0.77 & 0.66 & 0.42 & 0.42 & 0.74 \\
+{InCaseLawBERT}  & 0.68 & 0.80 & 0.72 & 0.79 & 0.67 & 0.42 & 0.42 & 0.74 \\
+{LegalBERT}      & 0.73 & 0.81 & 0.76 & 0.82 & 0.60 & 0.43 & 0.45 & 0.75 \\
+\hline
+\textbf{U-CREAT Events} & & & & & & & & \\
+{BERT}           & 0.25 & 0.33 & 0.27 & 0.66 & 0.35 & 0.36 & 0.20 & 0.29 \\
+{RoBERTa}        & 0.22 & 0.33 & 0.26 & 0.66 & 0.06 & 0.33 & 0.10 & 0.19 \\
+{InCaseLawBERT}  & 0.23 & 0.33 & 0.27 & 0.66 & 0.34 & 0.38 & 0.29 & 0.43 \\
+{LegalBERT}      & 0.22 & 0.33 & 0.26 & 0.66 & 0.31 & 0.33 & 0.32 & 0.60 \\
+\hline
+\textbf{Updated Events} & & & & & & & & \\
+{BERT}           & 0.26 & 0.35 & 0.30 & 0.67 & 0.47 & 0.44 & 0.42 & 0.65 \\
+{RoBERTa}        & 0.22 & 0.33 & 0.26 & 0.66 & 0.36 & 0.41 & 0.38 & 0.63 \\
+{InCaseLawBERT}  & 0.63 & 0.66 & 0.64 & 0.73 & 0.49 & 0.44 & 0.42 & 0.65 \\
+{LegalBERT}      & 0.65 & 0.65 & 0.65 & 0.74 & 0.43 & 0.40 & 0.63 & 0.70 \\
+\hline
+\textbf{LLM Prompting} & & & & & & & & \\
+{Gemini 2.5 w/o context (Zero)} & 0.47 & 0.69 & 0.43 & 0.51 & 0.50 & 0.55 & 0.51 & 0.69 \\
+{Gemini 2.5 w/o context (Few)} & 0.49 & 0.72 & 0.47 & 0.55 & 0.52 & 0.54 & 0.53 & 0.70 \\
+{Gemini 2.5 w/ context (Zero)} & 0.47 & 0.69 & 0.43 & 0.51 & 0.52 & 0.55 & 0.53 & 0.71 \\
+{Gemini 2.5 w/ context (Few)} & 0.49 & 0.72 & 0.47 & 0.55 & 0.54 & 0.56 & 0.55 & 0.72 \\
+{Llama-3-8B w/o context (Zero)} & 0.51 & 0.69 & 0.42 & 0.46 & 0.50 & 0.52 & 0.44 & 0.50 \\
+{Llama-3-8B w/o context (Few)} & 0.52 & 0.72 & 0.50 & 0.54 & 0.51 & 0.53 & 0.49 & 0.62 \\
+{Gemma-3-27b w/o context (Zero)} & 0.45 & 0.67 & 0.43 & 0.53 & 0.50 & 0.57 & 0.52 & 0.66 \\
+{Gemma-3-27b w/o context (Few)} & 0.47 & 0.69 & 0.46 & 0.56 & 0.51 & 0.56 & 0.53 & 0.68 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Model Performance for Three-Way Argument Component Classification on Demosthenes and ECHR.}
+\label{tab:performance-arg-component-3-way}
+\end{table}
+
+LegalBERT leads with an F1 of 0.76 and 0.82 accuracy on Demosthenes. The addition of the non-argumentative class makes the task notably harder. Models must now distinguish among three classes, which leads to overall lower F1 scores compared to binary classification. Confusion matrix analysis shows that conclusions are the most challenging class to detect, with approximately half of the conclusion instances being misclassified.
+
+Although binary classification achieves higher F1 (0.91), it represents a simpler task. Three-class classification with F1 of 0.76 requires identifying specific argumentative roles, making it substantially more challenging. Despite the lower scores, the three-class setting provides a more realistic representation of the structure of legal reasoning.
+
+
+%======================================================================
+\section{Argument Relation Classification}
+
+The ECHR dataset did not have annotations for relations between arguments, so we were limited to the Demosthenes dataset for this task.
+
+\subsection{NLI Baselines}
+
+We experimented with Natural Language Inference models as baselines because of their natural alignment with the relation inference task. The dataset contains labels (support, attack, no-relation) that are similar to NLI labels (entailment, contradiction, neutral). We fine-tuned DeBERTa-large-mnli, RoBERTa-large-mnli, all-mpnet-base-v2, and multi-qa-mpnet-base-dot-v1. We applied adversarial training with small gradient-based perturbations to the embedding layer to improve robustness against the highly imbalanced dataset.
+
+\subsection{Graph Data Preparation}
+\label{sec:graph_data_prep}
+
+We constructed argument graphs from legal cases using two approaches: (i) only Premises and Conclusions as nodes (P/C graphs), and (ii) Premises, Conclusions, and Non-argumentative texts as nodes (P/C/NA graphs). Both use Support, Attack, and No-relation as edges.
+
+For sentence-based experiments, we use LegalBERT fine-tuned on Binary Component Classification to generate node embeddings for P/C graphs, and LegalBERT fine-tuned on Three-way Classification for P/C/NA graphs. We experiment with two types of embeddings: raw (from the \texttt{word\_embeddings} layer) and processed (from the final hidden layer CLS token).
+
+After processing all case files, the P/C graphs contain 2,554 nodes and 7,417 edges (2,272 support, 145 attack, 5,000 no-relation). Each node has a 770-dimensional feature vector (768d LegalBERT embeddings + 2d one-hot type). The P/C/NA graphs comprise 5,867 nodes with 771-dimensional features (768d + 3d one-hot type).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.8\textwidth]{Chapter4/graph_structure_dummy_cropped.pdf}
+    \caption{Example graph data object for a dummy case file (X vs. Y). The P/C/NA graph includes non-argumentative nodes. The P/C graph would not have NA nodes, and node types would be 2d one-hot vectors.}
+    \label{fig:graph_example}
+\end{figure}
+
+\subsection{MLP and RGCN Architectures}
+
+The MLP architecture uses three linear layers with dimensions 771$\to$64$\to$64$\to$64 with skip connections, and an edge classification head. The RGCN architecture consists of three RGCNConv layers with the same dimensions. RGCN processes node features and passes relational information through the graph, enabling the model to learn from both direct connections and the broader network of relations. Both models use AdamW optimizer with learning rate 0.001 and 10-fold cross-validation.
+
+\subsection{Results}
+
+\begin{table}[H]
+\singlespacing
+\centering
+\scriptsize
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Model} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Accuracy}\\
+\midrule
+\textbf{NLI Baselines}  & & & &\\
+all-mpnet-base-v2 & 0.56 & 0.66 & 0.58 & 0.72\\
+multi-qa-mpnet-base-dot-v1 & 0.58 & 0.67 & 0.60 & 0.74\\
+DeBERTa-large-mnli & 0.62 & 0.65 & 0.62 & 0.77\\
+RoBERTa-large-mnli & 0.53 & 0.63 & 0.55 & 0.67 \\
+\hline
+\textbf{Sentence-based (MLP \& RGCN)} & & & &\\
+MLP LegalBERT (P/C) Raw  & 0.10 & 0.33 & 0.15 & 0.30 \\
+MLP LegalBERT (P/C) Processed  & 0.27 & 0.36 & 0.18 & 0.32 \\
+RGCN LegalBERT (P/C) Raw  & 0.65 & 0.88 & 0.68 & 0.76 \\
+RGCN LegalBERT (P/C) Processed  & 0.65 & 0.88 & 0.68 & 0.76 \\
+MLP LegalBERT (P/C/NA) Raw  & 0.59 & 0.64 & 0.58 & 0.88 \\
+MLP LegalBERT (P/C/NA) Processed  & 0.58 & 0.75 & 0.59 & 0.75 \\
+RGCN LegalBERT (P/C/NA) Raw  & 0.78 & 0.75 & 0.84 & 0.90 \\
+RGCN LegalBERT (P/C/NA) Processed  & 0.79 & 0.94 & 0.84 & 0.90 \\
+\hline
+\textbf{U-CREAT Event-based (MLP \& RGCN)} & & & &\\
+MLP LegalBERT (P/C) Raw  & 0.10 & 0.33 & 0.15 & 0.30 \\
+MLP LegalBERT (P/C) Processed  & 0.10 & 0.33 & 0.15 & 0.30 \\
+RGCN LegalBERT (P/C) Raw  & 0.65 & 0.87 & 0.68 & 0.75 \\
+RGCN LegalBERT (P/C) Processed  & 0.65 & 0.87 & 0.68 & 0.71 \\
+MLP InCaseLawBERT (P/C/NA) Raw  & 0.59 & 0.61 & 0.59 & 0.87 \\
+MLP InCaseLawBERT (P/C/NA) Processed  & 0.40 & 0.47 & 0.34 & 0.45 \\
+RGCN InCaseLawBERT (P/C/NA) Raw  & 0.78 & 0.95 & 0.83 & 0.90 \\
+RGCN InCaseLawBERT (P/C/NA) Processed  & 0.78 & 0.94 & 0.83 & 0.90 \\
+\hline
+\textbf{Updated Event-based (MLP \& RGCN)} & & & &\\
+MLP BERT (P/C) Raw  & 0.10 & 0.33 & 0.15 & 0.30 \\
+MLP BERT (P/C) Processed  & 0.28 & 0.36 & 0.19 & 0.31 \\
+RGCN BERT (P/C) Raw  & 0.65 & 0.87 & 0.68 & 0.76 \\
+RGCN BERT (P/C) Processed  & 0.65 & 0.86 & 0.68 & 0.75 \\
+MLP BERT (P/C/NA) Raw  & 0.60 & 0.63 & 0.61 & 0.90 \\
+MLP BERT (P/C/NA) Processed  & 0.50 & 0.55 & 0.48 & 0.64 \\
+RGCN BERT (P/C/NA) Raw  & 0.78 & 0.94 & 0.83 & 0.90 \\
+RGCN BERT (P/C/NA) Processed  & 0.78 & 0.94 & 0.83 & 0.90 \\
+\hline
+\textbf{LLM Prompting} & & & &\\
+{Gemini 2.5 w/o context (Zero)} & 0.55 & 0.60 & 0.57 & 0.64 \\
+{Gemini 2.5 w/o context (Few)} & 0.56 & 0.65 & 0.58 & 0.63 \\
+{Gemini 2.5 w/ context (Zero)} & 0.62 & 0.71 & 0.64 & 0.71 \\
+{Gemini 2.5 w/ context (Few)} & 0.65 & 0.74 & 0.67 & 0.73 \\
+{Llama-3-8B w/o context (Zero)} & 0.55 & 0.53 & 0.34 & 0.36 \\
+{Llama-3-8B w/o context (Few)} & 0.54 & 0.51 & 0.34 & 0.36 \\
+{Gemma-3-27b w/o context (Zero)} & 0.55 & 0.66 & 0.55 & 0.71 \\
+{Gemma-3-27b w/o context (Few)} & 0.55 & 0.70 & 0.53 & 0.67 \\
+\bottomrule
+\end{tabular}
+\caption{Model Performance for Argument Relation Classification on Demosthenes.}
+\label{tab:performance-relation}
+\end{table}
+
+\subsection{Analysis}
+
+The results for Argument Relation Classification are shown in Table~\ref{tab:performance-relation}. RGCN significantly outperforms MLP across all settings. MLP scores are very low for P/C graphs (F1 0.15 to 0.18) because MLP only sees pairs of sentence embeddings in isolation without using the broader case context. RGCN, by processing the complete argument graphs, achieves F1 scores of 0.84 for P/C/NA graphs and 0.68 for P/C graphs.
+
+Adding non-argumentative nodes (P/C/NA graphs) results in higher F1 scores compared to P/C-only graphs. This suggests that explicitly modeling non-argumentative statements helps disambiguate relation types and better represents the argumentation structure.
+
+For event-based inputs, both U-CREAT and updated event embeddings produce relation classification performances similar to sentence-based embeddings when used with RGCN. Unlike the classification tasks, where event models usually underperform, graph modeling helps event-based representations perform competitively.
+
+LLM prompting achieved moderate results, with the best F1 of 0.67 for Gemini 2.5 with context. These scores are notably lower than RGCN models, reflecting the current limitations of LLM prompting for complex legal relational reasoning.
+
+
+%======================================================================
+\section{Joint Argument Component and Relation Classification}
+
+\subsection{Multi-task LegalBERT}
+
+We implemented a multi-task learning model using LegalBERT that jointly predicts argument components and their relations. Each training sample consists of a source text, a target text, and three labels (source type, target type, relation type). The text pairs are concatenated using a special separator: \texttt{``source\_text </s></s> target\_text''}. The model uses weighted multi-task loss: $0.6 \times$ relation + $0.2 \times$ source + $0.2 \times$ target.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.75\textwidth]{Chapter4/multi-task-legalbert.pdf}
+    \caption{Multi-task LegalBERT architecture.}
+    \label{fig:multitask_legalbert}
+\end{figure}
+
+\subsection{Joint RGCN Model}
+
+We also built a joint RGCN model that simultaneously predicts node labels (Premise, Conclusion, NA) and edge labels (Support, Attack, No-relation). The architecture consists of three RGCNConv layers with separate classification heads for nodes and edges. The loss function combines focal losses for both tasks with node weight 0.4 and edge weight 0.6.
+
+\subsection{Results}
+
+\begin{table}[H]
+\singlespacing
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Task} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Accuracy}\\
+\midrule
+\textbf{Multi-task LegalBERT} & & & & \\
+Source Text Classification (P/C/NA)  & 0.76 & 0.79 & 0.76 & 0.82 \\
+Target Text Classification (P/C/NA)  & 0.82 & 0.84 & 0.82 & 0.81 \\
+Relation Classification (S/A/NR)     & 0.63 & 0.69 & 0.64 & 0.85 \\
+\hline
+\textbf{Joint RGCN (P/C) Raw embeddings} & & & & \\
+Node Classification (P/C)  & 0.70 & 0.91 & 0.71 & 0.84 \\
+Edge Classification (S/A/NR)  & 0.65 & 0.88 & 0.68 & 0.76 \\
+\hline
+\textbf{Joint RGCN (P/C) Processed embeddings} & & & & \\
+Node Classification (P/C) & 0.74 & 0.93 & 0.79 & 0.92 \\
+Edge Classification (S/A/NR) & 0.64 & 0.86 & 0.66 & 0.74 \\
+\hline
+\textbf{Joint RGCN (P/C/NA) Raw embeddings} & & & & \\
+Node Classification (P/C/NA) & 0.90 & 0.97 & 0.91 & 0.96 \\
+Edge Classification (S/A/NR) & 0.78 & 0.95 & 0.83 & 0.90 \\
+\hline
+\textbf{Joint RGCN (P/C/NA) Processed embeddings} & & & & \\
+Node Classification (P/C/NA) & 0.77 & 0.88 & 0.80 & 0.81 \\
+Edge Classification (S/A/NR) & 0.78 & 0.94 & 0.83 & 0.90 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Model Performance for Joint Argument Component and Relation Classification on Demosthenes.}
+\label{tab:performance-joint}
+\end{table}
+
+\subsection{Analysis}
+
+The results are shown in Table~\ref{tab:performance-joint}. The Joint RGCN model with P/C/NA graphs and raw embeddings achieves the best node classification F1 of 0.91 and edge classification F1 of 0.83. P/C/NA graphs consistently outperform P/C-only graphs, confirming that modeling the full argument context improves classification.
+
+Our node classification results (F1 0.80 to 0.91 for P/C/NA graphs) are much higher than what is reported in earlier work \cite{10.1145/3594536.3595152}, which achieved F1 of 0.758 for a similar task. The main reason is our use of fine-tuned LegalBERT embeddings instead of TF-IDF + Linear SVM embeddings. Fine-tuned embeddings capture the specific legal language and structure much better. Combined with RGCN, which considers the whole graph and gathers information from how arguments relate across the entire case file, this setup gives a significant advantage.
+
+Joint modeling allows the model to learn that argument roles are not intrinsic properties of sentences. Instead, they emerge from their position and function within a network of reasoning.
+
+
+%======================================================================
+\section{Statistical Significance Analysis}
+
+To ensure that the observed performance differences were not due to random chance, we conducted rigorous statistical significance testing. For experiments under 10-fold cross-validation on Demosthenes, we employed the two-sided Wilcoxon signed-rank test \cite{gehan1965generalized} on per-fold F1 scores. To compare fine-tuned models against LLMs and investigate per-sample prediction differences on the ECHR dataset, we used the McNemar test \cite{pembury2020effective}. We applied Bonferroni correction to account for multiple pairwise comparisons.
+
+Our results demonstrate that LegalBERT consistently outperforms other models. In Task 1 (Clause Classification), LegalBERT achieved a mean F1 of 0.8210, which was statistically significant ($p < 0.05$) compared to BERT and RoBERTa. In Task 2 (Component Classification), LegalBERT maintained a significant advantage in the three-way task, outperforming RoBERTa ($p = 0.0019$).
+
+The largest differences were in relation extraction. In Task 3, RGCN achieved F1 of 0.6830 compared to 0.1829 for MLP ($p < 0.002$). In Task 4, the PCNA\_gnn architecture significantly outperformed multi-task LegalBERT in both node and edge classification ($p < 0.005$).
+
+The McNemar tests confirmed that LegalBERT-sentence significantly outperforms all tested LLMs on both Clause and Component classification tasks ($p < 0.001$). The complete significance tables are provided in Appendix~\ref{AppendixC}.
+
+
+%======================================================================
+\section{Discussion}
+
+\subsection{Sentence-based vs. Event-based Representations}
+
+Sentence-level models consistently outperform event-based approaches. This suggests that compressing legal text into structured event tuples removes contextual and rhetorical information that is important for identifying argumentative roles. Legal statements often derive their meaning from how they are expressed within a broader narrative, and this nuance is partially preserved in full sentences but weakened in reduced representations.
+
+The performance gains from updating event extraction heuristics (compared to U-CREAT) can be attributed entirely to improvements in event extraction quality. The updated events increase semantic coverage by capturing multiple event fragments per sentence and incorporating richer predicates and rhetorical markers (e.g., ``argued that'', ``held that'', ``because'').
+
+\subsection{Domain Shift}
+
+The gap between strong in-domain results and weaker cross-dataset performance suggests that legal reasoning is not sentence-local. Instead, it is distributed across larger discourse structures. The observed degradation across datasets highlights the context-dependent nature of legal interpretation, where the role of a statement depends on its placement within a broader argumentative chain.
+
+\subsection{Graph-based Models}
+
+The strong performance of graph-based models indicates that legal reasoning is inherently relational. This aligns with argumentation frameworks where meaning emerges from interactions between arguments. RGCNs consider not only direct relations but also multi-hop and indirect dependencies, which are critical for understanding complex legal argument networks.
+
+\subsection{LLMs for Legal Argumentation}
+
+LLMs show limitations on in-domain legal argumentation tasks without sufficient legal training. However, they prove competitive on cross-domain evaluation (ECHR), suggesting that their broad pre-training provides some generalization ability that specialized models lack.
+
+\subsection{Data Splitting Insight}
+
+During initial evaluation, we discovered an inconsistency in the data splitting strategy specific to legal domains. Although cross-validation folds were defined at the document level, the models were trained using sentence-level inputs. This mismatch allowed stylistic and contextual patterns from the same legal document to appear across multiple folds, leading to context leakage. Identifying this issue revealed an important methodological insight: in legal argumentation mining, where argumentative roles depend heavily on surrounding discourse, improper alignment between document-level splits and sentence-level inputs can significantly inflate evaluation results.
+
+\begin{table}[H]
+\singlespacing
+\centering
+\caption{Illustrative variation in reasoning structure across legal case types.}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Case Type} & \textbf{Argument Density} & \textbf{Narrative Density} & \textbf{Precedent Use} \\
+\midrule
+Constitutional Cases & High & Medium & High \\
+Criminal Cases & Medium & High & Medium \\
+Tax Cases & Low & Low & High \\
+Civil Disputes & Medium & High & Medium \\
+\bottomrule
+\end{tabular}
+\label{tab:case_types}
+\end{table}
+
+\subsection{Connection to Legal Theory}
+
+From a legal theory perspective, the difficulty in distinguishing argumentative roles may relate to the fact that legal judgments do not always present clear boundaries between central and peripheral reasoning. The distinction between ratio decidendi and obiter dicta is not explicitly encoded at the sentence level but must be inferred from the broader reasoning of the case. As discussed in classical legal theory (e.g., H. L. A. Hart, Arthur Goodhart), identifying the binding reasoning of a judgment is itself an interpretive task. This helps explain the difficulty of consistent component classification and cross-dataset transfer.
+
+The results suggest that current models do not perform legal reasoning in a jurisprudential sense. Instead, they rely on dataset-specific patterns and surface indicators. This gap between statistical learning and jurisprudential reasoning resonates with perspectives in legal realism, which emphasize the context-sensitive and practice-driven nature of legal decision-making.

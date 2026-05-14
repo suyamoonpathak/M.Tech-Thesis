@@ -1,0 +1,96 @@
+\chapter{Introduction}\doublespacing
+\label{Chapter1}
+\lhead{Chapter I. \emph{Introduction}}
+
+\section{Motivation}
+
+Judicial systems around the world face several challenges. These include case overload, information overload, inefficiency in case research, limited accessibility for non-legal experts, bias, and lack of transparency. The integration of Natural Language Processing (NLP) with legal frameworks offers solutions to many of these problems. It can assist various stakeholders while keeping ethical considerations in mind, and it can improve access for citizens through simplification, explanation, and reasoning.
+
+Legal NLP covers many objectives. One such objective is Argumentation Mining, which aims to identify, extract, and analyze argumentative segments within legal judgments. This is important because it focuses on the parts of a judgment that directly or indirectly influence the final outcome. More importantly, it helps unfold the complex and layered patterns of reasoning behind a judgment. The patterns of reasoning in a courtroom are very different from reasoning in everyday language.
+
+Arguments are persuasive statements presented by opposing parties to support and defend their claims or to challenge the opposition \cite{aziz2017persuasive}. Argument mining in natural language text presents several challenges, such as the subjective nature of arguments, varying evidence quality, complex argumentative structures, and the difficulty of distinguishing between different types of claims \cite{stede2019argumentation}. Although opinion mining and sentiment analysis are useful in marketing and public relations, they can only tell us what opinions are being expressed. They cannot tell us why people hold those opinions. Argumentation Mining goes beyond polarity. It connects the dots between the various issues and premises presented in an argument to interpret how a particular conclusion was reached.
+
+A legal document contains multiple structural components such as case introductions, party descriptions, factual backgrounds, legal issues, and judicial reasoning for defense, prosecution, precedential similarity, or rebuttal \cite{malik-rr-2021}. These components serve as the building blocks for reasoning in the judicial decision-making process. This thesis focuses on investigating the initial stages of reasoning. Specifically, it studies the mechanism of \textit{what} these components are, and \textit{how} they relate to each other to reach the final verdict. Argumentative sentences form the backbone of legal reasoning, linking evidence to judicial findings and conclusions.
+
+
+\section{Argumentation Mining}
+
+Several formal theories have been proposed to model argumentation. These include abstract argumentation frameworks, structured argumentation systems, and defeasible reasoning formalisms. Abstract frameworks represent arguments as nodes connected by attack relations. Structured approaches add internal logical structure to these models. Together, these theories capture the dialectical and defeasible nature of reasoning, which is especially relevant in legal contexts.
+
+Some of the prominent frameworks include Toulmin's framework \cite{toulmin1958uses}, Walton's argumentation scheme \cite{walton2008argumentation}, and Dung's framework \cite{Dung1995}. These are not competing theories. Instead, they operate at different levels of conceptual understanding of an argument. Toulmin's framework highlights the internal structure of an argument through six components: claim, data, warrant, backing, qualifier, and rebuttal. This provides a micro-level view of argumentative reasoning. Walton's argumentation scheme defines a macro-level and intuitive description of an argument consisting of three parts: a set of premises, the conclusion, and an inference from a premise to the conclusion \cite{lippi2015argument}. We assume a premise to be evidence for a particular conclusion. Premises can either strengthen a conclusion by providing support or weaken it by presenting contradictory information. Dung's framework focuses on modeling the interaction between arguments rather than their internal structure, making it an Abstract Argumentation framework.
+
+The Demosthenes dataset, which follows Walton's framework for annotation in legal documents, is well suited for advancing research in computational legal argumentation reasoning. The ECHR dataset that we use for testing also follows the same framework. This thesis establishes the initial stage of modeling the chain of reasoning for the judicial decision-making process.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Chapter1/full_pipeline.pdf}
+    \caption{Argumentation Mining Pipeline showing the four tasks addressed in this thesis.}
+    \label{fig:am_pipeline}
+\end{figure}
+
+\section{Task Definitions}
+
+Figure~\ref{fig:am_pipeline} provides an overview of all the tasks addressed in this thesis. We have divided our work into four main tasks:
+
+\subsection{Argument Clause Classification}
+This task classifies each sentence of a judgment as either argumentative or non-argumentative. It is a binary classification task and serves as the foundation for the remaining tasks in the pipeline. It isolates and extracts the portions of the text that contain potential argumentative content.
+
+\subsection{Argument Component Classification}
+Once the argumentative sentences are identified, this task classifies each one as either a \textit{premise} or a \textit{conclusion}. We carry out this task in two different settings:
+
+\subsubsection{Binary Classification}
+In this approach, only the argumentative clauses are classified as either a premise or a conclusion. This is motivated by the fact that legal documents are long and contain a significant portion of non-argumentative text (case details, citations, procedural facts) that does not contribute to argumentative reasoning. This decomposition reduces noise and improves interpretability, though it risks error propagation between stages.
+
+\subsubsection{Three-way Classification}
+In this approach, each sentence from the original judgment is classified as premise, conclusion, or non-argumentative. This formulation captures the relative semantic dependencies and differences between all three classes, exposing the argumentative structure more clearly.
+
+\subsection{Argument Relation Classification}
+This task predicts the relationship between argument components. There can be three types of relationships: support, attack, and no-relation. These relations occur between two types of argument pairs: premise-to-premise and premise-to-conclusion. We examine both types of relations in our work. This task is important because it reveals how premises within an argument lead to its conclusion, either by supporting or attacking it. With the introduction of relation prediction, we take a step towards exploring the reasoning line of thought and how premises and conclusions are related to one another to reach a final judgment.
+
+The scope of this thesis includes generating a graph out of a legal judgment. In these graphs, nodes represent premises, conclusions, or non-argumentative segments at the sentence level. Edges represent the relations between nodes (either premise-premise or premise-conclusion).
+
+\subsection{Joint Argument Component and Relation Classification}
+This task combines both Argument Component Classification and Relation Classification into a single unified model. This approach allows the model to use shared knowledge across tasks, potentially improving performance while reducing computational overhead compared to training separate models for each task. As \cite{stab2017parsing} suggests, joint models perform better than sequential pipelines because of shared feature learning. We adopt this approach to test its effectiveness in legal argumentation mining.
+
+
+\section{Rhetorical Role Labelling as a Structural Prior}
+\label{sec:rr_motivation}
+
+Legal argumentation follows predictable rhetorical structure. \textit{Argument} and \textit{Ratio decidendi} sections in court judgments are the primary locations where argumentative sentences appear. On the other hand, \textit{Facts} and \textit{Statute} sections are predominantly non-argumentative. This structural regularity, captured by rhetorical role labelling models, can serve as a low-cost structural prior for argumentation mining.
+
+Rhetorical role (RR) labelling is the task of assigning a functional role (such as Fact, Ruling by Lower Court, Argument, or Ratio Decidendi) to each sentence in a court judgment. It is a prerequisite for many downstream applications including summarisation, argument mining, and legal question answering. The MARRO benchmark provides annotated corpora in multiple jurisdictions. The D\_UK split, consisting of 50 UK Supreme Court decisions annotated with seven roles, is particularly challenging because of small training size relative to label diversity.
+
+As an extension of the main argumentation mining work, we develop a state-of-the-art system for rhetorical role labelling on MARRO D\_UK. We then investigate whether predicted rhetorical role distributions can improve argumentation mining on the Demosthenes corpus across multiple classification tasks. This cross-task transfer experiment tests whether structural information from one legal NLP task can help with another.
+
+
+\section{Contributions}
+
+We make the following key contributions in this thesis:
+
+\begin{enumerate}
+    \item We identify and fix annotation errors in the Demosthenes dataset.
+    \item We extend the Demosthenes and ECHR datasets by adding ``non-argumentative'' labels, creating complete binary classification datasets.
+    \item We perform extensive lexical, semantic, and clustering analysis to bring out unique and varying argument structures and reasoning patterns within legal judgments.
+    \item We introduce multi-task models, including Joint GNN and multi-task LegalBERT, for combined argument component and relation classification.
+    \item We introduce an event-driven approach for argumentation mining tasks, using both original and updated event extraction heuristics.
+    \item We extensively evaluate LLM prompting (Gemini Flash 2.5, Meta-Llama-3-8B-Instruct, Gemma-3-27b-it) across all four tasks to assess the reliability of large language models for legal argumentation mining.
+    \item We develop a state-of-the-art rhetorical role labelling system on MARRO D\_UK, achieving a macro-F1 of 0.6194 through a post-hoc logit-averaging ensemble of six BertHSLN models, surpassing the published state of the art of 0.617.
+    \item We investigate the conditional benefit of rhetorical role features for argumentation mining, showing that RR-enhanced models yield gains on the three-way classification task (up to +4.6 percentage points for InCaseLawBERT) but are neutral or harmful on clause detection.
+\end{enumerate}
+
+
+\section{Thesis Organization}
+
+The rest of this thesis is organized as follows:
+
+\textbf{Chapter~\ref{Chapter2}: Related Work} reviews the theoretical foundations of argumentation, including the frameworks of Toulmin, Walton, and Dung. It covers prior work in legal NLP, legal argumentation mining, and rhetorical role labelling. It also identifies the research gaps that this thesis addresses.
+
+\textbf{Chapter~\ref{Chapter3}: Datasets and Data Analysis} describes the three datasets used in this thesis: the Demosthenes corpus, the ECHR corpus, and the MARRO D\_UK benchmark. It presents a thorough analysis of the data, including argument graph visualizations, structural patterns, cosine similarity analysis, lexical analysis, semantic analysis, and the legal insights drawn from these analyses.
+
+\textbf{Chapter~\ref{Chapter4}: Argumentation Mining} presents the methodology, experimental setup, and results for all four argumentation mining tasks. It covers sentence-based and event-based fine-tuning, NLI baselines, graph-based models (MLP and RGCN), multi-task models, and LLM prompting. It includes statistical significance analysis and a detailed discussion of the findings.
+
+\textbf{Chapter~\ref{Chapter5}: Rhetorical Role Labelling and RR-Enhanced Argumentation Mining} describes the BertHSLN architecture, the systematic ablation study, the post-hoc ensemble that surpasses the MARRO D\_UK state of the art, and the LLM baseline evaluation. It then presents the RR-enhanced argumentation mining experiments and analyzes why rhetorical role features help some tasks but not others.
+
+\textbf{Chapter~\ref{Chapter6}: Conclusion and Future Work} summarizes the contributions and key findings from both research threads. It discusses limitations, ethical considerations, and outlines directions for future research including expanded annotation guidelines, discourse-level representations, multi-relational argument graphs, and value-based argumentation.
+
+The appendices contain the complete phase registry and hyperparameter tuning results (Appendix~\ref{AppendixA}), LLM prompts (Appendix~\ref{AppendixB}), detailed statistical significance tables (Appendix~\ref{AppendixC}), confusion matrices and loss curves for all models (Appendix~\ref{AppendixD}), argument graph visualizations for all 40 case files (Appendix~\ref{AppendixE}), and detailed topic modeling results (Appendix~\ref{AppendixF}).

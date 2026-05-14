@@ -1,0 +1,55 @@
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {2.1}{\ignorespaces Comparative analysis of major transformer models pre-trained on legal corpora.}}{14}{table.caption.44}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces Distribution of argument schemes in the Demosthenes dataset.}}{22}{table.caption.63}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Statistics of Premises and Conclusions at document level in the ECHR dataset.}}{24}{table.caption.66}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Comparison of the ECHR and Demosthenes datasets for legal argumentation mining.}}{25}{table.caption.69}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces The seven rhetorical role labels in the MARRO D\_UK benchmark.}}{26}{table.caption.71}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{\ignorespaces Comparison of Transformer Models for Legal Argumentation Mining.}}{48}{table.caption.114}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Model Performance for Argument Clause Classification on Demosthenes and ECHR.}}{50}{table.caption.120}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Model Performance for Binary Argument Component Classification (Premise vs. Conclusion) on Demosthenes and ECHR.}}{52}{table.caption.124}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Model Performance for Three-Way Argument Component Classification on Demosthenes and ECHR.}}{54}{table.caption.126}%
+\contentsline {table}{\numberline {4.5}{\ignorespaces Model Performance for Argument Relation Classification on Demosthenes.}}{58}{table.caption.133}%
+\contentsline {table}{\numberline {4.6}{\ignorespaces Model Performance for Joint Argument Component and Relation Classification on Demosthenes.}}{61}{table.caption.140}%
+\contentsline {table}{\numberline {4.7}{\ignorespaces Illustrative variation in reasoning structure across legal case types.}}{65}{table.caption.149}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {5.1}{\ignorespaces Rhetorical role labels in the MARRO D\_UK dataset.}}{67}{table.caption.153}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Training hyperparameters for the BertHSLN system.}}{70}{table.caption.177}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces Ablation study showing incremental component contributions. Each row adds one component to the previous configuration. $\Delta $ is the change in macro-F1 relative to the previous row.}}{70}{table.caption.179}%
+\contentsline {table}{\numberline {5.4}{\ignorespaces Forbidden CRF transitions (zero-frequency bigrams in training data).}}{72}{table.caption.183}%
+\contentsline {table}{\numberline {5.5}{\ignorespaces Comparison of legal BERT encoders under the 40-train protocol.}}{73}{table.caption.188}%
+\contentsline {table}{\numberline {5.6}{\ignorespaces Frozen-encoder experiments.}}{73}{table.caption.189}%
+\contentsline {table}{\numberline {5.7}{\ignorespaces Ensemble search milestones. Each row shows the best ensemble found at that stage.}}{74}{table.caption.192}%
+\contentsline {table}{\numberline {5.8}{\ignorespaces Final ensemble composition (v7): six members with their descriptions and standalone macro-F1 scores.}}{75}{table.caption.193}%
+\contentsline {table}{\numberline {5.9}{\ignorespaces Per-fold macro-F1 for the final ensemble (v7).}}{75}{table.caption.194}%
+\contentsline {table}{\numberline {5.10}{\ignorespaces Hyperparameter sensitivity: Round 1 grid search (12 configurations). $\Delta $ is relative to the P31 baseline (0.6038).}}{76}{table.caption.197}%
+\contentsline {table}{\numberline {5.11}{\ignorespaces Hyperparameter sensitivity: Round 2 LR decay sweep.}}{77}{table.caption.199}%
+\contentsline {table}{\numberline {5.12}{\ignorespaces Comparison of our system against baselines and the published SOTA on MARRO D\_UK.}}{77}{table.caption.201}%
+\contentsline {table}{\numberline {5.13}{\ignorespaces Gemini 2.5 Flash results on MARRO D\_UK (7-fold CV, 60 documents).}}{79}{table.caption.206}%
+\contentsline {table}{\numberline {5.14}{\ignorespaces Transformer encoders used for argumentation mining experiments.}}{82}{table.caption.215}%
+\contentsline {table}{\numberline {5.15}{\ignorespaces Binary classification results (Premise vs. Conclusion). Positive $\Delta $ values indicate improvement from RR features.}}{83}{table.caption.219}%
+\contentsline {table}{\numberline {5.16}{\ignorespaces Clause detection results (Argumentative vs. Non-Argumentative).}}{83}{table.caption.221}%
+\contentsline {table}{\numberline {5.17}{\ignorespaces Three-way classification results (Non-Arg / Premise / Conclusion).}}{84}{table.caption.223}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {A.1}{\ignorespaces Complete phase registry for the rhetorical role labelling experiments.}}{97}{table.caption.239}%
+\contentsline {table}{\numberline {A.2}{\ignorespaces Round 1 hyperparameter tuning grid. P47 (bold) is the winner.}}{97}{table.caption.242}%
+\contentsline {table}{\numberline {A.3}{\ignorespaces Round 2: LR epoch decay sweep bracketing P47's winning value.}}{98}{table.caption.244}%
+\contentsline {table}{\numberline {A.4}{\ignorespaces RR-Enhanced Binary Classification: per-fold macro-F1 scores.}}{98}{table.caption.247}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {C.1}{\ignorespaces Clause [sentence-based] -- Model comparison (Bonferroni $\alpha $=0.0083)}}{104}{table.caption.379}%
+\contentsline {table}{\numberline {C.2}{\ignorespaces Clause [UCREAT-events] -- Model comparison (Bonferroni $\alpha $=0.0083)}}{105}{table.caption.380}%
+\contentsline {table}{\numberline {C.3}{\ignorespaces Component [binary / sentence-based] -- Model comparison (Bonferroni $\alpha $=0.0083)}}{105}{table.caption.382}%
+\contentsline {table}{\numberline {C.4}{\ignorespaces Component [three-way / sentence-based] -- Model comparison (Bonferroni $\alpha $=0.0083)}}{105}{table.caption.383}%
+\contentsline {table}{\numberline {C.5}{\ignorespaces Relation [sentence-based] -- Model comparison (Bonferroni $\alpha $=0.0083)}}{106}{table.caption.385}%
+\contentsline {table}{\numberline {C.6}{\ignorespaces Joint [Component node] -- Model comparison (Bonferroni $\alpha $=0.0050)}}{106}{table.caption.387}%
+\contentsline {table}{\numberline {C.7}{\ignorespaces Joint [Relation edge] -- Model comparison (Bonferroni $\alpha $=0.0050)}}{106}{table.caption.388}%
+\contentsline {table}{\numberline {C.8}{\ignorespaces ECHR McNemar's [Clause, UCREAT events]}}{107}{table.caption.390}%
+\contentsline {table}{\numberline {C.9}{\ignorespaces LLM vs Fine-tuned [Clause Classification, Demosthenes]}}{107}{table.caption.392}%
+\contentsline {table}{\numberline {C.10}{\ignorespaces LLM vs Fine-tuned [Component Binary, Demosthenes]}}{107}{table.caption.393}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }

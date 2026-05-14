@@ -1,0 +1,95 @@
+% Chapter 6: Conclusion and Future Work
+
+\chapter{Conclusion and Future Work}\doublespacing
+\label{Chapter6}
+\lhead{Chapter VI. \emph{Conclusion and Future Work}}
+
+%----------------------------------------------------------------------------------------
+%	SECTION 1
+%----------------------------------------------------------------------------------------
+
+\section{Summary of Contributions}
+
+This thesis makes contributions across two interconnected areas of legal NLP: argumentation mining (AM) and rhetorical role (RR) labelling.
+
+On the argumentation mining side, we built a complete four-task pipeline on the Demosthenes \cite{grundler-etal-2022-detecting} and ECHR \cite{poudyal-etal-2020-echr} datasets. This pipeline covers clause detection, binary component classification, three-way classification, and relation prediction. We extended the Demosthenes dataset by introducing NA (non-argumentative) labels and corrected several annotation errors found during manual inspection. We carried out extensive data analysis at lexical, semantic, and graph-based levels to better understand the structure of legal arguments in these corpora. On the modeling side, we developed multi-task architectures including a Joint RGCN model and a multi-task LegalBERT setup. We also explored an event-driven approach to argument representation and evaluated the performance of large language models through prompting on both in-domain and cross-domain settings.
+
+On the rhetorical role labelling side, we developed a system that achieves state-of-the-art performance on the MARRO D\_UK benchmark, reaching a macro-F1 of 0.6194 compared to the published SOTA of 0.617 \cite{elaraby2022arglegalsumm}. We conducted a systematic ablation study that identified the key performance drivers in order of impact: normalised position features (+5.7 percentage points), the 40-train protocol (+2.4 pp), the CRF shift auxiliary task (+0.9 pp), and a post-hoc logit-averaging ensemble (+1.6 pp). Beyond RR labelling itself, we investigated whether predicted rhetorical role distributions could improve argumentation mining on the Demosthenes corpus. We found that RR enhancement yields a conditional benefit, with gains of up to +4.6 pp macro-F1 for InCaseLawBERT on the three-way classification task, while being neutral or harmful on clause detection.
+
+%----------------------------------------------------------------------------------------
+%	SECTION 2
+%----------------------------------------------------------------------------------------
+
+\section{Key Findings}
+
+Across our experiments, several findings stand out.
+
+For argumentation mining classification tasks, LegalBERT \cite{chalkidis2020legalbert} was consistently the best-performing encoder. It achieved an F1 of 0.82 on clause detection, 0.91 on binary component classification, and 0.76 on three-way classification. For relation prediction, the RGCN model \cite{schlichtkrull2018modeling} significantly outperformed the MLP baseline, reaching an F1 of 0.84 compared to 0.59 on graphs with premise, conclusion, and NA nodes. This confirms that graph-based methods are better suited for capturing the relational structure of legal arguments.
+
+Sentence-based representations consistently outperformed event-based representations across all tasks. While legal reasoning is fundamentally grounded in real-world events, the event extraction step introduces noise that offsets any potential gains from a more targeted representation. Graphs that include NA nodes (P/C/NA) outperformed P/C-only graphs for both relation prediction and joint prediction. This suggests that non-argumentative context provides useful structural information for the model.
+
+When evaluating LLMs, we found them competitive in the cross-domain setting (ECHR) but weaker than fine-tuned models on in-domain data (Demosthenes). This indicates that in-domain fine-tuning, even on small datasets, still provides a clear advantage over prompting for legal argumentation tasks. The Joint RGCN model achieved a node classification F1 of 0.91 on P/C/NA graphs, which is substantially higher than the prior reported score of 0.758 \cite{grundler-etal-2022-detecting}.
+
+For RR-enhanced argumentation mining, the gains were task-specific. RR features improved InCaseLawBERT \cite{paul2022incaselawbert} by +4.6 pp on the three-way task but hurt performance on clause detection. This underscores the importance of domain alignment and task compatibility when transferring rhetorical features across corpora.
+
+For rhetorical role labelling itself, the two largest performance drivers were normalised position features and the training protocol. Simple structural features like sentence position dominated over architectural complexity on small datasets. A key finding from the ensemble search was that diversity beats strength: the weakest individual member (P21, macro-F1 0.5789) contributed more to ensemble gain than adding a second highly correlated strong member. This highlights the value of architectural heterogeneity over raw individual performance.
+
+%----------------------------------------------------------------------------------------
+%	SECTION 3
+%----------------------------------------------------------------------------------------
+
+\section{Limitations}
+
+This work has several limitations that should be kept in mind when interpreting our results.
+
+All datasets used in this thesis come from European legal contexts. The Demosthenes corpus contains judgments from the Court of Justice of the European Union. The ECHR dataset contains decisions from the European Court of Human Rights. The MARRO D\_UK dataset consists of UK Supreme Court judgments. As a result, the findings may not generalize to legal systems with different argumentative structures, writing conventions, or procedural norms. Jurisdictions such as India, the United States, or countries following civil-law traditions may produce judgments with very different patterns of argumentation.
+
+Our approach relies primarily on sentence-level representations for both argumentation mining and rhetorical role labelling. In many judicial decisions, argumentative relationships extend across multiple sentences or even paragraphs. A conclusion in one section may depend on premises stated several pages earlier. Sentence-level classification cannot fully capture these long-range discourse dependencies, and this limits the extent to which our models can represent the broader reasoning structure of a legal document.
+
+The datasets used in this work exhibit significant class imbalance. In the extended Demosthenes dataset, 65.7\% of sentences are non-argumentative, 32.1\% are premises, and only 2.1\% are conclusions. While we addressed this through techniques like focal loss and class-weighted cross-entropy, the imbalance remains a challenge, particularly for conclusion detection. Similarly, in the MARRO D\_UK dataset, labels like ARG and RPC are rare compared to FAC and RATIO.
+
+The reported Cohen's kappa score of 0.86 for the Demosthenes dataset \cite{grundler-etal-2022-detecting} indicates strong inter-annotator agreement. However, given the inherently interpretive nature of legal reasoning, such high agreement may partly reflect the use of relatively constrained annotation categories. More fine-grained annotation schemes could reveal greater disagreement among annotators and expose nuances that the current categories do not capture.
+
+The RR-enhanced argumentation mining experiments revealed a domain mismatch between the source and target corpora. The MARRO model was trained on UK Supreme Court judgments from a common-law tradition, while the Demosthenes corpus contains CJEU judgments from a civil-law tradition. The rhetorical structure of these two types of judgments differs in important ways, which reduces the effectiveness of cross-domain RR feature transfer.
+
+The performance of all our models depends on the quality and consistency of human annotations. During our analysis of the Demosthenes dataset, we found cases where conclusion nodes were acting as source nodes to premises within the same sub-argument. This violates a basic principle of argumentation, where premises should lead to conclusions and not the other way around \cite{lawrence2021explainable}. Such annotation inconsistencies can mislead models during training and evaluation.
+
+Overall, our models capture useful building blocks of legal argumentation, such as identifying argumentative units and predicting local relations. However, they fall short of modeling the full structure and depth of legal reasoning. Legal arguments involve layered interpretive reasoning, contextual judgment, and normative considerations that go well beyond what current classification and graph-based models can represent.
+
+%----------------------------------------------------------------------------------------
+%	SECTION 4
+%----------------------------------------------------------------------------------------
+
+\section{Ethical Considerations}
+
+Several ethical issues deserve attention in the context of this work.
+
+The annotation of argumentative components in legal texts involves a degree of subjectivity. What counts as a premise, a conclusion, or a non-argumentative sentence is not always clear-cut, and reasonable annotators may disagree. The definitions used in annotation guidelines shape the training data and, by extension, the behavior of our models. If these definitions are too narrow or too broad, the resulting models may systematically over-detect or under-detect certain argument types.
+
+As mentioned in Section 6.3, we found instances in the Demosthenes dataset where conclusion nodes appear as source nodes pointing to premise nodes. This contradicts the basic assumption in argumentation theory that premises provide evidence for conclusions, not the reverse. Such patterns in the training data can lead models to learn incorrect reasoning structures, which is especially concerning for downstream applications that aim to support legal decision-making.
+
+There is also a risk that our models learn dataset-specific patterns rather than transferable legal reasoning. The strong performance of fine-tuned models on in-domain data, combined with their weaker performance on cross-domain data, suggests that these models may be picking up on surface-level cues specific to a particular court or jurisdiction. This raises concerns about deploying such models in real-world legal applications without careful validation across target domains.
+
+Given the sensitive nature of legal applications, where incorrect predictions could influence the understanding or outcome of legal proceedings, careful deployment practices are essential. Models trained on specific jurisdictions should not be applied to others without thorough evaluation. Human oversight must remain central to any system that uses argumentation mining or rhetorical role labelling to support legal analysis.
+
+%----------------------------------------------------------------------------------------
+%	SECTION 5
+%----------------------------------------------------------------------------------------
+
+\section{Future Work}
+
+Several directions can extend the contributions of this thesis.
+
+One important direction involves expanding the annotation guidelines for legal documents to incorporate richer theories of argumentation. The current work primarily models argumentative relations through support and attack structures based on Walton's framework \cite{walton2008argumentation}. However, legal reasoning often involves more nuanced interactions. Incorporating structured argumentation frameworks such as the ASPIC+ framework \cite{kneupper1978teaching} could enable more expressive representations. These richer frameworks would allow us to annotate and model relations beyond simple support and attack, including counterarguments, rebuttals, and undercutting relations. Developing such guidelines and applying them to legal corpora would provide a stronger foundation for computational legal argumentation.
+
+A second direction is to move beyond sentence-level representations toward discourse-level modeling. Our results show that sentence-based approaches work well for local classification tasks, but they cannot capture the broader reasoning structure that spans multiple paragraphs or sections of a judgment. Future work could explore hierarchical models that first identify discourse segments and then reason over them, or attention mechanisms that allow the model to attend to relevant sentences across the entire document. This would bring us closer to modeling the actual flow of reasoning in legal texts.
+
+The event-based representation approach explored in this thesis did not outperform sentence-based methods. However, legal reasoning is fundamentally grounded in real-world events and actions. Future work should investigate improved event extraction methods that better capture causal and temporal relationships between legal events. Better event representations could provide a more natural interface for modeling how factual events lead to legal conclusions, which is the core structure of judicial reasoning.
+
+An ambitious but important direction is computational jurisprudence. Rather than treating argumentation mining as purely a classification problem, we could encode different legal reasoning paradigms as distinct argumentation semantics. For example, textualist, purposive, and precedent-based reasoning each produce different argument structures from the same set of facts. Evaluating how legal outcomes change under each framework would connect philosophy of law directly with computational modeling and provide deeper insight into how courts actually reason.
+
+The graph-based models in this thesis use a single relation type between argument nodes. Future work should develop multi-relational argument graphs that capture richer interactions. These could include the distinction between rebuttal and undercutting relations, precedent-priority edges that encode the relative weight of different prior rulings, principle-weight interactions that reflect how competing legal principles are balanced, and evidentiary strength edges that capture the quality and relevance of evidence. Such graphs would provide a more faithful representation of how arguments interact in legal reasoning.
+
+Legal reasoning often involves normative values such as fairness, proportionality, public interest, and constitutional morality. Value-based argumentation frameworks could integrate these dimensions into computational models. A model that can identify when an argument appeals to proportionality versus public safety, for example, would provide a richer and more interpretable analysis of judicial reasoning. This direction connects argumentation mining with the broader goal of building legal AI systems that are transparent and aligned with the values underlying legal decision-making.
+
+Finally, our RR-enhanced argumentation mining experiments showed that the benefit of rhetorical role features depends heavily on domain alignment. Future work should develop jurisdiction-specific RR models, trained on corpora from the same legal tradition as the target AM dataset. A CJEU-specific RR model, for instance, would likely provide much stronger features for argumentation mining on Demosthenes than a model trained on UK Supreme Court judgments. Building such models for multiple jurisdictions and legal systems would make RR-enhanced argumentation mining a more broadly applicable technique.

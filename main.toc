@@ -1,0 +1,170 @@
+\contentsline {chapter}{Acknowledgements}{v}{dummy.2}%
+
+\contentsline {chapter}{List of Figures}{xi}{dummy.4}%
+\contentsline {chapter}{List of Tables}{xiii}{dummy.6}%
+\contentsline {chapter}{Abbreviations}{xv}{dummy.8}%
+\contentsline {chapter}{Symbols}{xvii}{dummy.11}%
+\vspace {2em}
+\contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.14}%
+\contentsline {section}{\numberline {1.1}Motivation}{1}{section.15}%
+\contentsline {section}{\numberline {1.2}Argumentation Mining}{2}{section.16}%
+\contentsline {section}{\numberline {1.3}Task Definitions}{3}{section.18}%
+\contentsline {subsection}{\numberline {1.3.1}Argument Clause Classification}{4}{subsection.19}%
+\contentsline {subsection}{\numberline {1.3.2}Argument Component Classification}{4}{subsection.20}%
+\contentsline {subsubsection}{\numberline {1.3.2.1}Binary Classification}{5}{subsubsection.21}%
+\contentsline {subsubsection}{\numberline {1.3.2.2}Three-way Classification}{5}{subsubsection.22}%
+\contentsline {subsection}{\numberline {1.3.3}Argument Relation Classification}{5}{subsection.23}%
+\contentsline {subsection}{\numberline {1.3.4}Joint Argument Component and Relation Classification}{6}{subsection.24}%
+\contentsline {section}{\numberline {1.4}Rhetorical Role Labelling as a Structural Prior}{6}{section.25}%
+\contentsline {section}{\numberline {1.5}Contributions}{7}{section.26}%
+\contentsline {section}{\numberline {1.6}Thesis Organization}{8}{section.35}%
+\contentsline {chapter}{\numberline {2}Related Work}{10}{chapter.36}%
+\contentsline {section}{\numberline {2.1}Argumentation Theory}{10}{section.37}%
+\contentsline {subsection}{\numberline {2.1.1}Abstract Argumentation}{11}{subsection.38}%
+\contentsline {subsection}{\numberline {2.1.2}Structured Argumentation}{11}{subsection.39}%
+\contentsline {section}{\numberline {2.2}Argumentation Mining in NLP}{13}{section.41}%
+\contentsline {section}{\numberline {2.3}Evolution of Legal NLP}{13}{section.42}%
+\contentsline {section}{\numberline {2.4}Legal Domain Transformer Models}{14}{section.43}%
+\contentsline {section}{\numberline {2.5}Prior Work in Legal Argumentation Mining}{14}{section.45}%
+\contentsline {section}{\numberline {2.6}Rhetorical Role Labelling}{16}{section.46}%
+\contentsline {section}{\numberline {2.7}Research Gaps}{17}{section.47}%
+\contentsline {chapter}{\numberline {3}Datasets and Data Analysis}{19}{chapter.53}%
+\contentsline {section}{\numberline {3.1}Demosthenes Dataset}{19}{section.54}%
+\contentsline {subsection}{\numberline {3.1.1}Annotation Errors}{22}{subsection.64}%
+\contentsline {section}{\numberline {3.2}ECHR Dataset}{23}{section.65}%
+\contentsline {subsection}{\numberline {3.2.1}Dataset Comparison}{25}{subsection.68}%
+\contentsline {section}{\numberline {3.3}MARRO D\_UK Dataset}{26}{section.70}%
+\contentsline {section}{\numberline {3.4}Dataset Extension}{27}{section.72}%
+\contentsline {section}{\numberline {3.5}Dataset Limitations}{28}{section.73}%
+\contentsline {section}{\numberline {3.6}Visualizing Legal Case Files as Graphs}{28}{section.74}%
+\contentsline {subsection}{\numberline {3.6.1}Interesting Cases}{30}{subsection.76}%
+\contentsline {section}{\numberline {3.7}Structural Patterns and Legal Interpretation}{31}{section.77}%
+\contentsline {section}{\numberline {3.8}Cosine Similarity Analysis}{34}{section.81}%
+\contentsline {section}{\numberline {3.9}Lexical Analysis}{35}{section.83}%
+\contentsline {subsection}{\numberline {3.9.1}Class Distribution}{35}{subsection.84}%
+\contentsline {subsection}{\numberline {3.9.2}Text Length Statistics}{35}{subsection.86}%
+\contentsline {subsection}{\numberline {3.9.3}Top Words and Wordclouds}{36}{subsection.88}%
+\contentsline {subsection}{\numberline {3.9.4}Keyness Analysis}{37}{subsection.91}%
+\contentsline {subsection}{\numberline {3.9.5}Readability}{38}{subsection.94}%
+\contentsline {subsection}{\numberline {3.9.6}Sentiment Analysis}{39}{subsection.96}%
+\contentsline {subsection}{\numberline {3.9.7}Topic Modeling}{40}{subsection.98}%
+\contentsline {section}{\numberline {3.10}Semantic Analysis}{42}{section.102}%
+\contentsline {subsection}{\numberline {3.10.1}Spring Layout Clustering}{42}{subsection.103}%
+\contentsline {subsection}{\numberline {3.10.2}Semantic Analysis using LegalBERT}{42}{subsection.104}%
+\contentsline {subsection}{\numberline {3.10.3}Semantic Analysis using S-BERT}{43}{subsection.105}%
+\contentsline {subsection}{\numberline {3.10.4}Semantic Analysis using InCaseLawBERT}{43}{subsection.107}%
+\contentsline {subsection}{\numberline {3.10.5}Lexical Clustering using TF-IDF}{43}{subsection.108}%
+\contentsline {section}{\numberline {3.11}Legal Insights from Analysis}{44}{section.110}%
+\contentsline {chapter}{\numberline {4}Argumentation Mining}{47}{chapter.111}%
+\contentsline {section}{\numberline {4.1}Experimental Setup}{47}{section.112}%
+\contentsline {section}{\numberline {4.2}Argument Clause Classification}{48}{section.115}%
+\contentsline {subsection}{\numberline {4.2.1}Task Setup}{48}{subsection.116}%
+\contentsline {subsection}{\numberline {4.2.2}Event-Based Representations}{49}{subsection.117}%
+\contentsline {subsection}{\numberline {4.2.3}LLM Prompting}{50}{subsection.118}%
+\contentsline {subsection}{\numberline {4.2.4}Results}{50}{subsection.119}%
+\contentsline {subsection}{\numberline {4.2.5}Analysis}{51}{subsection.121}%
+\contentsline {section}{\numberline {4.3}Argument Component Classification}{52}{section.122}%
+\contentsline {subsection}{\numberline {4.3.1}Binary Classification (Premise vs. Conclusion)}{52}{subsection.123}%
+\contentsline {subsection}{\numberline {4.3.2}Three-Way Classification (Premise vs. Conclusion vs. Non-Argumentative)}{53}{subsection.125}%
+\contentsline {section}{\numberline {4.4}Argument Relation Classification}{55}{section.127}%
+\contentsline {subsection}{\numberline {4.4.1}NLI Baselines}{55}{subsection.128}%
+\contentsline {subsection}{\numberline {4.4.2}Graph Data Preparation}{55}{subsection.129}%
+\contentsline {subsection}{\numberline {4.4.3}MLP and RGCN Architectures}{57}{subsection.131}%
+\contentsline {subsection}{\numberline {4.4.4}Results}{58}{subsection.132}%
+\contentsline {subsection}{\numberline {4.4.5}Analysis}{58}{subsection.134}%
+\contentsline {section}{\numberline {4.5}Joint Argument Component and Relation Classification}{59}{section.135}%
+\contentsline {subsection}{\numberline {4.5.1}Multi-task LegalBERT}{59}{subsection.136}%
+\contentsline {subsection}{\numberline {4.5.2}Joint RGCN Model}{60}{subsection.138}%
+\contentsline {subsection}{\numberline {4.5.3}Results}{61}{subsection.139}%
+\contentsline {subsection}{\numberline {4.5.4}Analysis}{61}{subsection.141}%
+\contentsline {section}{\numberline {4.6}Statistical Significance Analysis}{62}{section.142}%
+\contentsline {section}{\numberline {4.7}Discussion}{63}{section.143}%
+\contentsline {subsection}{\numberline {4.7.1}Sentence-based vs. Event-based Representations}{63}{subsection.144}%
+\contentsline {subsection}{\numberline {4.7.2}Domain Shift}{63}{subsection.145}%
+\contentsline {subsection}{\numberline {4.7.3}Graph-based Models}{64}{subsection.146}%
+\contentsline {subsection}{\numberline {4.7.4}LLMs for Legal Argumentation}{64}{subsection.147}%
+\contentsline {subsection}{\numberline {4.7.5}Data Splitting Insight}{64}{subsection.148}%
+\contentsline {subsection}{\numberline {4.7.6}Connection to Legal Theory}{65}{subsection.150}%
+\contentsline {chapter}{\numberline {5}Rhetorical Role Labelling and RR-Enhanced Argumentation Mining}{66}{chapter.151}%
+\contentsline {section}{\numberline {5.1}Task Definition and Dataset}{67}{section.152}%
+\contentsline {section}{\numberline {5.2}Model Architecture: BertHSLN}{68}{section.154}%
+\contentsline {section}{\numberline {5.3}Training Protocol and Hyperparameters}{69}{section.176}%
+\contentsline {section}{\numberline {5.4}Component Contributions: Ablation Study}{70}{section.178}%
+\contentsline {paragraph}{Normalised position and data augmentation (P5, +5.7 pp).}{71}{section*.180}%
+\contentsline {paragraph}{40-train protocol (P15, +2.4 pp).}{71}{section*.181}%
+\contentsline {paragraph}{CRF transition constraints (P18, $-$0.1 pp alone).}{71}{section*.182}%
+\contentsline {paragraph}{CRF shift auxiliary task (P26, +0.9 pp).}{72}{section*.184}%
+\contentsline {paragraph}{Combined P31 (0.6038).}{72}{section*.186}%
+\contentsline {section}{\numberline {5.5}Multi-Encoder Experiments}{73}{section.187}%
+\contentsline {section}{\numberline {5.6}Post-Hoc Logit-Averaging Ensemble}{74}{section.190}%
+\contentsline {section}{\numberline {5.7}Hyperparameter Sensitivity Study}{76}{section.195}%
+\contentsline {paragraph}{Round 1: 12-configuration grid.}{76}{section*.196}%
+\contentsline {paragraph}{Round 2: LR decay sweep.}{76}{section*.198}%
+\contentsline {section}{\numberline {5.8}Final Results vs. State of the Art}{77}{section.200}%
+\contentsline {section}{\numberline {5.9}LLM Baseline: Gemini 2.5 Flash}{78}{section.202}%
+\contentsline {paragraph}{Protocol.}{78}{section*.203}%
+\contentsline {paragraph}{System prompt.}{78}{section*.204}%
+\contentsline {paragraph}{Results.}{78}{section*.205}%
+\contentsline {paragraph}{Per-class behaviour.}{79}{section*.207}%
+\contentsline {paragraph}{Comparison to prior LLM work.}{79}{section*.208}%
+\contentsline {paragraph}{Few-shot effect.}{79}{section*.209}%
+\contentsline {section}{\numberline {5.10}Motivation}{80}{section.210}%
+\contentsline {section}{\numberline {5.11}RR Feature Extraction}{81}{section.211}%
+\contentsline {section}{\numberline {5.12}RR-Enhanced Model Architecture}{81}{section.213}%
+\contentsline {section}{\numberline {5.13}Baseline}{82}{section.216}%
+\contentsline {section}{\numberline {5.14}Results}{82}{section.217}%
+\contentsline {paragraph}{Binary classification (Premise vs. Conclusion).}{83}{section*.218}%
+\contentsline {paragraph}{Clause detection (Argumentative vs. Non-Argumentative).}{83}{section*.220}%
+\contentsline {paragraph}{Three-way classification (Non-Argumentative / Premise / Conclusion).}{83}{section*.222}%
+\contentsline {section}{\numberline {5.15}Analysis and Discussion}{84}{section.224}%
+\contentsline {paragraph}{Three-way task benefits most from RR features.}{84}{section*.225}%
+\contentsline {paragraph}{InCaseLawBERT shows the largest gain.}{84}{section*.226}%
+\contentsline {paragraph}{Clause detection is insensitive or harmed by RR features.}{84}{section*.227}%
+\contentsline {paragraph}{RoBERTa is incompatible with RR concatenation.}{85}{section*.228}%
+\contentsline {paragraph}{Binary task shows selective improvement.}{85}{section*.229}%
+\contentsline {paragraph}{Summary.}{86}{section*.230}%
+\contentsline {chapter}{\numberline {6}Conclusion and Future Work}{87}{chapter.231}%
+\contentsline {section}{\numberline {6.1}Summary of Contributions}{87}{section.232}%
+\contentsline {section}{\numberline {6.2}Key Findings}{88}{section.233}%
+\contentsline {section}{\numberline {6.3}Limitations}{90}{section.234}%
+\contentsline {section}{\numberline {6.4}Ethical Considerations}{92}{section.235}%
+\contentsline {section}{\numberline {6.5}Future Work}{93}{section.236}%
+\vspace {2em}
+\contentsline {chapter}{\numberline {A}Phase Registry and Hyperparameter Tuning}{96}{appendix.237}%
+\contentsline {section}{\numberline {A.1}Phase Registry}{96}{section.238}%
+\contentsline {section}{\numberline {A.2}Hyperparameter Tuning Grid}{98}{section.240}%
+\contentsline {subsection}{\numberline {A.2.1}Round 1: 12-Configuration Grid}{98}{subsection.241}%
+\contentsline {subsection}{\numberline {A.2.2}Round 2: LR Decay Sweep}{98}{subsection.243}%
+\contentsline {section}{\numberline {A.3}RR-Enhanced AM: Full Per-Fold Results}{98}{section.245}%
+\contentsline {subsection}{\numberline {A.3.1}Binary Classification (Premise vs. Conclusion)}{98}{subsection.246}%
+\contentsline {chapter}{\numberline {B}LLM Prompts}{99}{appendix.248}%
+\contentsline {section}{\numberline {B.1}Argument Clause Classification}{100}{section.249}%
+\contentsline {section}{\numberline {B.2}Binary Argument Component Classification}{101}{section.285}%
+\contentsline {section}{\numberline {B.3}Three-way Argument Component Classification}{102}{section.322}%
+\contentsline {section}{\numberline {B.4}Argument Relation Classification}{103}{section.349}%
+\contentsline {chapter}{\numberline {C}Statistical Significance Tables}{104}{appendix.377}%
+\contentsline {section}{\numberline {C.1}Task 1: Argument Clause Classification (Wilcoxon)}{104}{section.378}%
+\contentsline {section}{\numberline {C.2}Task 2: Argument Component Classification (Wilcoxon)}{105}{section.381}%
+\contentsline {section}{\numberline {C.3}Task 3: Argument Relation Classification (Wilcoxon)}{106}{section.384}%
+\contentsline {section}{\numberline {C.4}Task 4: Joint Classification (Wilcoxon)}{106}{section.386}%
+\contentsline {section}{\numberline {C.5}ECHR: McNemar's Test}{106}{section.389}%
+\contentsline {section}{\numberline {C.6}LLM vs Best Fine-tuned Model (McNemar's Test)}{106}{section.391}%
+\contentsline {chapter}{\numberline {D}Confusion Matrices and Loss Curves}{108}{appendix.394}%
+\contentsline {section}{\numberline {D.1}Sentence-based Fine-tuning: Argument Clause Classification}{110}{section.395}%
+\contentsline {section}{\numberline {D.2}Sentence-based Fine-tuning: Argument Component Classification}{110}{section.397}%
+\contentsline {section}{\numberline {D.3}U-CREAT Events: Argument Clause Classification}{110}{section.399}%
+\contentsline {section}{\numberline {D.4}U-CREAT Events: Argument Component Classification}{110}{section.401}%
+\contentsline {section}{\numberline {D.5}U-CREAT Events: Three-way Classification}{112}{section.403}%
+\contentsline {section}{\numberline {D.6}U-CREAT Events: Relation Prediction}{112}{section.405}%
+\contentsline {section}{\numberline {D.7}Updated Events: Argument Clause Classification}{112}{section.407}%
+\contentsline {section}{\numberline {D.8}Updated Events: Relation Prediction}{112}{section.409}%
+\contentsline {section}{\numberline {D.9}LLM Prompting: Llama-3-8B-Instruct}{112}{section.411}%
+\contentsline {section}{\numberline {D.10}LLM Prompting: Gemini Flash 2.5}{112}{section.413}%
+\contentsline {chapter}{\numberline {E}Argument Graph Visualizations}{114}{appendix.415}%
+\contentsline {chapter}{\numberline {F}Topic Modeling Detailed Results}{122}{appendix.423}%
+\contentsline {section}{\numberline {F.1}Premise Topics}{123}{section.424}%
+\contentsline {section}{\numberline {F.2}Conclusion Topics}{124}{section.425}%
+\contentsline {section}{\numberline {F.3}Non-Argumentative Topics}{125}{section.426}%
+\contentsline {section}{\numberline {F.4}Summary}{125}{section.427}%
+\vspace {2em}
+\contentsline {chapter}{References}{127}{dummy.428}%

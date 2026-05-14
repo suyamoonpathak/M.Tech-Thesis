@@ -1,0 +1,184 @@
+\chapter{Statistical Significance Tables}
+\label{AppendixC}
+\lhead{Appendix C. \emph{Statistical Significance Tables}}
+
+This appendix presents the complete statistical significance results for all four argumentation mining tasks. For 10-fold cross-validation experiments on Demosthenes, we used the two-sided Wilcoxon signed-rank test on per-fold F1 scores. For ECHR comparisons, we used McNemar's test. Bonferroni correction was applied to account for multiple comparisons.
+
+\section{Task 1: Argument Clause Classification (Wilcoxon)}
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Clause [sentence-based] -- Model comparison (Bonferroni $\alpha$=0.0083)}
+\begin{tabular}{lllllc}
+\toprule
+Model A & Model B & Mean A & Mean B & p-value & Sig? \\
+\midrule
+BERT & LegalBERT & 0.8040 & 0.8210 & 0.0200 & No \\
+BERT & InCaseLawBERT & 0.8040 & 0.8150 & 0.0881 & No \\
+BERT & RoBERTa & 0.8040 & 0.8050 & 0.9153 & No \\
+LegalBERT & InCaseLawBERT & 0.8210 & 0.8150 & 0.1593 & No \\
+LegalBERT & RoBERTa & 0.8210 & 0.8050 & 0.0166 & No \\
+InCaseLawBERT & RoBERTa & 0.8150 & 0.8050 & 0.0313 & No \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Clause [UCREAT-events] -- Model comparison (Bonferroni $\alpha$=0.0083)}
+\begin{tabular}{lllllc}
+\toprule
+Model A & Model B & Mean A & Mean B & p-value & Sig? \\
+\midrule
+BERT & LegalBERT & 0.4790 & 0.3940 & 0.0180 & No \\
+BERT & InCaseLawBERT & 0.4790 & 0.4920 & 0.4002 & No \\
+\textbf{LegalBERT} & \textbf{InCaseLawBERT} & 0.3940 & 0.4920 & 0.0077 & \textbf{Yes} \\
+\textbf{InCaseLawBERT} & \textbf{RoBERTa} & 0.4920 & 0.4070 & 0.0077 & \textbf{Yes} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Approach comparisons for all four models show the same pattern: sentence-based significantly outperforms both event-based approaches ($p = 0.0020$), and updated events significantly outperform UCREAT events ($p = 0.0020$).
+
+\section{Task 2: Argument Component Classification (Wilcoxon)}
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Component [binary / sentence-based] -- Model comparison (Bonferroni $\alpha$=0.0083)}
+\begin{tabular}{lllllc}
+\toprule
+Model A & Model B & Mean A & Mean B & p-value & Sig? \\
+\midrule
+BERT & LegalBERT & 0.9020 & 0.9110 & 0.4406 & No \\
+\textbf{BERT} & \textbf{RoBERTa} & 0.9020 & 0.8720 & 0.0059 & \textbf{Yes} \\
+LegalBERT & InCaseLawBERT & 0.9110 & 0.8920 & 0.1309 & No \\
+LegalBERT & RoBERTa & 0.9110 & 0.8720 & 0.0371 & No \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Component [three-way / sentence-based] -- Model comparison (Bonferroni $\alpha$=0.0083)}
+\begin{tabular}{lllllc}
+\toprule
+Model A & Model B & Mean A & Mean B & p-value & Sig? \\
+\midrule
+BERT & LegalBERT & 0.7500 & 0.7570 & 0.1427 & No \\
+\textbf{BERT} & \textbf{RoBERTa} & 0.7500 & 0.7230 & 0.0074 & \textbf{Yes} \\
+\textbf{LegalBERT} & \textbf{RoBERTa} & 0.7570 & 0.7230 & 0.0020 & \textbf{Yes} \\
+InCaseLawBERT & RoBERTa & 0.7230 & 0.7230 & 0.2324 & No \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Task 3: Argument Relation Classification (Wilcoxon)}
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Relation [sentence-based] -- Model comparison (Bonferroni $\alpha$=0.0083)}
+\begin{tabular}{lllllc}
+\toprule
+Model A & Model B & Mean A & Mean B & p-value & Sig? \\
+\midrule
+\textbf{MLP\_processed} & \textbf{MLP\_raw} & 0.1829 & 0.1548 & 0.0020 & \textbf{Yes} \\
+\textbf{MLP\_processed} & \textbf{RGCN\_processed} & 0.1829 & 0.6821 & 0.0020 & \textbf{Yes} \\
+\textbf{MLP\_raw} & \textbf{RGCN\_raw} & 0.1548 & 0.6830 & 0.0020 & \textbf{Yes} \\
+RGCN\_processed & RGCN\_raw & 0.6821 & 0.6830 & 0.8658 & No \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Task 4: Joint Classification (Wilcoxon)}
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Joint [Component node] -- Model comparison (Bonferroni $\alpha$=0.0050)}
+\begin{tabular}{lllllc}
+\toprule
+Model A & Model B & Mean A & Mean B & p-value & Sig? \\
+\midrule
+PC\_processed & PCNA\_raw & 0.7904 & 0.9055 & 0.0488 & No \\
+\textbf{PC\_processed} & \textbf{MT-LegalBERT} & 0.7904 & 0.6000 & 0.0020 & \textbf{Yes} \\
+\textbf{PCNA\_processed} & \textbf{MT-LegalBERT} & 0.8034 & 0.6000 & 0.0020 & \textbf{Yes} \\
+\textbf{PCNA\_raw} & \textbf{MT-LegalBERT} & 0.9055 & 0.6000 & 0.0039 & \textbf{Yes} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Joint [Relation edge] -- Model comparison (Bonferroni $\alpha$=0.0050)}
+\begin{tabular}{lllllc}
+\toprule
+Model A & Model B & Mean A & Mean B & p-value & Sig? \\
+\midrule
+PC\_processed & PC\_raw & 0.6630 & 0.6800 & 0.1614 & No \\
+\textbf{PC\_processed} & \textbf{PCNA\_processed} & 0.6630 & 0.8342 & 0.0020 & \textbf{Yes} \\
+\textbf{PC\_processed} & \textbf{PCNA\_raw} & 0.6630 & 0.8319 & 0.0020 & \textbf{Yes} \\
+\textbf{PC\_processed} & \textbf{MT-LegalBERT} & 0.6630 & 0.5140 & 0.0020 & \textbf{Yes} \\
+PCNA\_processed & PCNA\_raw & 0.8342 & 0.8319 & 0.9528 & No \\
+\textbf{PCNA\_processed} & \textbf{MT-LegalBERT} & 0.8342 & 0.5140 & 0.0020 & \textbf{Yes} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{ECHR: McNemar's Test}
+
+\begin{table}[h!]
+\centering
+\small
+\caption{ECHR McNemar's [Clause, UCREAT events]}
+\begin{tabular}{lllllc}
+\toprule
+Model A & Model B & $n_{A>B}$ & $n_{B>A}$ & p-value & Sig? \\
+\midrule
+\textbf{BERT} & \textbf{LegalBERT} & 1116 & 773 & 0.000 & \textbf{Yes} \\
+BERT & InCaseLawBERT & 766 & 732 & 0.394 & No \\
+\textbf{BERT} & \textbf{RoBERTa} & 1147 & 788 & 0.000 & \textbf{Yes} \\
+\textbf{LegalBERT} & \textbf{InCaseLawBERT} & 663 & 972 & 0.000 & \textbf{Yes} \\
+\textbf{InCaseLawBERT} & \textbf{RoBERTa} & 1004 & 679 & 0.000 & \textbf{Yes} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{LLM vs Best Fine-tuned Model (McNemar's Test)}
+
+\begin{table}[h!]
+\centering
+\small
+\caption{LLM vs Fine-tuned [Clause Classification, Demosthenes]}
+\begin{tabular}{lllllc}
+\toprule
+Model A & Model B & $n_{A>B}$ & $n_{B>A}$ & p-value & Sig? \\
+\midrule
+\textbf{LegalBERT-sent} & \textbf{gemma3-zero} & 3172 & 573 & 0.000 & \textbf{Yes} \\
+\textbf{LegalBERT-sent} & \textbf{gemma3-few} & 730 & 197 & 0.000 & \textbf{Yes} \\
+\textbf{LegalBERT-sent} & \textbf{llama-zero} & 662 & 174 & 0.000 & \textbf{Yes} \\
+\textbf{LegalBERT-sent} & \textbf{llama-few} & 798 & 164 & 0.000 & \textbf{Yes} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\small
+\caption{LLM vs Fine-tuned [Component Binary, Demosthenes]}
+\begin{tabular}{lllllc}
+\toprule
+Model A & Model B & $n_{A>B}$ & $n_{B>A}$ & p-value & Sig? \\
+\midrule
+\textbf{LegalBERT-sent} & \textbf{gemma3-zero} & 25 & 1738 & 0.000 & \textbf{Yes} \\
+\textbf{LegalBERT-sent} & \textbf{gemma3-few} & 3 & 366 & 0.000 & \textbf{Yes} \\
+\textbf{LegalBERT-sent} & \textbf{llama-zero} & 3 & 399 & 0.000 & \textbf{Yes} \\
+\textbf{LegalBERT-sent} & \textbf{llama-few} & 3 & 413 & 0.000 & \textbf{Yes} \\
+\bottomrule
+\end{tabular}
+\end{table}

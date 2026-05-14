@@ -1,0 +1,143 @@
+\chapter{Related Work}\doublespacing
+\label{Chapter2}
+\lhead{Chapter II. \emph{Related Work}}
+
+This chapter reviews the theoretical foundations of argumentation and covers prior work in legal NLP, argumentation mining, and rhetorical role labelling. We identify the research gaps that motivate this thesis.
+
+\section{Argumentation Theory}
+
+An argument has been described as an externally manifested set of propositions designated as premises and conclusion. Often, the conclusion is a claim based on reasons given in the premises \cite{walton1990reasoning}. The study of argument structures dates back to the 1980s, when the ideas of Abstract and Structured Argumentation were first introduced. Although these two approaches differ in what they focus on, they serve complementary purposes. The adoption of one framework does not mean that the other is invalid. Each offers a distinct perspective for understanding argumentative structures.
+
+\subsection{Abstract Argumentation}
+
+Abstract Argumentation does not look at the internal logical structure of an argument. Instead, it recognizes the set of arguments that are counter-argumentative in nature while treating the arguments themselves as black boxes \cite{Dung1995}. It specifically deals with the relations between arguments or different claims, especially attack relations, where the acceptability or relevance of one argument is questioned by another. This framework aims to understand inter-argument interaction and determine which arguments survive under varying rationality criteria and semantics.
+
+An abstract argumentation framework can be defined as \cite{Dung1995}:
+
+\[
+AF = (A, R),
+\]
+\begin{center}
+where \(A\) is a set of arguments, and \(R \subseteq A \times A\) is the attack relation.
+\end{center}
+
+\begin{center}
+\textbf{Example:} If \((a,b) \in R\), then argument \(a\) attacks argument \(b\).
+\end{center}
+
+Despite introducing varying semantics and understanding relations, this framework alone cannot understand the \textit{why} behind conclusions and the acceptability of an argument, or \textit{how} the stated premises lead to one. It only identifies one core relation (attack) and fails to recognize different forms of attack relations, such as rebuttals, undercuts, and assumption attacks.
+
+\subsection{Structured Argumentation}
+
+Structured argumentation emphasizes the internal structure of arguments and the relationships between their components. It enhances reasoning and justification. This framework can also extend to inter-argument relations, which examine the reasoning behind a conclusion drawn from multiple premises. This makes structured argumentation particularly suitable for Legal NLP, where understanding decisions, the validity of arguments, and the thought processes behind them are important.
+
+The structure of an argument is defined by various underlying argumentation models. The most popular ones include the Toulmin model, the Walton model, and the ASPIC+ framework \cite{kneupper1978teaching}.
+
+The \textbf{Toulmin model} \cite{toulmin1958uses}, introduced in 1958, aims to identify the microstructure of an argument. It includes various elements such as claims, premises, conclusions, rebuttals, and more. The \textbf{Walton model} \cite{walton1995commitment} focuses on the reasoning in the dialogues exchanged and consists of elements for Argument Component Classification (premises, conclusions) and Argument Relation Classification (support and attack). In this thesis, we use the Walton model, as it best identifies the internal argumentative structure of a legal argument in a judgment.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Chapter2/theoriesOfArg.drawio.pdf}
+    \caption{Various theories of argumentation and their models.}
+    \label{fig:AMT}
+\end{figure}
+
+Figure~\ref{fig:AMT} illustrates the different theories of argumentation and their models. Together, these perspectives establish argumentation as structured, relational, and defeasible. This view motivates graph-based computational modeling.
+
+\section{Argumentation Mining in NLP}
+
+Argumentation Mining is a method to identify, extract, and classify arguments and their components. It also includes recognizing the reasoning patterns behind them. It has only recently started to be applied across various fields. These include healthcare, education, social media, and academic argumentation.
+
+Argumentation mining has been applied in healthcare for clinical reasoning analysis \cite{ruch2007using, mayer2021enhancing, rach2023krankheitserfahrung}, in education for automated essay feedback \cite{doewes2020structural, wang2020argumentation, nguyen2018argument}, and in online discourse for debate analysis \cite{wambsganss2025improving, reina2024uncovering}. While these domains share common goals of extracting reasoning structures, legal texts present unique challenges due to their length, formal structure, and reliance on precedent-based reasoning.
+
+\section{Evolution of Legal NLP}
+
+The initial tasks of NLP in law started with rule-based and information extraction approaches. These worked on Named Entity Recognition tasks by identifying different roles and entities in a legal document like judges, facts, and statutes \cite{au-etal-2022-e}. This work highlighted the performance difference when existing NER models trained on plain English text were tested on legal text, indicating a need for domain-specific models for law. \cite{trias-etal-2021-named} performed foundational pre-processing tasks including the challenges of older digitized legal texts via OCR.
+
+The work in legal NLP then advanced to rhetorical role classification \cite{modi2023semeval2023task6}, which automatically structures legal documents into semantically coherent units. Later, the field moved to tasks such as information retrieval \cite{roque-etal-2024-legal}, judgment prediction, statute identification, and prior case retrieval \cite{joshi2024ilturbenchmarkindianlegal}. These tasks laid the basis for the ultimate goal of reasoning.
+
+Building upon these foundational tasks, research expanded towards legal document summarization and question answering. Legal summarization has been explored through both extractive and abstractive approaches \cite{shukla2022legal, bhattacharya2019comparative}. Legal question-answering has evolved from early implementations based on Support Vector Machines to neural network approaches \cite{do2017legal}, and more recently to retrieval-augmented large language models \cite{louis2024interpretable}.
+
+\section{Legal Domain Transformer Models}
+
+Several transformer models have been pre-trained on legal corpora for legal NLP tasks. Table~\ref{tab:legal_transformers} provides a comparative analysis of the major models.
+
+\begin{table}[!htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l l l l l}
+\toprule
+\textbf{Model} & \textbf{Base Arch.} & \textbf{Training Corpus} & \textbf{Objective} & \textbf{Tasks Suitable} \\
+\midrule
+LegalBERT & BERT-base & EU/UK legislation, case law, contracts & General-purpose legal NLP & Argument mining, classification \\
+\hline
+InLegalBERT & BERT-base (multi.) & Indian legal judgments, statutes & Indian legal domain adaptation & Indian jurisdiction reasoning \\
+\hline
+CaseLawBERT & BERT-base & U.S.\ case law (Caselaw Access) & Judicial opinions, precedents & Common law, precedent retrieval \\
+\hline
+Lawformer & Longformer & Chinese legal documents, statutes & Long legal text handling & Judgment prediction, classification \\
+\hline
+LexLM & RoBERTa-large & Multi-jurisdiction legal corpora & Cross-domain legal understanding & Multi-task legal NLP \\
+\hline
+LeXtreme & XLM-R & Multilingual EU legal corpora & Multiple legal NLP benchmarks & Cross-lingual legal AM \\
+\hline
+JuriBERT & BERT-base & French legal texts & French legal pretraining & French legal reasoning \\
+\hline
+PoliBERT & BERT-base & Policy + legal corpora & Law-policy bridge & Law-policy interface tasks \\
+\hline
+EUR-Lex-BERT & BERT-base & EU legislation (EUR-Lex) & EU regulatory text pretraining & Rule retrieval, compliance \\
+\bottomrule
+\end{tabular}%
+}% end resizebox
+\caption{Comparative analysis of major transformer models pre-trained on legal corpora.}
+\label{tab:legal_transformers}
+\end{table}
+
+
+\section{Prior Work in Legal Argumentation Mining}
+
+Methods for legal argumentation mining have evolved significantly over time. Early approaches relied on rule-based systems and traditional machine learning models such as Support Vector Machines to identify argumentative components and relations in legal texts \cite{zhang2022decade, mochales2011argumentation, palau2009argumentation, habernal2024mining}. With advances in deep learning, neural network architectures were later introduced to better capture contextual patterns in legal discourse. More recently, transformer-based models and large language models \cite{al2023performance}, such as BERT \cite{chalkidis-etal-2020-legal} and GPT, have become dominant, enabling improved contextual understanding and performance in legal argumentation mining tasks.
+
+The pioneering work in legal argumentation mining was initiated by \cite{mochales2011argumentation}. They classified legal text into two classes: argumentative or non-argumentative. They performed a binary classification task over a corpus consisting of five court case reports from the UK, US, and Canada, among others. They also explored methods to identify the boundaries of an argument, identifying sub-arguments in the judgment. The extended work by \cite{mochales2007study} focused on further classifying texts into three classes: premises, conclusion, or non-argumentative. They also published the first version of the ECHR dataset, containing the annotation of 12k sentences from 25 legal cases, highlighting the issue of extreme class imbalance.
+
+\cite{poudyal-etal-2020-echr} introduced an annotated corpus of 42 decisions of the European Court of Human Rights (ECHR), on which they performed Argument Clause Recognition, Argument Relations Mining, Premise Recognition, and Conclusion Recognition. The authors experimented with models including RoBERTa.
+
+\cite{10.1145/3594536.3595174} released the Demosthenes dataset, which consists of 40 legal documents from the Court of Justice of the European Union (CJEU). They performed four tasks: Argument Detection, Argument Classification, Type Classification, and Scheme Classification. They employed multiple combinations of classifiers such as Linear SVC, Random Forest, Gaussian NB, K-Neighbors, and SVC over the embeddings generated by LegalBERT \cite{DBLP:journals/corr/abs-2010-02559}, TF-IDF \cite{aizawa2003information}, and SBERT \cite{reimers-2019-sentence-bert}.
+
+\cite{10.1145/3594536.3595152} introduced a Graph Representation Learning approach for a better understanding of legal judgments. The approach used texts from the judgments as graph nodes and classified them into premises, conclusions, and non-argumentative statements. This method was applied to both the ECHR and Demosthenes datasets.
+
+Most existing approaches to legal argumentation mining rely on transformer-based architectures that represent sentences as dense semantic vectors. While these models are effective at capturing semantic similarity, they often flatten meaning into fixed representations and lack explicit structural awareness of discourse. Legal reasoning is inherently event-driven \cite{lagos2010event, constant2024bayesian} and grounded in causal relationships. Graph neural networks \cite{dong2021legal, ma2021legal, hamilton2020graph} offer a promising alternative by enabling message passing between sentence nodes connected through relational edges, capturing dependencies and preserving the hierarchical argumentative structure underlying legal reasoning.
+
+\cite{luo2023enhancingargumentstructureextraction} focused on argument structure extraction and addressed class imbalance using data augmentation techniques, showing improved results across various domains including legal texts from the ECHR dataset. \cite{proianeural} used graph neural networks to analyze tree-structured legal arguments and improve sentence segmentation. \cite{10.1145/3462757.3466098} explored challenges in argumentative datasets by extracting key components (issues, reasons, and conclusions) from case decisions and comparing different loss functions such as F1 loss, focal loss, and cross-entropy.
+
+
+\section{Rhetorical Role Labelling}
+
+Rhetorical role labelling is the task of assigning a functional role to each sentence in a court judgment. These roles capture the purpose a sentence serves within the document structure, such as stating facts, citing statutes, presenting arguments, or delivering the court's ruling. Accurate rhetorical role labelling is a prerequisite for many downstream legal NLP applications.
+
+The BertHSLN architecture (Brack et al., 2022) is a hierarchical sequence labeller designed for structured documents. It combines a pre-trained BERT encoder with a word-level BiLSTM for sentence representation, an attention-pooling mechanism for capturing local context, a sentence-level BiLSTM for document-wide dependencies, and a CRF decoder for globally consistent label sequences. This architecture has shown strong performance on legal document structuring tasks.
+
+The MARRO benchmark (Elaraby and Litman, 2022) provides annotated corpora in multiple jurisdictions for rhetorical role labelling. The D\_UK split contains 50 UK Supreme Court decisions annotated with seven roles: Facts (FAC), Statute (STA), Ratio Decidendi (RATIO), Ruling by Lower Court (RLC), Argument (ARG), Precedent (PRE), and Ruling of Present Court (RPC). The published state-of-the-art result on this benchmark is a macro-F1 of 0.617, achieved by the MARRO MTL-TF model.
+
+InLegalBERT, a legal-domain BERT trained on Indian legal corpora, has been shown to transfer well to UK court language due to shared common-law vocabulary. It serves as the primary encoder in BertHSLN-based systems for this benchmark.
+
+
+\section{Research Gaps}
+
+Based on our review of prior work, we identify the following research gaps:
+
+\begin{enumerate}
+    \item \textbf{Relation prediction is underexplored.} While prior work has focused on argument component classification, very little work has addressed the prediction of support, attack, and no-relation edges between argument components in legal texts.
+
+    \item \textbf{No event-based approaches have been tried.} Legal reasoning is often event-driven, yet no prior work has explored event extraction approaches for legal argumentation mining tasks.
+
+    \item \textbf{Limited LLM evaluation.} There has been no systematic evaluation of modern large language models (such as Gemini, Llama, and Gemma) across the full argumentation mining pipeline for legal texts.
+
+    \item \textbf{No cross-task transfer from rhetorical roles to argumentation mining.} The hypothesis that rhetorical role predictions can serve as structural priors for argumentation mining has not been tested. The connection between document structure (as captured by RR labelling) and argumentative function (as captured by AM) remains unexplored.
+
+    \item \textbf{Limited multi-task and graph-based modeling.} Joint prediction of argument components and their relations in a single model has not been explored for legal texts. Graph neural networks, which can naturally represent the relational structure of legal arguments, remain underutilized.
+\end{enumerate}
+
+This thesis addresses all five of these gaps through a combination of sentence-based, event-based, graph-based, multi-task, and LLM-based approaches for argumentation mining, along with a novel cross-task transfer experiment using rhetorical role features.

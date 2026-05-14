@@ -1,0 +1,123 @@
+\chapter{Phase Registry and Hyperparameter Tuning}
+\label{AppendixA}
+\lhead{Appendix A. \emph{Phase Registry and HPT}}
+
+This appendix contains the complete phase registry for the rhetorical role labelling experiments (Chapter~\ref{Chapter5}) and the full hyperparameter tuning grid.
+
+\section{Phase Registry}
+
+Table~\ref{tab:phase_registry} lists all experimental phases with their configurations and results.
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{llc}
+\toprule
+\textbf{Phase} & \textbf{Description} & \textbf{Avg Macro-F1} \\
+\midrule
+P2 & BertHSLN unfrozen, no NorPos, 30-train & 0.5135 \\
+P5 & + NorPos + data augmentation, 30-train & 0.5704 \\
+P14 & Frozen BERT + Transformer head, 30-train & 0.3144 \\
+P15 & BertHSLN unfrozen + NorPos + DA, 40-train & 0.5942 \\
+P16 & P15 + fixed-$\mu$ MTL ($\mu$=0.95, CE shift head) & 0.5864 \\
+P18 & P15 + CRF transition constraints & 0.5935 \\
+P19a & LegalBERT-base + 40-train & 0.5941 \\
+P19b & InCaseLawBERT + 40-train & 0.5952 \\
+P21 & Frozen InLegalBERT + 2L BiLSTM h=1024 & 0.5789 \\
+P26 & P15 + CRF shift auxiliary ($\mu$=0.95) & 0.6033 \\
+P27 & P15 + LLRD & 0.4382 \\
+P30 & P15 + logit temperature adjustment & 0.5801 \\
+P31 (s1) & P26 + CRF constraints, seed 1 & 0.5986 \\
+P31 (s2) & P26 + CRF constraints, seed 2 & 0.5998 \\
+P31 (s3) & P26 + CRF constraints, seed 3 & 0.6038 \\
+P32 & LegalBERT-small + 40-train & 0.5830 \\
+P34 & LegalBERT-base full fine-tune & 0.5843 \\
+P36 & P31 + SWA & 0.5842 \\
+P37 & P31 + dropout 0.3 & 0.5961 \\
+P47 & P31 + lr\_epoch\_decay=0.95 (HPT winner) & 0.6083 \\
+Ens.\ v7 & Logit-avg: P31s3, P26s1, P18, P30, P21, P19a & \textbf{0.6194} \\
+\bottomrule
+\end{tabular}
+\caption{Complete phase registry for the rhetorical role labelling experiments.}
+\label{tab:phase_registry}
+\end{table}
+
+
+\section{Hyperparameter Tuning Grid}
+
+\subsection{Round 1: 12-Configuration Grid}
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Phase} & \textbf{lr} & \textbf{dropout} & \textbf{decay} & \textbf{$\mu$} & \textbf{warmup} & \textbf{Avg F1} \\
+\midrule
+P38 & 1e-5 & 0.5 & 0.90 & 0.95 & -- & 0.5752 \\
+P39 & 3e-5 & 0.5 & 0.90 & 0.95 & -- & 0.5913 \\
+P40 & 5e-5 & 0.5 & 0.90 & 0.95 & -- & 0.5992 \\
+P41 & 2e-5 & 0.5 & 0.90 & 0.95 & 2ep & 0.5976 \\
+P42 & 2e-5 & 0.4 & 0.90 & 0.95 & -- & 0.5965 \\
+P43 & 2e-5 & 0.2 & 0.90 & 0.95 & -- & 0.5875 \\
+P44 & 1e-5 & 0.5 & 0.90 & 0.95 & 3ep & 0.5688 \\
+P45 & 2e-5 & 0.5 & 0.90 & 0.70 & -- & 0.5990 \\
+P46 & 2e-5 & 0.5 & 0.90 & 0.85 & -- & 0.5887 \\
+\textbf{P47} & \textbf{2e-5} & \textbf{0.5} & \textbf{0.95} & \textbf{0.95} & \textbf{--} & \textbf{0.6083} \\
+P48 & 1e-5 & 0.4 & 0.90 & 0.95 & -- & 0.5803 \\
+P49 & 3e-5 & 0.4 & 0.90 & 0.95 & -- & 0.6009 \\
+\bottomrule
+\end{tabular}
+\caption{Round 1 hyperparameter tuning grid. P47 (bold) is the winner.}
+\label{tab:hpt_round1}
+\end{table}
+
+\subsection{Round 2: LR Decay Sweep}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lc}
+\toprule
+\textbf{lr\_epoch\_decay} & \textbf{Avg F1} \\
+\midrule
+0.90 (P50) & 0.6001 \\
+0.92 (P51) & 0.5978 \\
+\textbf{0.95 (P47)} & \textbf{0.6083} \\
+0.97 (P52) & 0.5836 \\
+\bottomrule
+\end{tabular}
+\caption{Round 2: LR epoch decay sweep bracketing P47's winning value.}
+\label{tab:hpt_round2}
+\end{table}
+
+
+\section{RR-Enhanced AM: Full Per-Fold Results}
+
+\subsection{Binary Classification (Premise vs. Conclusion)}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Fold} & \textbf{bert} & \textbf{legalbert} & \textbf{incaselawbert} & \textbf{roberta} \\
+\midrule
+0 & 0.9310 & -- & 0.9310 & -- \\
+1 & 0.8899 & -- & 0.8899 & -- \\
+2 & 0.8887 & -- & 0.8887 & -- \\
+3 & 0.9124 & -- & 0.9124 & -- \\
+4 & 0.8322 & -- & 0.8322 & -- \\
+5 & 1.0000 & -- & 1.0000 & -- \\
+6 & 0.9264 & -- & 0.9264 & -- \\
+7 & 0.9097 & -- & 0.9097 & -- \\
+8 & 0.9113 & -- & 0.9113 & -- \\
+9 & 0.8938 & -- & 0.8938 & -- \\
+\midrule
+\textbf{Mean} & \textbf{0.9134} & \textbf{0.8933} & \textbf{0.9095} & \textbf{0.7500} \\
+\textbf{Std} & 0.037 & 0.044 & 0.042 & 0.188 \\
+\bottomrule
+\end{tabular}
+\caption{RR-Enhanced Binary Classification: per-fold macro-F1 scores.}
+\label{tab:rr_binary_perfold}
+\end{table}
+
+Per-fold results for legalbert and roberta are available in the project repository.

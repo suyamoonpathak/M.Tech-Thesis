@@ -1,0 +1,348 @@
+\begin{thebibliography}{10}
+
+\bibitem{aziz2017persuasive}
+F.~I.~A. Aziz and U.~K. Ahmad, ``Persuasive writing: How students argue,'' {\em
+  Sains Humanika}, vol.~9, no.~4-2, 2017.
+
+\bibitem{stede2019argumentation}
+M.~Stede, J.~Schneider, and G.~Hirst, {\em Argumentation mining}.
+\newblock Springer, 2019.
+
+\bibitem{malik-rr-2021}
+V.~Malik, R.~Sanjay, S.~K. Guha, A.~Hazarika, S.~Nigam, A.~Bhattacharya, and
+  A.~Modi, ``{Semantic Segmentation of Legal Documents via Rhetorical Roles},''
+  in {\em Proceedings of the Natural Legal Language Processing Workshop (NLLP)
+  EMNLP}, 2022.
+
+\bibitem{toulmin1958uses}
+S.~Toulmin, ``The uses of argument cambridge, univ,'' 1958.
+
+\bibitem{walton2008argumentation}
+D.~Walton, C.~Reed, and F.~Macagno, {\em Argumentation schemes}.
+\newblock Cambridge University Press, 2008.
+
+\bibitem{Dung1995}
+P.~M. Dung, ``On the acceptability of arguments and its fundamental role in
+  nonmonotonic reasoning, logic programming and n-person games,'' {\em
+  Artificial Intelligence}, vol.~77, no.~2, pp.~321--357, 1995.
+
+\bibitem{lippi2015argument}
+M.~Lippi and P.~Torroni, ``Argument mining: A machine learning perspective,''
+  in {\em International Workshop on Theorie and Applications of Formal
+  Argumentation}, pp.~163--176, Springer, 2015.
+
+\bibitem{stab2017parsing}
+C.~Stab and I.~Gurevych, ``Parsing argumentation structures in persuasive
+  essays,'' {\em Computational Linguistics}, vol.~43, no.~3, pp.~619--659,
+  2017.
+
+\bibitem{walton1990reasoning}
+D.~N. Walton, ``What is reasoning? what is an argument?,'' {\em The journal of
+  Philosophy}, vol.~87, no.~8, pp.~399--419, 1990.
+
+\bibitem{kneupper1978teaching}
+C.~W. Kneupper, ``Teaching argument: An introduction to the toulmin model,''
+  {\em College Composition \& Communication}, vol.~29, no.~3, pp.~237--241,
+  1978.
+
+\bibitem{walton1995commitment}
+D.~Walton and E.~C.~W. Krabbe, {\em Commitment in Dialogue: Basic Concepts of
+  Interpersonal Reasoning}.
+\newblock Albany, NY: State University of New York Press, 1995.
+
+\bibitem{ruch2007using}
+P.~Ruch, C.~Boyer, C.~Chichester, I.~Tbahriti, A.~Geissb{\"u}hler, P.~Fabry,
+  J.~Gobeill, V.~Pillet, D.~Rebholz-Schuhmann, C.~Lovis, {\em et~al.}, ``Using
+  argumentation to extract key sentences from biomedical abstracts,'' {\em
+  International journal of medical informatics}, vol.~76, no.~2-3,
+  pp.~195--200, 2007.
+
+\bibitem{mayer2021enhancing}
+T.~Mayer, S.~Marro, E.~Cabrio, and S.~Villata, ``Enhancing evidence-based
+  medicine with natural language argumentative analysis of clinical trials,''
+  {\em Artificial intelligence in medicine}, vol.~118, p.~102098, 2021.
+
+\bibitem{rach2023krankheitserfahrung}
+C.~Rach, {\em Krankheitserfahrung und Ethik: Ein Beitrag zur Frage der
+  Verantwortung von Patientenorganisationen}.
+\newblock PhD thesis, 2023.
+
+\bibitem{doewes2020structural}
+A.~Doewes and M.~Pechenizkiy, ``Structural explanation of automated essay
+  scoring.,'' in {\em EDM}, 2020.
+
+\bibitem{wang2020argumentation}
+H.~Wang, Z.~Huang, Y.~Dou, and Y.~Hong, ``Argumentation mining on essays at
+  multi scales,'' in {\em Proceedings of the 28th International Conference on
+  Computational Linguistics}, pp.~5480--5493, 2020.
+
+\bibitem{nguyen2018argument}
+H.~Nguyen and D.~Litman, ``Argument mining for improving the automated scoring
+  of persuasive essays,'' in {\em Proceedings of the AAAI Conference on
+  Artificial Intelligence}, vol.~32, 2018.
+
+\bibitem{wambsganss2025improving}
+T.~Wambsganss, A.~Janson, M.~S{\"o}llner, K.~Koedinger, and J.~M. Leimeister,
+  ``Improving students’ argumentation skills using dynamic
+  machine-learning--based modeling,'' {\em Information Systems Research},
+  vol.~36, no.~1, pp.~474--507, 2025.
+
+\bibitem{reina2024uncovering}
+K.~Reina~S{\'a}nchez, G.~Vaca~Serrano, J.~P. Arb{\'a}izar~G{\'o}mez, and
+  A.~Duran-Heras, ``Uncovering suggestions in mooc discussion forums: a
+  transformer-based approach,'' {\em Artificial Intelligence Review}, vol.~58,
+  no.~1, p.~4, 2024.
+
+\bibitem{au-etal-2022-e}
+T.~W.~T. Au, V.~Lampos, and I.~Cox, ``{E}-{NER} {---} an annotated named entity
+  recognition corpus of legal text,'' in {\em Proceedings of the Natural Legal
+  Language Processing Workshop 2022} (N.~Aletras, I.~Chalkidis, L.~Barrett,
+  C.~Goanț{\u{a}}, and D.~Preoțiuc-Pietro, eds.), (Abu Dhabi, United Arab
+  Emirates (Hybrid)), pp.~246--255, Association for Computational Linguistics,
+  Dec. 2022.
+
+\bibitem{trias-etal-2021-named}
+F.~Trias, H.~Wang, S.~Jaume, and S.~Idreos, ``Named entity recognition in
+  historic legal text: A transformer and state machine ensemble method,'' in
+  {\em Proceedings of the Natural Legal Language Processing Workshop 2021}
+  (N.~Aletras, I.~Androutsopoulos, L.~Barrett, C.~Goanta, and
+  D.~Preotiuc-Pietro, eds.), (Punta Cana, Dominican Republic), pp.~172--179,
+  Association for Computational Linguistics, Nov. 2021.
+
+\bibitem{modi2023semeval2023task6}
+A.~Modi, P.~Kalamkar, S.~Karn, A.~Tiwari, A.~Joshi, S.~K. Tanikella, S.~K.
+  Guha, S.~Malhan, and V.~Raghavan, ``Semeval 2023 task 6: Legaleval -
+  understanding legal texts,'' 2023.
+
+\bibitem{roque-etal-2024-legal}
+M.~Roque, N.~Abejuela, S.~Chu, M.~Cabatuan, and E.~Sybingco, ``Legal
+  information retrieval through embedding models and synthetic question
+  generation: Insights from the {P}hilippine tax code,'' in {\em Proceedings of
+  the 38th Pacific Asia Conference on Language, Information and Computation}
+  (N.~Oco, S.~N. Dita, A.~M. Borlongan, and J.-B. Kim, eds.), (Tokyo, Japan),
+  pp.~354--362, Tokyo University of Foreign Studies, Dec. 2024.
+
+\bibitem{joshi2024ilturbenchmarkindianlegal}
+A.~Joshi, S.~Paul, A.~Sharma, P.~Goyal, S.~Ghosh, and A.~Modi, ``Il-tur:
+  Benchmark for indian legal text understanding and reasoning,'' 2024.
+
+\bibitem{shukla2022legal}
+A.~Shukla, P.~Bhattacharya, S.~Poddar, R.~Mukherjee, K.~Ghosh, P.~Goyal, and
+  S.~Ghosh, ``Legal case document summarization: Extractive and abstractive
+  methods and their evaluation,'' in {\em Proceedings of the 2nd Conference of
+  the Asia-Pacific Chapter of the Association for Computational Linguistics and
+  the 12th International Joint Conference on Natural Language Processing
+  (Volume 1: Long Papers)}, pp.~1048--1064, 2022.
+
+\bibitem{bhattacharya2019comparative}
+P.~Bhattacharya, K.~Hiware, S.~Rajgaria, N.~Pochhi, K.~Ghosh, and S.~Ghosh, ``A
+  comparative study of summarization algorithms applied to legal case
+  judgments,'' in {\em European conference on information retrieval},
+  pp.~413--428, Springer, 2019.
+
+\bibitem{do2017legal}
+P.-K. Do, H.-T. Nguyen, C.-X. Tran, M.-T. Nguyen, and M.-L. Nguyen, ``Legal
+  question answering using ranking svm and deep convolutional neural network,''
+  {\em arXiv preprint arXiv:1703.05320}, 2017.
+
+\bibitem{louis2024interpretable}
+A.~Louis, G.~Van~Dijck, and G.~Spanakis, ``Interpretable long-form legal
+  question answering with retrieval-augmented large language models,'' in {\em
+  Proceedings of the AAAI conference on artificial intelligence}, vol.~38,
+  pp.~22266--22275, 2024.
+
+\bibitem{zhang2022decade}
+G.~Zhang, P.~Nulty, and D.~Lillis, ``A decade of legal argumentation mining:
+  Datasets and approaches,'' in {\em International Conference on Applications
+  of Natural Language to Information Systems}, pp.~240--252, Springer, 2022.
+
+\bibitem{mochales2011argumentation}
+R.~Mochales and M.-F. Moens, ``Argumentation mining,'' {\em Artificial
+  intelligence and law}, vol.~19, no.~1, pp.~1--22, 2011.
+
+\bibitem{palau2009argumentation}
+R.~M. Palau and M.-F. Moens, ``Argumentation mining: the detection,
+  classification and structure of arguments in text,'' in {\em Proceedings of
+  the 12th international conference on artificial intelligence and law},
+  pp.~98--107, 2009.
+
+\bibitem{habernal2024mining}
+I.~Habernal, D.~Faber, N.~Recchia, S.~Bretthauer, I.~Gurevych,
+  I.~Spiecker~genannt D{\"o}hmann, and C.~Burchard, ``Mining legal arguments in
+  court decisions,'' {\em Artificial Intelligence and Law}, vol.~32, no.~3,
+  pp.~1--38, 2024.
+
+\bibitem{al2023performance}
+A.~Al~Zubaer, M.~Granitzer, and J.~Mitrovi{\'c}, ``Performance analysis of
+  large language models in the domain of legal argument mining,'' {\em
+  Frontiers in artificial intelligence}, vol.~6, p.~1278796, 2023.
+
+\bibitem{chalkidis-etal-2020-legal}
+I.~Chalkidis, M.~Fergadiotis, P.~Malakasiotis, N.~Aletras, and
+  I.~Androutsopoulos, ``{LEGAL}-{BERT}: The muppets straight out of law
+  school,'' in {\em Findings of the Association for Computational Linguistics:
+  EMNLP 2020} (T.~Cohn, Y.~He, and Y.~Liu, eds.), (Online), pp.~2898--2904,
+  Association for Computational Linguistics, Nov. 2020.
+
+\bibitem{mochales2007study}
+R.~Mochales-Palau and M.~Moens, ``Study on sentence relations in the automatic
+  detection of argumentation in legal cases,'' {\em Frontiers in Artificial
+  Intelligence and Applications}, vol.~165, p.~89, 2007.
+
+\bibitem{poudyal-etal-2020-echr}
+P.~Poudyal, J.~Savelka, A.~Ieven, M.~F. Moens, T.~Goncalves, and P.~Quaresma,
+  ``{ECHR}: Legal corpus for argument mining,'' in {\em Proceedings of the 7th
+  Workshop on Argument Mining} (E.~Cabrio and S.~Villata, eds.), (Online),
+  pp.~67--75, Association for Computational Linguistics, Dec. 2020.
+
+\bibitem{10.1145/3594536.3595174}
+P.~Santin, G.~Grundler, A.~Galassi, F.~Galli, F.~Lagioia, E.~Palmieri,
+  F.~Ruggeri, G.~Sartor, and P.~Torroni, ``Argumentation structure prediction
+  in cjeu decisions on fiscal state aid,'' in {\em Proceedings of the
+  Nineteenth International Conference on Artificial Intelligence and Law},
+  ICAIL '23, (New York, NY, USA), p.~247–256, Association for Computing
+  Machinery, 2023.
+
+\bibitem{DBLP:journals/corr/abs-2010-02559}
+I.~Chalkidis, M.~Fergadiotis, P.~Malakasiotis, N.~Aletras, and
+  I.~Androutsopoulos, ``{LEGAL-BERT:} the muppets straight out of law school,''
+  {\em CoRR}, vol.~abs/2010.02559, 2020.
+
+\bibitem{aizawa2003information}
+A.~Aizawa, ``An information-theoretic perspective of tf--idf measures,'' {\em
+  Information Processing \& Management}, vol.~39, no.~1, pp.~45--65, 2003.
+
+\bibitem{reimers-2019-sentence-bert}
+N.~Reimers and I.~Gurevych, ``Sentence-bert: Sentence embeddings using siamese
+  bert-networks,'' in {\em Proceedings of the 2019 Conference on Empirical
+  Methods in Natural Language Processing}, Association for Computational
+  Linguistics, 11 2019.
+
+\bibitem{10.1145/3594536.3595152}
+G.~Zhang, P.~Nulty, and D.~Lillis, ``Argument mining with graph representation
+  learning,'' in {\em Proceedings of the Nineteenth International Conference on
+  Artificial Intelligence and Law}, ICAIL '23, (New York, NY, USA),
+  p.~371–380, Association for Computing Machinery, 2023.
+
+\bibitem{lagos2010event}
+N.~Lagos, F.~Segond, S.~Castellani, and J.~O’Neill, ``Event extraction for
+  legal case building and reasoning,'' in {\em International Conference on
+  Intelligent Information Processing}, pp.~92--101, Springer, 2010.
+
+\bibitem{constant2024bayesian}
+A.~Constant, ``A bayesian model of legal syllogistic reasoning,'' {\em
+  Artificial Intelligence and law}, vol.~32, no.~2, pp.~441--462, 2024.
+
+\bibitem{dong2021legal}
+Q.~Dong and S.~Niu, ``Legal judgment prediction via relational learning,'' in
+  {\em Proceedings of the 44th international ACM SIGIR conference on research
+  and development in information retrieval}, pp.~983--992, 2021.
+
+\bibitem{ma2021legal}
+L.~Ma, Y.~Zhang, T.~Wang, X.~Liu, W.~Ye, C.~Sun, and S.~Zhang, ``Legal judgment
+  prediction with multi-stage case representation learning in the real court
+  setting,'' in {\em Proceedings of the 44th International ACM SIGIR Conference
+  on Research and Development in Information Retrieval}, pp.~993--1002, 2021.
+
+\bibitem{hamilton2020graph}
+W.~L. Hamilton, {\em Graph representation learning}.
+\newblock Morgan \& Claypool Publishers, 2020.
+
+\bibitem{luo2023enhancingargumentstructureextraction}
+Y.~Luo, Z.~Yang, F.~Meng, Y.~Li, J.~Zhou, and Y.~Zhang, ``Enhancing argument
+  structure extraction with efficient leverage of contextual information,''
+  2023.
+
+\bibitem{proianeural}
+A.~Proia, ``Neural clustering on tree structured data: A case study on argument
+  mining,''
+
+\bibitem{10.1145/3462757.3466098}
+H.~Xu, J.~Savelka, and K.~D. Ashley, ``Toward summarizing case decisions via
+  extracting argument issues, reasons, and conclusions,'' in {\em Proceedings
+  of the Eighteenth International Conference on Artificial Intelligence and
+  Law}, ICAIL '21, (New York, NY, USA), p.~250–254, Association for Computing
+  Machinery, 2021.
+
+\bibitem{gabrielatos2018keyness}
+C.~Gabrielatos, ``Keyness analysis: Nature, metrics and techniques,'' in {\em
+  Corpus approaches to discourse}, pp.~225--258, Routledge, 2018.
+
+\bibitem{jelodar2019latent}
+H.~Jelodar, Y.~Wang, C.~Yuan, X.~Feng, X.~Jiang, Y.~Li, and L.~Zhao, ``Latent
+  dirichlet allocation (lda) and topic modeling: models, applications, a
+  survey,'' {\em Multimedia tools and applications}, vol.~78, no.~11,
+  pp.~15169--15211, 2019.
+
+\bibitem{dumais2004latent}
+S.~Dumais {\em et~al.}, ``Latent semantic analysis,'' {\em ARIST (Annual Review
+  of Information Science Technology)}, vol.~38, pp.~189--230, 2004.
+
+\bibitem{DBLP:journals/corr/abs-1708-02002}
+T.~Lin, P.~Goyal, R.~B. Girshick, K.~He, and P.~Doll{\'{a}}r, ``Focal loss for
+  dense object detection,'' {\em CoRR}, vol.~abs/1708.02002, 2017.
+
+\bibitem{joshi2023ucreatunsupervisedcaseretrieval}
+A.~Joshi, A.~Sharma, S.~K. Tanikella, and A.~Modi, ``U-creat: Unsupervised case
+  retrieval using events extraction,'' 2023.
+
+\bibitem{gehan1965generalized}
+E.~A. Gehan, ``A generalized wilcoxon test for comparing arbitrarily
+  singly-censored samples,'' {\em Biometrika}, vol.~52, no.~1-2, pp.~203--224,
+  1965.
+
+\bibitem{pembury2020effective}
+M.~Q. Pembury~Smith and G.~D. Ruxton, ``Effective use of the mcnemar test,''
+  {\em Behavioral Ecology and Sociobiology}, vol.~74, no.~11, p.~133, 2020.
+
+\bibitem{elaraby2022arglegalsumm}
+M.~Elaraby and D.~Litman, ``Arglegalsumm: Improving extractive summarization of
+  legal documents with argument mining,'' in {\em Proceedings of the 29th
+  International Conference on Computational Linguistics (COLING)}, 2022.
+
+\bibitem{brack2022domain}
+A.~Brack, A.~Hoppe, M.~Elaraby, D.~Litman, and F.~Matthes, ``Domain-specific
+  pre-training and cross-domain transfer learning for hierarchical sentence
+  labelling in legal documents,'' in {\em Proceedings of the International
+  Conference on Artificial Intelligence and Law (ICAIL)}, 2022.
+
+\bibitem{paul2022incaselawbert}
+S.~Paul, A.~Goyal, and S.~Ghosh, ``Pre-trained language models for the legal
+  domain,'' {\em Proceedings of EMNLP}, 2022.
+
+\bibitem{chalkidis2020legalbert}
+I.~Chalkidis, M.~Fergadiotis, P.~Malakasiotis, N.~Aletras, and
+  I.~Androutsopoulos, ``Legal-bert: The muppets straight out of law school,''
+  {\em Findings of the Association for Computational Linguistics: EMNLP 2020},
+  2020.
+
+\bibitem{mayer2020transformer}
+T.~Mayer, E.~Cabrio, and S.~Villata, ``Transformer-based argument mining for
+  healthcare applications,'' in {\em ECAI 2020}, pp.~2108--2115, IOS Press,
+  2020.
+
+\bibitem{DBLP:journals/corr/abs-1907-11692}
+Y.~Liu, M.~Ott, N.~Goyal, J.~Du, M.~Joshi, D.~Chen, O.~Levy, M.~Lewis,
+  L.~Zettlemoyer, and V.~Stoyanov, ``Roberta: {A} robustly optimized {BERT}
+  pretraining approach,'' {\em CoRR}, vol.~abs/1907.11692, 2019.
+
+\bibitem{grundler-etal-2022-detecting}
+G.~Grundler, P.~Santin, A.~Galassi, F.~Galli, F.~Godano, F.~Lagioia,
+  E.~Palmieri, F.~Ruggeri, G.~Sartor, and P.~Torroni, ``Detecting arguments in
+  {CJEU} decisions on fiscal state aid,'' in {\em Proceedings of the 9th
+  Workshop on Argument Mining} (G.~Lapesa, J.~Schneider, Y.~Jo, and S.~Saha,
+  eds.), (Online and in Gyeongju, Republic of Korea), pp.~143--157,
+  International Conference on Computational Linguistics, Oct. 2022.
+
+\bibitem{schlichtkrull2018modeling}
+M.~Schlichtkrull, T.~N. Kipf, P.~Bloem, R.~Van Den~Berg, I.~Titov, and
+  M.~Welling, ``Modeling relational data with graph convolutional networks,''
+  in {\em The semantic web: 15th international conference, ESWC 2018,
+  Heraklion, Crete, Greece, June 3--7, 2018, proceedings 15}, pp.~593--607,
+  Springer, 2018.
+
+\bibitem{lawrence2021explainable}
+J.~Lawrence, {\em Explainable argument mining}.
+\newblock PhD thesis, University of Dundee, 2021.
+
+\end{thebibliography}

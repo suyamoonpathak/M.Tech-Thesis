@@ -1,0 +1,575 @@
+\chapter{Datasets and Data Analysis}\doublespacing
+\label{Chapter3}
+\lhead{Chapter III. \emph{Datasets and Data Analysis}}
+
+This chapter describes the three datasets used in this thesis and presents a thorough analysis of the data. We cover the Demosthenes corpus, the ECHR corpus, and the MARRO D\_UK benchmark. We then present argument graph visualizations, structural patterns, cosine similarity analysis, lexical analysis, semantic analysis, and the legal insights drawn from these analyses.
+
+%======================================================================
+\section{Demosthenes Dataset}
+\label{sec:demosthenes-corpus}
+
+The Demosthenes dataset \cite{10.1145/3594536.3595174} contains 40 legal judgments from the Court of Justice of the European Union (CJEU). Arguments are annotated at the sentence level as premise or conclusion, along with their corresponding support or attack relations. The annotation is based on the Walton Model of Argumentation. The dataset has an annotated XML file for each of the 40 legal judgments, which follows this annotation structure:
+
+\begin{itemize}
+\item \textbf{Argumentative elements}: Each sentence in the ``Findings of the Court'' section is labeled as a premise or a conclusion with the tags \texttt{<prem>} for premise and \texttt{<conc>} for conclusion.
+
+\item \textbf{Argumentative segregation}: A premise or group of premises and a conclusion together make an argument. The documents have identified such pairs as arguments with unique identifier IDs for each clause (A1, A2, An; B1, B2, Bn).
+
+\item \textbf{Types of Premises}: Premises are broadly identified as Legal premises (T=`L', based on precedents, legal interpretation of laws and rules) or Factual premises (T=`F', based on the events or incidents of the case).
+
+\item \textbf{Schemes of Premises}: Premises can be further categorized by their argument schemes using the `S' tag: Argument from Rule (S=`Rule'), Argument from Precedent (S=`Prec'), Authoritative Argument (S=`Aut'), Argument from Verbal Classification (S=`Class'), Argument from Interpretation (S=`Itpr'), and Argument from Principle (S=`Princ').
+
+\item \textbf{Types of Relations}: The dataset captures two main types of argumentative relationships. Support relations are indicated by the `SUP' tag. Attack relations are denoted by the `ATT' tag. Both can target multiple elements using the pipe separator.
+\end{itemize}
+
+\noindent\textbf{Annotation Example:}
+
+\begin{tcolorbox}[colback=white, colframe=black, boxrule=0.5pt, title=An annotated argument sample from the Demosthenes Dataset]
+\begin{lstlisting}[basicstyle=\small\ttfamily, breaklines=true, columns=fullflexible, frame=none, xleftmargin=0pt]
+<prem ID="A13" T="F" SUP="A9|A10|A12" ATT="A2" S="Prec|Rule">
+It follows that the Court of First Instance did not commit an error of law in finding that the Commission was entitled to hold that Article 4(c) CS, and not Article 67 CS, applied to the aid covered by the contested decision.
+</prem>
+
+<conc ID="A14" SUP="A13">
+Accordingly, the first limb of the first plea cannot succeed and must be rejected.
+</conc>
+\end{lstlisting}
+\end{tcolorbox}
+
+\noindent
+In this example, premise A13 is classified as \textbf{Factual} (T=`F'). It is supported by three other arguments (SUP=``A9$|$A10$|$A12''), and it is attacked by argument A2 (ATT=`A2'). It has two argument schemes: \textbf{Precedent} and \textbf{Rule} (S=``Prec$|$Rule''). Conclusion A14 is supported by premise A13 (SUP=``A13''). Both elements belong to argument A, as indicated by their ID prefixes.
+
+The dataset consists of 40 legal documents containing 2,554 arguments in total: 2,393 premises and 161 conclusions. Among the premises, 799 are classified as legal and 1,487 as factual. There are 2,272 support relations and 145 attack relations between argument pairs. The distribution of argument schemes is shown in Table~\ref{tab:distribution-demosthenes}.
+
+\begin{table}[htbp]
+\singlespacing
+\centering
+\begin{tabular}{lc}
+\toprule
+\textbf{Argument Scheme} & \textbf{Count} \\
+\midrule
+Argument from Precedent & 496 \\
+Argument from Rule & 328 \\
+Argument from Interpretation & 306 \\
+Authoritative Argument & 55 \\
+Argument from Verbal Classification & 50 \\
+Argument from Principle & 15 \\
+\bottomrule
+\end{tabular}
+\caption{Distribution of argument schemes in the Demosthenes dataset.}
+\label{tab:distribution-demosthenes}
+\end{table}
+
+\subsection{Annotation Errors}
+
+While studying the dataset, we found several annotation errors, mostly typos. We list all errors and their corrections below:
+
+\begin{sloppypar}
+\begin{small}
+\begin{itemize}
+    \item \textbf{A2018\_Commission v Spain.xml}:
+    \begin{itemize}
+        \item \texttt{<prem ID="A8" T="L" \red{SUP}="Rule">} corrected to \texttt{<prem ID="A8" T="L" \green{S}="Rule">} (attribute name typo).
+        \item \texttt{<prem ID="C7" T="L" \red{SUP="Itpr"} S="Prec">} corrected to \texttt{<prem ID="C7" T="L" \green{S="Itpr|Prec"}>} (SUP used instead of S).
+        \item In prem D30, \texttt{\red{sD23}} in the SUP list is not a valid argument, corrected to \texttt{\green{D23}}.
+    \end{itemize}
+
+    \item \textbf{A2018\_Scuola Elementare Maria Montessori.xml}: \texttt{<prem ID="D28" SUP="\red{28}">} corrected to \texttt{SUP="\green{D28}"} (missing prefix, creating a self-edge).
+
+    \item \textbf{A2016\_European\_Commission\_v\_World\_Duty\_Free.xml}:
+    \begin{itemize}
+        \item \texttt{<prem ID="A24" SUP="\red{30}" S="Prec|Itpr">} corrected to \texttt{SUP="\green{A30}"} (missing prefix ``A'').
+        \item \texttt{<prem ID="A50" SUP="\red{17}|A22|A42|A45">} corrected to \texttt{SUP="\green{A17}|A22|A42|A45"}.
+        \item \texttt{<prem ID="A51" SUP="\red{17}|A22|A42|A45">} corrected to \texttt{SUP="\green{A17}|A22|A42|A45"}.
+    \end{itemize}
+
+    \item \textbf{R2012\_European Commission v EDF.xml}:
+    \begin{itemize}
+        \item \texttt{<prem ID="A14" \red{SUP}="Princ">} corrected to \texttt{<prem ID="A14" \green{S}="Princ">}.
+        \item \texttt{<prem ID="A15" \red{SUP}="Prec|Itpr">} corrected to \texttt{<prem ID="A15" \green{S}="Prec|Itpr">}.
+        \item In prem A31, \texttt{SUP="A30\red{||}A30bis|A30|\red{ter}|..."} corrected to \texttt{SUP="A30\green{|}A30bis|\green{A30ter}|..."} (double pipe and split ID).
+    \end{itemize}
+
+    \item \textbf{R2021\_Prosegur v Commission.xml}:
+    \begin{itemize}
+        \item \texttt{<prem ID="B58" SUP="B57|\red{57bis}">} corrected to \texttt{SUP="B57|\green{B57bis}"} (missing prefix ``B'').
+        \item \texttt{<prem ID="\red{B8bis}">} between D8 and D9 corrected to \texttt{ID="\green{D8bis}"} (wrong prefix ``B'' instead of ``D'').
+    \end{itemize}
+
+    \item \textbf{A2018\_Dirk Andres v European Commission}: \texttt{<prem \red{ID="C22|C23|C32"} T="L" S="Aut|Itpr">} was corrected to \texttt{<prem \green{ID="C33" SUP="C22|C23|C32"} T="L" S="Aut|Itpr">}. The piped value was an ID field error; it should have been a single ID with SUP references.
+\end{itemize}
+\end{small}
+\end{sloppypar}
+
+
+%======================================================================
+\section{ECHR Dataset}
+
+The European Court of Human Rights (ECHR) dataset \cite{poudyal-etal-2020-echr} consists of 42 legal documents. It includes 20 Decisions and 22 Judgments issued by a chamber of seven judges ruling on the admissibility and merits of the cases. The corpus contains 1,951 premises and 743 conclusions (some argument constituents serve as both premises and conclusions for different arguments).
+
+The ECHR corpus is a published JSON file, where each case is an object with the following fields:
+\begin{itemize}
+    \item \textbf{name}: the name of the case file
+    \item \textbf{text}: the full text of the case
+    \item \textbf{clauses}: a list of annotated clauses with type (binary argument membership indicator), start offset, and end offset
+    \item \textbf{arguments}: a list of argument structures, each with premise identifiers and a conclusion identifier
+\end{itemize}
+
+\begin{table}[H]
+\singlespacing
+\centering
+\begin{tabular}{lcc}
+\toprule
+ & \textbf{Premises} & \textbf{Conclusions} \\
+\midrule
+\textbf{Minimum} & 8     & 4     \\
+\textbf{Mean}    & 47.74 & 18.29 \\
+\textbf{Maximum} & 147   & 50    \\
+\textbf{Total}   & 1951  & 743   \\
+\bottomrule
+\end{tabular}
+\caption{Statistics of Premises and Conclusions at document level in the ECHR dataset.}
+\label{tab:prem_conc_stats}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Chapter3/echr.pdf}
+    \caption{Example of the data structure of the ECHR dataset.}
+    \label{fig:echr}
+\end{figure}
+
+The motivation behind using the ECHR dataset is that it comes from a different court (European Court of Human Rights) but follows the structure of European law. We aim to test the generalizability of our models for all tasks by training on Demosthenes and testing on both Demosthenes and ECHR.
+
+\subsection{Dataset Comparison}
+
+Table~\ref{tab:echr-demosthenes} provides a comparison between the two datasets.
+
+\begin{table}[H]
+\singlespacing
+\small
+\centering
+\begin{tabularx}{\textwidth}{p{2.5cm} X X}
+\toprule
+\textbf{Aspect} & \textbf{ECHR Dataset (2020)} & \textbf{Demosthenes Dataset (2022)} \\
+\midrule
+Corpus Size & 42 ECHR judgments & 40 CJEU judgments on fiscal state aid \\ \hline
+Objective & Predict case outcomes & Identify argument structures and relations \\ \hline
+Annotation Focus & Outcome labels (violation / non-violation) & Fine-grained sentence-level annotations \\ \hline
+Granularity & Document-level & Sentence-level (role + relations) \\ \hline
+Annotation Process & Labels derived from case metadata & Manual expert annotation \\ \hline
+Annotation Details & Binary outcome labels only & Sentences marked as \texttt{prem} or \texttt{conc}; relations as \texttt{SUP} or \texttt{ATT} \\ \hline
+Inter-Annotator Agreement & Not reported & High (Cohen's $\kappa > 0.8$) \\ \hline
+Tasks Enabled & Outcome prediction, classification & Argument mining, relation classification, graph construction \\
+\bottomrule
+\end{tabularx}
+\caption{Comparison of the ECHR and Demosthenes datasets for legal argumentation mining.}
+\label{tab:echr-demosthenes}
+\end{table}
+
+The ECHR dataset consists of decisions and judgments that determine the admissibility of cases and assess whether violations of the European Convention on Human Rights have occurred. Unlike Demosthenes, which provides explicit annotations for argument components, relations, and argument schemes, the ECHR dataset primarily contains outcome labels without detailed argument structure annotations. Demosthenes offers a more structured representation of legal arguments, including clearly defined premises, conclusions, and reasoning patterns. In contrast, arguments in the ECHR dataset are often implicit, with longer sentences and mixed argumentative and non-argumentative content.
+
+Due to its detailed annotations, Demosthenes is well suited for training models to learn argument structures. The ECHR dataset, on the other hand, reflects more heterogeneous judicial writing styles and noisier real-world legal texts. Evaluating models trained on Demosthenes using the ECHR dataset provides a useful test of generalization.
+
+
+%======================================================================
+\section{MARRO D\_UK Dataset}
+
+The MARRO benchmark (Elaraby and Litman, 2022) provides annotated corpora in multiple jurisdictions for rhetorical role labelling. The D\_UK split contains 50 UK Supreme Court documents annotated with seven rhetorical role labels, as shown in Table~\ref{tab:rr_labels}.
+
+\begin{table}[H]
+\singlespacing
+\centering
+\begin{tabular}{ll}
+\toprule
+\textbf{Label} & \textbf{Meaning} \\
+\midrule
+FAC & Facts of the case \\
+STA & Statute / legal provision cited \\
+RATIO & Ratio decidendi (core legal reasoning) \\
+RLC & Ruling by lower court \\
+ARG & Argument of a party \\
+PRE & Precedent cited \\
+RPC & Ruling of the present court \\
+\bottomrule
+\end{tabular}
+\caption{The seven rhetorical role labels in the MARRO D\_UK benchmark.}
+\label{tab:rr_labels}
+\end{table}
+
+The official MARRO benchmark evaluation protocol defines a canonical 50-document subset using 5-fold cross-validation with 10 documents per fold. Following the MARRO reference protocol, we use the 40-train protocol where development equals test to maximize test coverage and training data. This means each fold trains on 40 documents and evaluates on 10 documents. The evaluation metric is macro-averaged F1 over the seven classes, averaged across all five folds. The published state-of-the-art is macro-F1 = 0.617 (MARRO MTL-TF model).
+
+
+%======================================================================
+\section{Dataset Extension}
+\label{sec:dataset-extension}
+
+The original Demosthenes dataset contained annotations only for premises and conclusions, leaving non-argumentative text segments unlabeled. To create a complete binary classification dataset, we extended the dataset using the source CJEU judgment files.
+
+We started by downloading and preprocessing all 40 original judgment files from the CJEU. We then performed a text comparison between the original judgments and their corresponding XML annotations. If a text segment had a \texttt{<prem>} or \texttt{<conc>} tag in its corresponding XML file, we labeled it as argumentative. Any text segment from the judgment that did not have these tags was labeled as non-argumentative. The original CJEU case files contained noisy text elements, such as headers, footers, and line numbers, which were cleaned using regex-based methods. This process allowed us to capture both argumentative and non-argumentative sections, ensuring that the entire legal judgment was represented in the final dataset.
+
+
+%======================================================================
+\section{Dataset Limitations}
+
+The Demosthenes dataset is considered richer in terms of annotation compared to ECHR. However, it has several limitations. First, it is highly domain-specific, covering only fiscal state aid cases from the CJEU. This specificity may limit the generalizability of findings to other types of legal cases or jurisdictions. Second, the dataset drops highly subjective argument units, which may make the reasoning aspect less robust. Third, the labels are imbalanced, especially for support and attack relations. Fourth, the dataset was designed for high inter-annotator agreement (Cohen's $\kappa > 0.8$), which may reflect the use of relatively constrained annotation categories rather than capturing more nuanced or ambiguous argumentative structures.
+
+The ECHR dataset also has limitations. It is a relatively small dataset (42 documents) with potential jurisdictional bias. Its argumentative component units are simplified, lacking relation type annotations and intra-argument or cross-document relation types. It is a good source for initially exploring the scope of legal argumentation mining, but not a completely reliable source for generalizing findings to legal argumentation and reasoning across different legal systems.
+
+
+%======================================================================
+\section{Visualizing Legal Case Files as Graphs}
+\label{sec:visual_analysis}
+
+In legal cases, arguments form complex structures with relations of support or attack between them. For example, an argument represented as \texttt{<prem ID="A3" SUP="A1|A2">} means that argument A3 is a premise supported by arguments A1 and A2. It does \textit{not} mean that A3 supports A1 and A2. This convention, specific to the Demosthenes dataset, allows us to model argument relations accurately.
+
+To visualize these relationships, we parse the XML files, extracting arguments, their types, and relational metadata such as support and attack relations. We then generate graphical representations that depict the network of argumentative relations within each case file. The process involves the following steps:
+
+\begin{itemize}
+    \item Parsed the XML case files to extract arguments, their unique IDs, types (premise or conclusion), and relation attributes.
+    \item Built a graph where nodes represent argument components and directed edges represent support or attack relations.
+    \item Applied the \texttt{graphviz\_layout} algorithm to position nodes clearly, minimizing edge crossings.
+    \item Annotated nodes with argument IDs using different colors for premises and conclusions, and different styles for support and attack edges.
+    \item Exported the graph visualizations as images.
+\end{itemize}
+
+We generated visualizations for all 40 case files in the Demosthenes corpus (see Appendix~\ref{AppendixE} for the complete set). Figure~\ref{fig:A2017_European} shows one example.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Chapter3/case_graphs/A2017_European Commission v Italian Republic_DT_graph.png}
+    \caption{Argument graph for \texttt{A2017\_European Commission v Italian Republic}. Premise B18 is supported by fifteen different premises, indicating a key argument in the case's reasoning.}
+    \label{fig:A2017_European}
+\end{figure}
+
+\subsection{Interesting Cases}
+
+While visualizing the argument structures, several cases exhibited distinctive patterns that deviate from typical legal argumentation graphs:
+
+\begin{itemize}
+    \item In \texttt{A2009\_3F v Commission}, conclusions A27 and B9 directly attack premises A1 and B4 respectively. Normally, conclusions are final nodes and do not attack other arguments.
+
+    \item In \texttt{A2012\_BNP Paribas v Commission}, Premise B2 attacks Premise B1 while also supporting the same conclusion B4. Furthermore, B1 itself also supports B4. This creates a loop of premises competing and converging towards the same conclusion. Additionally, Conclusion C18 appears without any supporting or attacking arguments.
+
+    \item In \texttt{A2017\_European Commission v Italian Republic} (Figure~\ref{fig:A2017_European}), Premise B18 is supported by fifteen different premises, suggesting it is a key argument. Yet B18 does not itself support or attack any other argument.
+
+    \item In \texttt{A2018\_Dirk Andres v Commission}, B1 attacks itself, and C33 attacks C32 even though C32 supports C33, forming a two-way relation. These self-supporting or self-attacking premises suggest possible annotation errors.
+
+    \item In \texttt{R2016\_Orange v Commission}, there is a notable cluster of attack relations among premises, and conclusion D7 supports itself.
+\end{itemize}
+
+These examples highlight the diversity of argumentative schemes and demonstrate the value of systematic visualization for uncovering nuances and unique patterns in legal reasoning.
+
+
+%======================================================================
+\section{Structural Patterns and Legal Interpretation}
+\label{sec:structure}
+
+This section describes the common patterns in the way legal arguments are organized in our dataset. By studying these patterns, we can see how strong or weak certain arguments are. These patterns tell us about the reasoning styles lawyers and judges use.
+
+\begin{itemize}
+    \item \textbf{Argument Strength Analysis:} Nodes with multiple incoming support edges often indicate a legally robust position. For example, a conclusion C1 supported by premises P1, P2, and P3 is analogous to situations where courts rely on multiple precedents. Even if some supports are attacked (P4 attacks P2), alternative support paths maintain the strength of the conclusion. This is illustrated in Figure~\ref{fig:arg_strength}.
+
+    \item \textbf{Vulnerability Identification:} Arguments with multiple incoming attack relationships are vulnerable points. As shown in Figure~\ref{fig:vulnerability}, a premise P1 attacked by P2 and P3 mirrors scenarios such as patent litigation, where several claims target a single weak element.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=0.9\textwidth]{Chapter3/structure_analysis/arg_strength.pdf}
+        \caption{Conclusion C1 remains strong despite the attack on P2, because P1 and P3 still provide support.}
+        \label{fig:arg_strength}
+    \end{subfigure}
+    \hspace{1em}
+    \begin{subfigure}[b]{0.35\textwidth}
+        \centering
+        \includegraphics[width=0.83\textwidth]{Chapter3/structure_analysis/vulnerability.pdf}
+        \caption{P1 becomes a critical vulnerability; its collapse jeopardizes C1.}
+        \label{fig:vulnerability}
+    \end{subfigure}
+    \caption{Structural patterns in legal argument graphs: (a) Argument Strength, (b) Vulnerability Analysis.}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Hierarchical Structures:} Different patterns reveal distinctive reasoning styles.
+    \begin{itemize}
+        \item \textbf{Deep Argument Chains:} A long sequence of supports reflects inductive or layered reasoning, as sometimes seen in statutory interpretation (Figure~\ref{fig:deep_chain}).
+        \item \textbf{Hub-and-spoke Structure:} When a single argument supports multiple sub-arguments or conclusions, it suggests an important point in reasoning, as sometimes observed in constitutional law cases (Figure~\ref{fig:hub_and_spoke}).
+    \end{itemize}
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.4\textwidth}
+        \centering
+        \includegraphics[height=7cm]{Chapter3/structure_analysis/hierarchy1.pdf}
+        \caption{Deep Argument Chain}
+        \label{fig:deep_chain}
+    \end{subfigure}
+    \hspace{1em}
+    \begin{subfigure}[b]{0.5\textwidth}
+        \centering
+        \includegraphics[height=6cm]{Chapter3/structure_analysis/hub_and_spoke.pdf}
+        \caption{Hub-and-spoke structure}
+        \label{fig:hub_and_spoke}
+    \end{subfigure}
+    \caption{Hierarchical structures in legal argument graphs.}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Counterargument Mapping:} Argument relationships help uncover implicit counterarguments. As shown in Figure~\ref{fig:counterargument}, P2 attacks P1, P1 supports C1, but P2 also supports C1. This replicates legal contexts like contract disputes, where competing interpretations need to be resolved.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Chapter3/structure_analysis/counterargument.pdf}
+    \caption{This structure captures bifurcated reasoning and highlights where synthesis or focused rebuttal may be required.}
+    \label{fig:counterargument}
+\end{figure}
+
+Analyzing the structural features of legal argument graphs helps in mapping a case's content and in understanding legal strategy, vulnerability, and the overall flow of judicial reasoning.
+
+
+%======================================================================
+\section{Cosine Similarity Analysis}
+
+To explore whether there is similarity between the words used across different arguments, we first generated TF-IDF vectors from the texts and calculated cosine similarity between them. The resulting heatmap for the case file \textit{``R2021\_Prosegur v Commission''} shows low lexical similarity between the arguments (Figure~\ref{fig:tfidf_heatmap}).
+
+We then used embeddings from a pretrained LegalBERT model with mean pooling over token embeddings. The heatmap shows high similarity between all the arguments (Figure~\ref{fig:pretrained_legalbert_heatmap}).
+
+We also generated embeddings from a LegalBERT finetuned on Binary Argument Classification (Premise vs. Conclusion), followed the same mean pooling approach, and plotted the cosine similarity heatmap. We see interesting patterns: premises have higher similarities with each other, negligible similarities with conclusions, and vice versa (Figure~\ref{fig:finetuned_legalbert_heatmap}).
+
+We tried this across multiple case files and saw similar results. In all heatmaps, the arguments are arranged in the same order as they appear in the case file.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Chapter3/cosine_similarity/argument_similarity_heatmap_no_numbers.png}
+        \caption{TF-IDF\\vectors}
+        \label{fig:tfidf_heatmap}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Chapter3/cosine_similarity/pretrained_legalbert_argument_similarity_heatmap.png}
+        \caption{Pretrained\\LegalBERT}
+        \label{fig:pretrained_legalbert_heatmap}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Chapter3/cosine_similarity/finetuned_legalbert_argument_similarity_heatmap.png}
+        \caption{Finetuned\\LegalBERT (P vs C)}
+        \label{fig:finetuned_legalbert_heatmap}
+    \end{subfigure}
+    \caption{Cosine similarity heatmaps. (a) TF-IDF: no distinct patterns. (b) Pretrained LegalBERT: high similarity across all arguments. (c) Finetuned LegalBERT: premises cluster together and conclusions cluster together.}
+    \label{fig:cosine_similarity_all}
+\end{figure}
+
+
+%======================================================================
+\section{Lexical Analysis}
+
+Lexical analysis helps us understand the words, phrases, and writing patterns in legal texts. It looks at simple features like word counts, word frequencies, and text structure. This section shows the main lexical features in the Demosthenes dataset.
+
+\subsection{Class Distribution}
+
+Figure~\ref{fig:class_distribution} shows the distribution of text classes. Non-Argumentative (NA) makes up 4,907 instances (\textbf{65.7\%}), Premises account for 2,399 (\textbf{32.1\%}), and Conclusions are rare at just 159 (\textbf{2.12\%}). Most content is procedural scaffolding such as case details, citations, and background.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Chapter3/lexical_analysis/class_distribution.png}
+    \caption{Class Distribution for the Demosthenes dataset.}
+    \label{fig:class_distribution}
+\end{figure}
+
+\subsection{Text Length Statistics}
+
+Text length statistics are shown in Figure~\ref{fig:text_statistics}. Premises are the longest on average at \textbf{56.4 words}, followed by NA texts at \textbf{43 words}, while Conclusions are the shortest with \textbf{22.6 words}. Premises are almost 2.5 times longer than Conclusions, which suggests Premises need more space for evidence. NA covers 210,914 words (60.30\%), Premises cover 135,223 (38.66\%), and Conclusions cover 3,595 (1.02\%).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Chapter3/lexical_analysis/text_statistics.png}
+    \caption{Text Statistics for the Demosthenes dataset.}
+    \label{fig:text_statistics}
+\end{figure}
+
+\subsection{Top Words and Wordclouds}
+
+Figure~\ref{fig:top_words} lists the frequent words in each class. In Premises, words like ``paragraph'' show that citations are heavily used for evidence. Conclusions have decisive language such as ``must'', along with outcome markers ``rejected'' and ``unfounded''. Logical connectors like ``consequently'' and ``therefore'' are present. NA texts feature procedural language words like ``general'', ``decision'', ``procedure''.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Chapter3/lexical_analysis/top_words.png}
+    \caption{Most Frequent Words in Each Class.}
+    \label{fig:top_words}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Chapter3/lexical_analysis/wordclouds.png}
+    \caption{Wordclouds for Non-Argumentative, Premise, and Conclusion.}
+    \label{fig:wordclouds}
+\end{figure}
+
+\subsection{Keyness Analysis}
+
+Keyness \cite{gabrielatos2018keyness} finds distinctive words for each class. The log ratio method is used:
+
+\begin{equation}
+    p_1 = \frac{frequency_{\rm target} + 1}{words_{\rm target} + 1}\qquad
+    p_2 = \frac{frequency_{\rm reference} + 1}{words_{\rm reference} + 1}\qquad
+    \text{keyness} = \log_2 \left(\frac{p_1}{p_2}\right)
+    \label{eq:log_ratio}
+\end{equation}
+
+In NA texts, court administrative language is prominent (``registrar'', ``judges'', ``chamber''). Premises show case references and analytical terms like ``findings'' and ``recalled''. For Conclusions, outcome terms ``qualifying'', ``rejected'', ``succeed'' and scope markers ``entirety'', ``foregoing'' stand out (Figure~\ref{fig:keyness}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Chapter3/lexical_analysis/keyness.png}
+    \caption{Top Key Words for Each Class.}
+    \label{fig:keyness}
+\end{figure}
+
+\subsection{Readability}
+
+Readability scores are shown in Figure~\ref{fig:readability}. Conclusions are easiest to read with the highest Flesch median (\textbf{56.3}), the lowest Gunning fog index (\textbf{13.9}), and the lowest SMOG index (\textbf{11.2}). Premises are hardest to read with the lowest Flesch (\textbf{12.8}), the highest Gunning fog (\textbf{28.5}), and the highest SMOG (\textbf{21.2}). NA texts are moderate (Flesch 28.8, Gunning fog 21.7, SMOG 18.2). Premises contain dense technical language, conclusions use accessible language, and NAs have moderate complexity.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Chapter3/lexical_analysis/readability.png}
+    \caption{Readability scores across classes.}
+    \label{fig:readability}
+\end{figure}
+
+\subsection{Sentiment Analysis}
+
+Figure~\ref{fig:sentiment} shows that all classes cluster near neutral polarity (0.0). Premises have a slight positive bias (median 0.05). For subjectivity, Premises are the most subjective (highest median), NA is moderately subjective, and Conclusions are the least subjective. Conclusions have the narrowest range, which shows judicial objectivity.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Chapter3/lexical_analysis/sentiment.png}
+    \caption{Sentiment scores for Polarity (left) and Subjectivity (right).}
+    \label{fig:sentiment}
+\end{figure}
+
+\subsection{Topic Modeling}
+
+The number of topics for each class was chosen by analyzing the tradeoffs between perplexity and coherence. We used Latent Dirichlet Allocation (LDA) \cite{jelodar2019latent}, Latent Semantic Analysis (LSA) \cite{dumais2004latent}, and BERTopic with multiple encoders (BERT, RoBERTa, LegalBERT, InCaseLawBERT). The topic optimization curves are shown in Figures~\ref{fig:premise_topic_opt}, \ref{fig:conclusion_topic_opt}, and \ref{fig:na_topic_opt}. The complete topic lists are provided in Appendix~\ref{AppendixF}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Chapter3/lexical_analysis/Premise_topic_optimization.png}
+    \caption{Premise Topic Optimization (3 topics selected).}
+    \label{fig:premise_topic_opt}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Chapter3/lexical_analysis/Conclusion_topic_optimization.png}
+    \caption{Conclusion Topic Optimization (5 topics selected).}
+    \label{fig:conclusion_topic_opt}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Chapter3/lexical_analysis/Non-Argumentative_topic_optimization.png}
+    \caption{Non-Argumentative Topic Optimization (4 topics selected).}
+    \label{fig:na_topic_opt}
+\end{figure}
+
+In summary, Premise topics relate to procedural context (``court'', ``commission'', ``appeal'', ``judgment'') and legal citations. Conclusion topics relate to outcome determination (``rejected'', ``unfounded''), structure markers (``ground'', ``plea''), and scope (``entirety'', ``foregoing''). Non-argumentative topics relate to procedural discussions, legal procedure, and language/signature blocks.
+
+The class imbalance observed in the data motivated us to use focal loss and class weighting during training. The longer and denser nature of premises suggested the need for longer sequence lengths in transformer models. The distinct lexical markers in conclusions (``unfounded'', ``rejected'') helped us design more effective prompts for LLMs.
+
+
+%======================================================================
+\section{Semantic Analysis}
+
+\subsection{Spring Layout Clustering}
+
+We used spring layout to reveal the structural organization of arguments in legal documents. Each argument has multiple premises supporting a single conclusion. These nodes are more densely connected to each other. As a result, the spring layout naturally groups them as tight clusters (Figure~\ref{fig:springlayout}). These clusters can be thought of as ``argument communities'' where reasoning is locally consistent before being linked to broader case reasoning. The clustering confirms that argumentation in judgments is composed of local clusters (sub-arguments), and these clusters are the structural building blocks of legal reasoning.
+
+\subsection{Semantic Analysis using LegalBERT}
+
+Semantic analysis with LegalBERT embeddings produced similar clustering patterns to the spring layout (Figure~\ref{fig:semantic_legalbert}). This means that premises and conclusions within the same sub-argument are not only structurally connected but also semantically close in meaning. Sub-arguments naturally form coherent clusters of meaning and reasoning.
+
+\subsection{Semantic Analysis using S-BERT}
+
+S-BERT captures role-based semantic similarity (Figure~\ref{fig:semantic_sbert}). Conclusions, even from different sub-arguments, share a certain abstract, decision-making tone (e.g., ``Therefore...'', ``The court finds...''). Premises share a fact-based, descriptive, or evidential tone. S-BERT is role-sensitive but less sensitive to argument-level modularity (grouping each premise with its specific conclusion).
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Chapter3/semantic_analysis/Analysis_springlayout.png}
+        \caption{Spring\\Layout}
+        \label{fig:springlayout}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Chapter3/semantic_analysis/Semantic_LegalBERT.png}
+        \caption{Semantic\\LegalBERT}
+        \label{fig:semantic_legalbert}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Chapter3/semantic_analysis/Analysis_SBERT_.png}
+        \caption{Semantic\\S-BERT}
+        \label{fig:semantic_sbert}
+    \end{subfigure}
+    \caption{Clustering analysis of Demosthenes dataset: (a) Spring Layout shows structural argument communities. (b) LegalBERT embeddings show similar clustering. (c) S-BERT clusters by argumentative role (premise vs. conclusion).}
+    \label{fig:semantic_row1}
+\end{figure}
+
+\subsection{Semantic Analysis using InCaseLawBERT}
+
+InCaseLawBERT produces distinct semantic clustering patterns (Figure~\ref{fig:semantic_incaselaw}).
+
+\subsection{Lexical Clustering using TF-IDF}
+
+TF-IDF captures only surface-level lexical information. Despite its simplicity, the clustering of premises and conclusions in TF-IDF space reveals that argumentative roles in legal judgments are strongly reflected in vocabulary patterns (Figure~\ref{fig:tfidf_cluster}). Because judicial writing follows highly formulaic rhetorical structures, TF-IDF effectively captures these regularities.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Chapter3/semantic_analysis/IncaseLawBERT.png}
+        \caption{InCaseLawBERT\\embeddings}
+        \label{fig:semantic_incaselaw}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Chapter3/semantic_analysis/tf-idf.png}
+        \caption{TF-IDF\\embeddings}
+        \label{fig:tfidf_cluster}
+    \end{subfigure}
+    \caption{Clustering analysis continued: (a) InCaseLawBERT produces distinct clustering patterns. (b) TF-IDF captures vocabulary-based role distinctions.}
+    \label{fig:semantic_row2}
+\end{figure}
+
+
+%======================================================================
+\section{Legal Insights from Analysis}
+
+The findings of this study highlight several structural and functional properties of legal reasoning. These offer insights for both the Philosophy of Law and Argumentation Mining.
+
+First, the results suggest that legal arguments are organized into coherent sub-argument units, each centered around a specific theme. Lexical similarity analyses cluster premises and conclusions of the same argument together. This indicates that legal arguments are lexically self-contained, reflecting case-specific facts and narratives. At the same time, cosine similarity patterns show that premises have higher similarity with other premises than with conclusions, reinforcing the distinction between argumentative roles.
+
+Second, premises are linguistically more complex and subjective compared to conclusions, which tend to be more direct and declarative. This aligns with the nature of legal reasoning, where premises often involve interpretation of facts, evidence, and precedents, while conclusions represent more definitive judicial outcomes.
+
+Third, the strength or relevance of a premise may be correlated with its connectivity within the argument graph (for example, the number of supporting or attacking edges). This suggests a potential hierarchy of argumentative importance, particularly in contexts dominated by precedential reasoning, where past decisions define the rules of justification.
+
+At a deeper level, the findings reveal a dual structure of legal reasoning that combines both local lexical coherence and global semantic regularity. While lexical analysis captures intra-argument structure by grouping statements within the same argument, semantic analysis using models such as LegalBERT captures inter-argument consistency, clustering premises together and conclusions together across different arguments. This demonstrates that although different cases employ distinct vocabulary and address different facts, they exhibit consistent reasoning patterns. In other words, different cases say different things, but reason in similar ways.
+
+Ludwig Wittgenstein argues that the meaning of a statement is determined by its use in language rather than by its surface form. Our findings align with this view, as semantic analyses consistently group premises and conclusions based on their roles in reasoning, despite variation in vocabulary across arguments. This means that in legal reasoning, the role a statement plays (reason vs. decision) often determines its meaning more than its wording. However, precise language still remains important in law, so meaning is shaped by both wording and function.
+
+This perspective is further supported by Speech Act Theory, which sees language as a form of action where statements perform distinct communicative roles. In this framework, premises and conclusions correspond to different types of speech acts (asserting reasons versus making determinations), while support and attack relations capture how these acts interact within an argumentative structure. Together, these insights justify modeling legal argumentation as a system of functionally defined and interacting units. Language in legal judgments is not just used to describe things, but to do things for effective argumentation in law.
+
+Importantly, semantic models capture these intrinsic roles but not the relational structure. This highlights that argumentation mining must account for both what a statement is (role) and how it interacts (relation). Neither purely lexical nor purely semantic approaches are sufficient on their own. Effective modeling of legal argumentation requires an integrated framework that combines lexical cohesion (argument identity), semantic roles (reasoning function), and structural relations (support/attack).
